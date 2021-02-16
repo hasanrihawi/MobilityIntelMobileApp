@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:MobilityIntelMobileApp/constants/api_path.dart';
 import 'package:MobilityIntelMobileApp/models/brand.dart';
+import 'package:MobilityIntelMobileApp/models/category.dart';
 import 'package:MobilityIntelMobileApp/models/response_result.dart';
 import 'package:dio/dio.dart';
 
@@ -24,6 +25,12 @@ class RestApiService {
     final response = await _dio.get(ApiPath.brands);
 
     return _convertToModel<Brand>(response, Brand.fromMap);
+  }
+
+  Future<ResponseResult<Category>> getCategories() async {
+    final response = await _dio.get(ApiPath.categories);
+
+    return _convertToModel<Category>(response, Category.fromMap);
   }
 
   ResponseResult<T> _convertToModel<T>(
