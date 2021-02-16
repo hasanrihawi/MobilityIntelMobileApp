@@ -2,3 +2,10 @@
 // but to use that asset in an application we need to give there relative path in any widgets.
 // If we add all the assets relative path in one file then it will be easy for us to get all the paths
 // and update the path if required in the future.
+
+class AssetPath {
+  static final splashScreen = 'assets/images/splash_screen.png';
+  static final logo = 'assets/images/logo.png';
+  static final loginHeader = 'assets/images/loginHeader.png';
+  static final signupHeader = 'assets/images/signupHeader.png';
+}
