@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 
 void main() {
   runApp(MyApp());
@@ -54,6 +55,9 @@ class _MyHomePageState extends State<MyHomePage> {
 
   void _incrementCounter() {
     setState(() {
+      final brands =
+          new RestApiService().getBrands().then((value) => print(value.result));
+
       // This call to setState tells the Flutter framework that something has
       // changed in this State, which causes it to rerun the build method below
       // so that the display can reflect the updated values. If we changed
