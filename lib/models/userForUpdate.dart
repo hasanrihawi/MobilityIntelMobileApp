@@ -1,9 +1,9 @@
-class User {
+class UserForUpdate {
   final String fullName;
   final String phoneNumber;
   final String imageUrl;
 
-  User({
+  UserForUpdate({
     this.fullName,
     this.phoneNumber,
     this.imageUrl,

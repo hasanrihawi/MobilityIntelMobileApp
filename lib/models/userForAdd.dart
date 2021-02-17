@@ -1,11 +1,11 @@
-class User {
+class UserForAdd {
   final String code;
   final String externalReferenceId;
   final String fullName;
   final String userName;
   final String email;
 
-  User({
+  UserForAdd({
     this.code,
     this.externalReferenceId,
     this.fullName,

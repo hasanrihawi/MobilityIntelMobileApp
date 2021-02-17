@@ -4,9 +4,8 @@
 import 'dart:io';
 
 import 'package:MobilityIntelMobileApp/constants/api_path.dart';
-import 'package:MobilityIntelMobileApp/models/brand.dart';
-import 'package:MobilityIntelMobileApp/models/category.dart';
-import 'package:MobilityIntelMobileApp/models/response_result.dart';
+import 'package:MobilityIntelMobileApp/models/_index.dart';
+
 import 'package:dio/dio.dart';
 
 import 'interceptors_wrapper.dart';
@@ -31,6 +30,27 @@ class RestApiService {
     final response = await _dio.get(ApiPath.categories);
 
     return _convertToModel<Category>(response, Category.fromMap);
+  }
+
+  Future<Business> getBusiness() async {
+    final response = await _dio.get(ApiPath.business);
+    Business result;
+    if (response.statusCode == HttpStatus.ok) {
+      result = Business.fromMap(response.data);
+    }
+    return result;
+  }
+
+  Future addBusiness(Business model) async {
+    return await _dio.post(ApiPath.business, data: model.toJson());
+  }
+
+  Future addUser(UserForAdd model) async {
+    return await _dio.post(ApiPath.business, data: model.toJson());
+  }
+
+  Future updateUser(UserForUpdate model) async {
+    return await _dio.put(ApiPath.business, data: model.toJson());
   }
 
   ResponseResult<T> _convertToModel<T>(
