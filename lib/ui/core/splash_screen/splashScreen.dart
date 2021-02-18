@@ -25,8 +25,6 @@ class _SplashScreenState extends State<SplashScreen> {
   /// To navigate layout change
   void navigatorToDashboardPage() {
     Application.router.navigateTo(context, Routes.login);
-    // Navigator.of(context).pushReplacement(
-    //     PageRouteBuilder(pageBuilder: (_, __, ___) => new Login()));
   }
 
   /// Declare startTime to InitState

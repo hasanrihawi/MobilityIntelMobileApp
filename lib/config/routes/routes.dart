@@ -5,6 +5,7 @@ import 'routes_handler.dart';
 
 class Routes {
   static String root = "/";
+  static String shell = "/auth/shell";
 
   static String login = "/auth/login";
   static String signup = "/auth/signup";
@@ -18,6 +19,7 @@ class Routes {
     });
 
     router.define(root, handler: rootHandler);
+    router.define(shell, handler: shellHandler);
 
     router.define(login,
         handler: loginHandler, transitionType: TransitionType.fadeIn);

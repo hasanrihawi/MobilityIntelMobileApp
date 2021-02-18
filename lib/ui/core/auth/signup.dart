@@ -135,13 +135,7 @@ class SignUpState extends State<SignUp> {
                       padding: const EdgeInsets.only(
                           left: 20.0, right: 20.0, top: 40.0),
                       child: GestureDetector(
-                        onTap: () {
-                          // Navigator.of(context)
-                          //     .pushReplacement(PageRouteBuilder(
-                          //         pageBuilder: (_, __, ___) => bottomNavBar(
-                          //               themeBloc: _themeBloc,
-                          //             )));
-                        },
+                        onTap: () {},
                         child: Container(
                           height: 50.0,
                           width: double.infinity,
@@ -171,9 +165,6 @@ class SignUpState extends State<SignUp> {
                       child: GestureDetector(
                         onTap: () {
                           Application.router.navigateTo(context, Routes.login);
-                          // Navigator.of(context).pushReplacement(
-                          //     PageRouteBuilder(
-                          //         pageBuilder: (_, __, ___) => new Login()));
                         },
                         child: Container(
                           height: 50.0,
