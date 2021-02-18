@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
+import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/login.dart';
 import 'package:flutter/material.dart';
@@ -22,8 +24,9 @@ class _SplashScreenState extends State<SplashScreen> {
 
   /// To navigate layout change
   void navigatorToDashboardPage() {
-    Navigator.of(context).pushReplacement(
-        PageRouteBuilder(pageBuilder: (_, __, ___) => new Login()));
+    Application.router.navigateTo(context, Routes.login);
+    // Navigator.of(context).pushReplacement(
+    //     PageRouteBuilder(pageBuilder: (_, __, ___) => new Login()));
   }
 
   /// Declare startTime to InitState
