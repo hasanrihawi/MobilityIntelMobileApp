@@ -1,4 +1,5 @@
 import 'package:MobilityIntelMobileApp/ui/views/home/home.dart';
+import 'package:MobilityIntelMobileApp/utils/icons/app_custom_icons.dart';
 import 'package:flutter/material.dart';
 
 import 'custom_nav_bar.dart';
@@ -47,35 +48,35 @@ class BottomNavBarState extends State<BottomNavBar> {
           color: Theme.of(context).hintColor,
           items: <BottomNavigationDotBarItem>[
             BottomNavigationDotBarItem(
-                icon: Icons.home,
+                icon: AppCustomIcons.home,
                 onTap: () {
                   setState(() {
                     currentIndex = 0;
                   });
                 }),
             BottomNavigationDotBarItem(
-                icon: Icons.account_balance,
+                icon: AppCustomIcons.networking,
                 onTap: () {
                   setState(() {
                     currentIndex = 1;
                   });
                 }),
             BottomNavigationDotBarItem(
-                icon: Icons.account_balance_wallet,
+                icon: AppCustomIcons.pricing,
                 onTap: () {
                   setState(() {
                     currentIndex = 2;
                   });
                 }),
             BottomNavigationDotBarItem(
-                icon: Icons.library_books,
+                icon: AppCustomIcons.watchlist,
                 onTap: () {
                   setState(() {
                     currentIndex = 3;
                   });
                 }),
             BottomNavigationDotBarItem(
-                icon: Icons.settings,
+                icon: AppCustomIcons.settings,
                 onTap: () {
                   setState(() {
                     currentIndex = 4;
