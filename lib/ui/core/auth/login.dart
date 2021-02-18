@@ -1,3 +1,5 @@
+import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
+import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/ui/core/bottom_nav_bar/bottom_nav_bar.dart';
@@ -221,10 +223,12 @@ class LoginState extends State<Login> {
                         padding: const EdgeInsets.only(right: 23.0, top: 9.0),
                         child: InkWell(
                             onTap: () {
-                              Navigator.of(context).pushReplacement(
-                                  PageRouteBuilder(
-                                      pageBuilder: (_, __, ___) =>
-                                          ForgetPassword()));
+                              Application.router
+                                  .navigateTo(context, Routes.forgetPassword);
+                              // Navigator.of(context).pushReplacement(
+                              //     PageRouteBuilder(
+                              //         pageBuilder: (_, __, ___) =>
+                              //             ForgetPassword()));
                             },
                             child: Align(
                                 alignment: Alignment.centerRight,
@@ -278,9 +282,11 @@ class LoginState extends State<Login> {
                         padding: const EdgeInsets.only(left: 20.0, right: 20.0),
                         child: GestureDetector(
                           onTap: () {
-                            Navigator.of(context).pushReplacement(
-                                PageRouteBuilder(
-                                    pageBuilder: (_, __, ___) => new SignUp()));
+                            Application.router
+                                .navigateTo(context, Routes.signup);
+                            // Navigator.of(context).pushReplacement(
+                            //     PageRouteBuilder(
+                            //         pageBuilder: (_, __, ___) => new SignUp()));
                           },
                           child: Container(
                             height: 50.0,

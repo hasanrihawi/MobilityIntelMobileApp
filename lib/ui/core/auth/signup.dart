@@ -1,3 +1,5 @@
+import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
+import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:flutter/material.dart';
@@ -168,9 +170,10 @@ class SignUpState extends State<SignUp> {
                       padding: const EdgeInsets.only(left: 20.0, right: 20.0),
                       child: GestureDetector(
                         onTap: () {
-                          Navigator.of(context).pushReplacement(
-                              PageRouteBuilder(
-                                  pageBuilder: (_, __, ___) => new Login()));
+                          Application.router.navigateTo(context, Routes.login);
+                          // Navigator.of(context).pushReplacement(
+                          //     PageRouteBuilder(
+                          //         pageBuilder: (_, __, ___) => new Login()));
                         },
                         child: Container(
                           height: 50.0,

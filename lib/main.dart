@@ -1,7 +1,10 @@
 import 'package:MobilityIntelMobileApp/models/_index.dart';
+import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'config/routes/routes.dart';
+import 'config/routes/routes_config.dart';
 import 'config/themes/theme_config.dart';
 import 'ui/core/splash_screen/splashScreen.dart';
 
@@ -17,6 +20,12 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   ThemeBloc _themeBloc;
+
+  _MyAppState() {
+    final router = FluroRouter();
+    Routes.configureRoutes(router);
+    Application.router = router;
+  }
 
   @override
   void initState() {
@@ -41,7 +50,8 @@ class _MyAppState extends State<MyApp> {
           title: 'Mobility Intel',
           theme: snapshot.data,
           debugShowCheckedModeBanner: false,
-          home: SplashScreen(),
+          onGenerateRoute: Application.router.generator,
+          //home: SplashScreen(),
         );
       },
     );
