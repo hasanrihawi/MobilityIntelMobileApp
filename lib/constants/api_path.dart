@@ -5,4 +5,6 @@ class ApiPath {
   static const String brands = "/brands";
   static const String categories = "/categories";
   static const String business = "/business";
+  static const String users = "/users";
+  static const String verifyPhoneNumber = "/users/VerifyPhoneNumber";
 }

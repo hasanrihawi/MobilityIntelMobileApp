@@ -1,3 +1,4 @@
+import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:flutter/material.dart';
 import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 
@@ -55,7 +56,21 @@ class _MyHomePageState extends State<MyHomePage> {
 
   void _incrementCounter() {
     setState(() {
-      new RestApiService().getCategories().then((value) => print(value.result));
+      new RestApiService()
+          .addUser(UserForAdd(
+              code: "nTSuKsKuj45n8jGHBeMUMn8v",
+              fullName: "test-user",
+              externalReferenceId: "aaa",
+              userName: "aaaaa@gmail.com",
+              email: "aaaaa@gmail.com"))
+          .then((value) => print(value));
+
+      // new RestApiService().updateUser(UserForUpdate(fullName:"muhammet-yavuz",phoneNumber: "+905380636889")).then((value) =>
+      // print(value));
+
+      // new RestApiService()
+      //     .verifyPhoneNumber("128195")
+      //     .then((value) => print(value));
 
       // This call to setState tells the Flutter framework that something has
       // changed in this State, which causes it to rerun the build method below

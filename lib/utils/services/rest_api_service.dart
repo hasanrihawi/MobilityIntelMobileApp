@@ -15,7 +15,7 @@ class RestApiService {
 
   RestApiService() {
     _dio.options.baseUrl = ApiPath.base_Url;
-    _dio.options.connectTimeout = 5000; //5s
+    //_dio.options.connectTimeout = 5000; //5s
     _dio.options.receiveTimeout = 3000;
     _dio.interceptors.add(AppInterceptors());
   }
@@ -45,12 +45,37 @@ class RestApiService {
     return await _dio.post(ApiPath.business, data: model.toJson());
   }
 
-  Future addUser(UserForAdd model) async {
-    return await _dio.post(ApiPath.business, data: model.toJson());
+  Future<User> getUser() async {
+    final response = await _dio.get(ApiPath.users);
+    User result;
+    if (response.statusCode == HttpStatus.ok) {
+      result = User.fromMap(response.data);
+    }
+    return result;
+  }
+
+  Future<User> addUser(UserForAdd model) async {
+    final response = await _dio.post(ApiPath.users, data: model.toJson());
+    User result;
+
+    if (response.statusCode == HttpStatus.ok) {
+      result = User.fromMap(response.data);
+    }
+
+    return result;
   }
 
   Future updateUser(UserForUpdate model) async {
-    return await _dio.put(ApiPath.business, data: model.toJson());
+    return await _dio.put(ApiPath.users, data: model.toJson());
+  }
+
+  Future<bool> verifyPhoneNumber(String code) async {
+    var queryParameters = {'code': code};
+
+    var response = await _dio.put(ApiPath.verifyPhoneNumber,
+        queryParameters: queryParameters);
+
+    return response.data;
   }
 
   ResponseResult<T> _convertToModel<T>(

@@ -39,7 +39,8 @@ class User {
       referenceId: map['referenceId'],
       createdDate: map['createdDate'],
       updatedDate: map['updatedDate'],
-      business: Business.fromMap(map['business']),
+      business:
+          map['business'] == null ? null : Business.fromMap(map['business']),
       businessSubscriptionExpire: map['businessSubscriptionExpire'],
       fullName: map['fullName'],
       userName: map['userName'],
