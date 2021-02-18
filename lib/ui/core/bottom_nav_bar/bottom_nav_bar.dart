@@ -1,3 +1,4 @@
+import 'package:MobilityIntelMobileApp/ui/views/home/home.dart';
 import 'package:flutter/material.dart';
 
 import 'custom_nav_bar.dart';
@@ -16,25 +17,25 @@ class BottomNavBarState extends State<BottomNavBar> {
   int currentIndex = 0;
   bool _color = true;
   Widget callPage(int current) {
-    // switch (current) {
-    //   case 0:
-    //     return new home();
-    //     break;
-    //   case 1:
-    //     return new market();
-    //     break;
-    //   case 2:
-    //     return new wallet();
-    //     break;
-    //   case 3:
-    //     return new news();
-    //     break;
-    //   case 4:
-    //     return new setting();
-    //     break;
-    //   default:
-    //     return new home();
-    // }
+    switch (current) {
+      case 0:
+        return new Home();
+        break;
+      case 1:
+        //return new market();
+        break;
+      case 2:
+        //return new wallet();
+        break;
+      case 3:
+        //return new news();
+        break;
+      case 4:
+        //return new setting();
+        break;
+      default:
+        return new Home();
+    }
   }
 
   @override
