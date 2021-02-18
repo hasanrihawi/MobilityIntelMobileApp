@@ -2,11 +2,8 @@ import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
-import 'package:MobilityIntelMobileApp/ui/core/bottom_nav_bar/bottom_nav_bar.dart';
+import 'package:MobilityIntelMobileApp/ui/core/main_shell/main_shell.dart';
 import 'package:flutter/material.dart';
-
-import 'forget_password.dart';
-import 'signup.dart';
 
 class Login extends StatefulWidget {
   Login();
@@ -251,7 +248,7 @@ class LoginState extends State<Login> {
                               Navigator.of(context).pushReplacement(
                                   PageRouteBuilder(
                                       pageBuilder: (_, __, ___) =>
-                                          BottomNavBar()));
+                                          MainShell()));
                             }
                           },
                           child: Container(

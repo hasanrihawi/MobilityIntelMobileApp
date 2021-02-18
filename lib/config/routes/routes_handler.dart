@@ -1,7 +1,6 @@
 import 'package:MobilityIntelMobileApp/ui/core/auth/forget_password.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/login.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/signup.dart';
-import 'package:MobilityIntelMobileApp/ui/core/bottom_nav_bar/bottom_nav_bar.dart';
 import 'package:MobilityIntelMobileApp/ui/core/splash_screen/splashScreen.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';

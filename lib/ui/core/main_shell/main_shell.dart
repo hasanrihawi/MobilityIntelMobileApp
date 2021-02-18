@@ -4,16 +4,16 @@ import 'package:flutter/material.dart';
 
 import 'custom_nav_bar.dart';
 
-class BottomNavBar extends StatefulWidget {
+class MainShell extends StatefulWidget {
   ///
   /// Function themeBloc for get data theme from main.dart for double theme dark and white theme
   ///
-  BottomNavBar();
+  MainShell();
 
   BottomNavBarState createState() => BottomNavBarState();
 }
 
-class BottomNavBarState extends State<BottomNavBar> {
+class BottomNavBarState extends State<MainShell> {
   BottomNavBarState();
   int currentIndex = 0;
   bool _color = true;
