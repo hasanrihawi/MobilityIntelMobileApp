@@ -114,9 +114,6 @@ class ForgetPasswordState extends State<ForgetPassword> {
                       child: GestureDetector(
                         onTap: () {
                           Application.router.navigateTo(context, Routes.login);
-                          // Navigator.of(context).pushReplacement(
-                          //     PageRouteBuilder(
-                          //         pageBuilder: (_, __, ___) => new Login()));
                         },
                         child: Container(
                           height: 50.0,

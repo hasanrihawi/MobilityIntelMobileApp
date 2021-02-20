@@ -176,12 +176,7 @@ class card extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 3.0, bottom: 3.0),
       child: InkWell(
-        onTap: () {
-          // Navigator.of(context).push(PageRouteBuilder(
-          //     pageBuilder: (_, __, ___) => new cardDetailHome(
-          //           item: item,
-          //         )));
-        },
+        onTap: () {},
         child: Container(
           height: 70.0,
           width: _width / 2.2,

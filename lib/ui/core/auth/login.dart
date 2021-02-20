@@ -222,10 +222,6 @@ class LoginState extends State<Login> {
                             onTap: () {
                               Application.router
                                   .navigateTo(context, Routes.forgetPassword);
-                              // Navigator.of(context).pushReplacement(
-                              //     PageRouteBuilder(
-                              //         pageBuilder: (_, __, ___) =>
-                              //             ForgetPassword()));
                             },
                             child: Align(
                                 alignment: Alignment.centerRight,
@@ -245,10 +241,8 @@ class LoginState extends State<Login> {
                             final formState = _formKey.currentState;
                             if (formState.validate()) {
                               formState.save();
-                              Navigator.of(context).pushReplacement(
-                                  PageRouteBuilder(
-                                      pageBuilder: (_, __, ___) =>
-                                          MainShell()));
+                              Application.router
+                                  .navigateTo(context, Routes.shell);
                             }
                           },
                           child: Container(
@@ -281,9 +275,6 @@ class LoginState extends State<Login> {
                           onTap: () {
                             Application.router
                                 .navigateTo(context, Routes.signup);
-                            // Navigator.of(context).pushReplacement(
-                            //     PageRouteBuilder(
-                            //         pageBuilder: (_, __, ___) => new SignUp()));
                           },
                           child: Container(
                             height: 50.0,
