@@ -13,4 +13,6 @@ class AssetPath {
   static final banner2 = 'assets/images/banner2.jpg';
   static final banner3 = 'assets/images/banner3.jpg';
   static final banner4 = 'assets/images/banner4.jpg';
+  static final lightMode = "assets/images/lightMode.png";
+  static final darkMode = "assets/images/darkMode.png";
 }

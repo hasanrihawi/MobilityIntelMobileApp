@@ -1,12 +1,9 @@
-import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import 'config/routes/routes.dart';
 import 'config/routes/routes_config.dart';
 import 'config/themes/theme_config.dart';
-import 'ui/core/splash_screen/splashScreen.dart';
 
 void main() {
   runApp(MyApp());
