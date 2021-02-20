@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class DarkThemeColors {
   static final primaryColor = Color(0xFF45C2DA);
+  static final accentColor = Color(0xFF22AE60);
   static final background = Color(0xFF0F233D);
   static final cardColorDark = Colors.black;
   static final fontColorDark = Colors.white;

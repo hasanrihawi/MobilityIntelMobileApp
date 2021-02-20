@@ -29,7 +29,7 @@ class _BottomNavigationDotBarState extends State<BottomNavigationDotBar> {
 
   _afterLayout(_) {
     _color = widget.color ?? Theme.of(context).hintColor;
-    _activeColor = widget.activeColor ?? Theme.of(context).primaryColor;
+    _activeColor = widget.activeColor ?? Theme.of(context).accentColor;
     final sizeBottomBar =
         (_keyBottomBar.currentContext.findRenderObject() as RenderBox).size;
     _numPositionBase = ((sizeBottomBar.width / widget.items.length));

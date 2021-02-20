@@ -19,7 +19,7 @@ class ApplicationTheme {
             scaffoldBackgroundColor: DarkThemeColors.background,
             backgroundColor: DarkThemeColors.blackBackground,
             dividerColor: DarkThemeColors.iconColorDark,
-            accentColor: DarkThemeColors.primaryColor,
+            accentColor: DarkThemeColors.accentColor,
             primaryColor: DarkThemeColors.primaryColor,
             hintColor: DarkThemeColors.fontSecondaryColorDark,
             buttonColor: DarkThemeColors.primaryColor,
