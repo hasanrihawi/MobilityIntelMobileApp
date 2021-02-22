@@ -9,15 +9,18 @@ import 'package:flutter/material.dart';
 part 'theme_event.dart';
 part 'theme_state.dart';
 
-class ThemeBloc extends Bloc<ThemeEvent, ThemeInitial> {
-  ThemeBloc() : super(ThemeInitial(themeData: appThemeData[ThemeEnum.dark]));
+class ThemeBloc extends Bloc<ThemeEvent, ThemeState> {
+  ThemeBloc() : super(DarkThemeState(themeData: appThemeData[ThemeEnum.dark]));
 
   @override
-  Stream<ThemeInitial> mapEventToState(
+  Stream<ThemeState> mapEventToState(
     ThemeEvent event,
   ) async* {
     if (event is ThemeChanged) {
-      yield ThemeInitial(themeData: appThemeData[event.theme]);
+      if (event.theme == ThemeEnum.light)
+        yield LightThemeState(themeData: appThemeData[event.theme]);
+      else
+        yield DarkThemeState(themeData: appThemeData[event.theme]);
     }
   }
 }

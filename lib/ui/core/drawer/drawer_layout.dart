@@ -1,6 +1,9 @@
+import 'package:MobilityIntelMobileApp/config/themes/bloc/theme_bloc.dart';
+import 'package:MobilityIntelMobileApp/config/themes/theme_config.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/utils/icons/app_custom_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DrawerLayout extends StatefulWidget {
   @override
@@ -58,12 +61,14 @@ class _DrawerLayoutState extends State<DrawerLayout> {
                       setState(() {
                         modeImage = AssetPath.darkMode;
                       });
-                      //themeBloc.selectedTheme.add(_buildLightTheme());
+                      BlocProvider.of<ThemeBloc>(context)
+                          .add(ThemeChanged(theme: ThemeEnum.dark));
                     } else {
-                      //themeBloc.selectedTheme.add(_buildDarkTheme());
                       setState(() {
                         modeImage = AssetPath.lightMode;
                       });
+                      BlocProvider.of<ThemeBloc>(context)
+                          .add(ThemeChanged(theme: ThemeEnum.light));
                     }
                   },
                   child: Padding(

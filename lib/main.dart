@@ -38,7 +38,7 @@ class _MyAppState extends State<MyApp> {
 
     return BlocProvider(
       create: (context) => ThemeBloc(),
-      child: BlocBuilder<ThemeBloc, ThemeInitial>(
+      child: BlocBuilder<ThemeBloc, ThemeState>(
         builder: (context, state) {
           return MaterialApp(
             title: 'Mobility Intel',
