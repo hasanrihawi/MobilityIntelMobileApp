@@ -1,4 +1,4 @@
-package com.mobilityintel.MobilityIntelMobileApp;
+package com.mobilityintel.app;
 
 import io.flutter.embedding.android.FlutterActivity;
 
