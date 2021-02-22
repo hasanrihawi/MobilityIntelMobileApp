@@ -241,8 +241,8 @@ class LoginState extends State<Login> {
                             final formState = _formKey.currentState;
                             if (formState.validate()) {
                               formState.save();
-                              Application.router
-                                  .navigateTo(context, Routes.shell);
+                              Application.router.navigateTo(
+                                  context, Routes.completeRegistration);
                             }
                           },
                           child: Container(

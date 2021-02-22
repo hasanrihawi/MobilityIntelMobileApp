@@ -73,6 +73,11 @@ flutter:
     - family: AppCustomIcons
       fonts:
         - asset: assets/fonts/appCustomIcons.ttf
+    - family: RedHatText
+      fonts:
+        - asset: assets/fonts/Red_Hat_Text/RedHatText-Medium.ttf
+        - asset: assets/fonts/Red_Hat_Text/RedHatText-Bold.ttf
+        - asset: assets/fonts/Red_Hat_Text/RedHatText-Regular.ttf
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
