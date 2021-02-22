@@ -1,44 +1,34 @@
 import 'package:flutter/material.dart';
-import 'package:rxdart/rxdart.dart';
-import 'dart:async';
-import 'dark_theme.dart';
+import '../../constants/app_colors.dart';
 
 enum ThemeEnum { dark, light }
 
-class ApplicationTheme {
-  final ThemeEnum name;
-  final ThemeData data;
-
-  const ApplicationTheme(this.name, this.data);
-
-  static ApplicationTheme getDarkTheme() {
-    return ApplicationTheme(
-        ThemeEnum.dark,
-        ThemeData(
-            brightness: Brightness.dark,
-            scaffoldBackgroundColor: DarkThemeColors.background,
-            backgroundColor: DarkThemeColors.blackBackground,
-            dividerColor: DarkThemeColors.iconColorDark,
-            accentColor: DarkThemeColors.accentColor,
-            primaryColor: DarkThemeColors.primaryColor,
-            hintColor: DarkThemeColors.fontSecondaryColorDark,
-            buttonColor: DarkThemeColors.primaryColor,
-            canvasColor: DarkThemeColors.grayBackground,
-            cardColor: DarkThemeColors.grayBackground,
-            textSelectionColor: DarkThemeColors.fontColorDark,
-            textSelectionHandleColor: DarkThemeColors.fontColorDarkTitle));
-  }
-}
-
-class ThemeBloc {
-  final Stream<ThemeData> themeDataStream;
-  final Sink<ApplicationTheme> selectedTheme;
-
-  factory ThemeBloc() {
-    final selectedTheme = PublishSubject<ApplicationTheme>();
-    final themeDataStream = selectedTheme.distinct().map((theme) => theme.data);
-    return ThemeBloc._(themeDataStream, selectedTheme);
-  }
-
-  const ThemeBloc._(this.themeDataStream, this.selectedTheme);
-}
+final appThemeData = {
+  ThemeEnum.dark: ThemeData(
+      brightness: Brightness.dark,
+      scaffoldBackgroundColor: DarkColors.background,
+      backgroundColor: DarkColors.blackBackground,
+      dividerColor: DarkColors.iconColor,
+      accentColor: DarkColors.accentColor,
+      primaryColor: DarkColors.primaryColor,
+      hintColor: DarkColors.fontSecondaryColor,
+      buttonColor: DarkColors.primaryColor,
+      canvasColor: DarkColors.cardColor,
+      cardColor: DarkColors.cardColor,
+      textSelectionColor: DarkColors.fontColor,
+      textSelectionHandleColor: DarkColors.fontColorTitle),
+  ThemeEnum.light: ThemeData(
+    brightness: Brightness.light,
+    scaffoldBackgroundColor: Color(0xFFFDFDFD),
+    //backgroundColor: LightColors.blackBackground,
+    dividerColor: LightColors.iconColor,
+    accentColor: LightColors.primaryColor,
+    primaryColor: LightColors.primaryColor,
+    hintColor: LightColors.fontSecondaryColor,
+    buttonColor: LightColors.primaryColor,
+    canvasColor: LightColors.cardColor,
+    cardColor: LightColors.cardColor,
+    textSelectionColor: LightColors.fontColor,
+    //textSelectionHandleColor: LightColors.fontColorTitle,
+  ),
+};
