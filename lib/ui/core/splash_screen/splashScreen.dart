@@ -28,8 +28,8 @@ class _SplashScreenState extends State<SplashScreen> {
     AuthService appAuth = AuthService();
     var isAuthenticated = await appAuth.isAuthenticated();
     if (isAuthenticated) {
-      appAuth.initAction().then(
-          (value) => Application.router.navigateTo(context, Routes.shell));
+      appAuth.initAction().then((value) =>
+          Application.router.navigateTo(context, Routes.completeRegistration));
     } else
       Application.router.navigateTo(context, Routes.login);
   }
