@@ -1,8 +1,10 @@
+import 'dart:developer';
+
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
-import 'package:MobilityIntelMobileApp/ui/core/main_shell/main_shell.dart';
+import '../auth/authService.dart';
 import 'package:flutter/material.dart';
 
 class Login extends StatefulWidget {
@@ -13,6 +15,7 @@ class Login extends StatefulWidget {
 
 class LoginState extends State<Login> {
   LoginState();
+
   @override
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
@@ -22,6 +25,11 @@ class LoginState extends State<Login> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   Widget build(BuildContext context) {
+    AuthService appAuth = AuthService();
+    // appAuth.isAuthenticated().then((value) => {
+    //       if (value) {Application.router.navigateTo(context, Routes.shell)}
+    //     });
+
     MediaQueryData mediaQuery = MediaQuery.of(context);
     return Form(
       key: _formKey,
@@ -77,173 +85,25 @@ class LoginState extends State<Login> {
                           ],
                         ),
                       ),
-                      Padding(
-                        padding: const EdgeInsets.only(
-                            left: 20.0, right: 20.0, top: 40.0),
-                        child: Column(
-                          children: <Widget>[
-                            Container(
-                              height: 53.5,
-                              decoration: BoxDecoration(
-                                color: Colors.black26,
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(5.0)),
-                                border: Border.all(
-                                  color: Theme.of(context).primaryColor,
-                                  width: 0.15,
-                                ),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.only(
-                                    left: 12.0, right: 12.0, top: 10.0),
-                                child: Theme(
-                                  data:
-                                      ThemeData(hintColor: Colors.transparent),
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(left: 10.0),
-                                    child: TextFormField(
-                                      validator: (input) {
-                                        if (input.isEmpty) {
-                                          return 'Please typle an email';
-                                        }
-                                      },
-                                      onSaved: (input) => _email = input,
-                                      style: new TextStyle(color: Colors.white),
-                                      textAlign: TextAlign.start,
-                                      controller: _emailController,
-                                      keyboardType: TextInputType.emailAddress,
-                                      autocorrect: false,
-                                      autofocus: false,
-                                      decoration: InputDecoration(
-                                          border: InputBorder.none,
-                                          icon: Padding(
-                                            padding: const EdgeInsets.only(
-                                                right: 10.0),
-                                            child: Icon(
-                                              Icons.email,
-                                              color: Theme.of(context)
-                                                  .primaryColor,
-                                              size: 20,
-                                            ),
-                                          ),
-                                          contentPadding: EdgeInsets.all(0.0),
-                                          filled: true,
-                                          fillColor: Colors.transparent,
-                                          labelText: 'Email',
-                                          hintStyle:
-                                              TextStyle(color: Colors.white),
-                                          labelStyle: TextStyle(
-                                            color: Colors.white70,
-                                          )),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      Padding(
-                        padding: const EdgeInsets.only(
-                            left: 20.0, right: 20.0, top: 20.0),
-                        child: Column(
-                          children: <Widget>[
-                            Container(
-                              height: 53.5,
-                              decoration: BoxDecoration(
-                                color: Colors.black26,
-                                //              color: Color(0xFF282E41),
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(5.0)),
-                                border: Border.all(
-                                  color: Theme.of(context).primaryColor,
-                                  width: 0.15,
-                                ),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.only(
-                                    left: 12.0, right: 12.0, top: 10.0),
-                                child: Theme(
-                                  data:
-                                      ThemeData(hintColor: Colors.transparent),
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(left: 10.0),
-                                    child: TextFormField(
-                                      validator: (input) {
-                                        if (input.isEmpty) {
-                                          return 'Please typle an password';
-                                        }
-                                      },
-                                      onSaved: (input) => _pass = input,
-                                      style: new TextStyle(color: Colors.white),
-                                      textAlign: TextAlign.start,
-                                      controller: _passwordController,
-                                      keyboardType: TextInputType.emailAddress,
-                                      autocorrect: false,
-                                      obscureText: true,
-                                      autofocus: false,
-                                      decoration: InputDecoration(
-                                          border: InputBorder.none,
-                                          icon: Padding(
-                                            padding: const EdgeInsets.only(
-                                                right: 10.0),
-                                            child: Icon(
-                                              Icons.vpn_key,
-                                              size: 20,
-                                              color: Theme.of(context)
-                                                  .primaryColor,
-                                            ),
-                                          ),
-                                          contentPadding: EdgeInsets.all(0.0),
-                                          filled: true,
-                                          fillColor: Colors.transparent,
-                                          labelText: 'Password',
-                                          hintStyle:
-                                              TextStyle(color: Colors.white),
-                                          labelStyle: TextStyle(
-                                            color: Colors.white70,
-                                          )),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      ///
-                      /// forgot password
-                      ///
-                      Padding(
-                        padding: const EdgeInsets.only(right: 23.0, top: 9.0),
-                        child: InkWell(
-                            onTap: () {
-                              Application.router
-                                  .navigateTo(context, Routes.forgetPassword);
-                            },
-                            child: Align(
-                                alignment: Alignment.centerRight,
-                                child: Text(
-                                  "Forget Password ?",
-                                  style: TextStyle(
-                                    color: Colors.white70,
-                                    fontSize: 12.0,
-                                  ),
-                                ))),
+                      SizedBox(
+                        height: 100.0,
                       ),
                       Padding(
                         padding: const EdgeInsets.only(
                             left: 20.0, right: 20.0, top: 40.0),
                         child: GestureDetector(
-                          onTap: () {
-                            final formState = _formKey.currentState;
-                            if (formState.validate()) {
-                              formState.save();
-                              Application.router
-                                  .navigateTo(context, Routes.shell);
-                            }
+                          onTap: () async {
+                            // var isAuthenticated =
+                            //     await appAuth.isAuthenticated();
+                            // if (isAuthenticated) {
+                            //   Application.router
+                            //       .navigateTo(context, Routes.shell);
+                            // } else
+                            await appAuth.loginAction().then((value) => {
+                                  log('Got new token, redirect to home'),
+                                  Application.router
+                                      .navigateTo(context, Routes.shell)
+                                });
                           },
                           child: Container(
                             height: 50.0,
@@ -255,7 +115,7 @@ class LoginState extends State<Login> {
                             ),
                             child: Center(
                               child: Text(
-                                "Sign In",
+                                "Get Started",
                                 style: TextStyle(
                                     color: Colors.white,
                                     fontWeight: FontWeight.w400,
@@ -266,40 +126,7 @@ class LoginState extends State<Login> {
                           ),
                         ),
                       ),
-                      SizedBox(
-                        height: 20.0,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 20.0, right: 20.0),
-                        child: GestureDetector(
-                          onTap: () {
-                            Application.router
-                                .navigateTo(context, Routes.signup);
-                          },
-                          child: Container(
-                            height: 50.0,
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(0.0)),
-                              border: Border.all(
-                                color: Theme.of(context).primaryColor,
-                                width: 0.35,
-                              ),
-                            ),
-                            child: Center(
-                              child: Text(
-                                "Create Account",
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w100,
-                                    fontSize: 16.5,
-                                    letterSpacing: 1.2),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
+
 //                  Padding(
 //                    padding: const EdgeInsets.only(left:20.0,right: 20.0,bottom: 15.0),
 //                    child: Container(width: double.infinity,height: 0.15,color: Theme.of(context).primaryColor,),
