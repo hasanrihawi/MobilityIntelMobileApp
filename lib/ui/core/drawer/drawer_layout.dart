@@ -2,7 +2,13 @@ import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/utils/icons/app_custom_icons.dart';
 import 'package:flutter/material.dart';
 
-class DrawerLayout extends StatelessWidget {
+class DrawerLayout extends StatefulWidget {
+  @override
+  _DrawerLayoutState createState() => _DrawerLayoutState();
+}
+
+class _DrawerLayoutState extends State<DrawerLayout> {
+  String modeImage = AssetPath.darkMode;
   @override
   Widget build(BuildContext context) {
     return Drawer(
@@ -15,7 +21,7 @@ class DrawerLayout extends StatelessWidget {
           Stack(
             children: <Widget>[
               Container(
-                height: 250.0,
+                height: 180.0,
                 width: 250.0,
                 decoration: BoxDecoration(
                   borderRadius:
@@ -31,7 +37,7 @@ class DrawerLayout extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(top: 50.0, left: 20.0),
+                padding: const EdgeInsets.only(top: 30.0, left: 20.0),
                 child: Container(
                   height: 100.0,
                   width: 160.0,
@@ -46,6 +52,34 @@ class DrawerLayout extends StatelessWidget {
           Flexible(
             child: new ListView(
               children: <Widget>[
+                InkWell(
+                  onTap: () {
+                    if (modeImage == AssetPath.lightMode) {
+                      setState(() {
+                        modeImage = AssetPath.darkMode;
+                      });
+                      //themeBloc.selectedTheme.add(_buildLightTheme());
+                    } else {
+                      //themeBloc.selectedTheme.add(_buildDarkTheme());
+                      setState(() {
+                        modeImage = AssetPath.lightMode;
+                      });
+                    }
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                        left: 15.0, right: 15.0, top: 10, bottom: 10),
+                    child: Container(
+                      height: 100.0,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.all(Radius.circular(10.0)),
+                          image: DecorationImage(
+                              image: AssetImage(modeImage),
+                              fit: BoxFit.fitWidth)),
+                    ),
+                  ),
+                ),
                 InkWell(
                     onTap: () {
                       // Navigator.of(context).push(PageRouteBuilder(

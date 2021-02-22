@@ -1,0 +1,26 @@
+import 'package:flutter/material.dart';
+
+class DarkColors {
+  static final primaryColor = Color(0xFF45C2DA);
+  static final accentColor = Color(0xFF22AE60);
+  static final background = Color(0xFF0F233D);
+  static final fontColor = Colors.white;
+  static final fontSecondaryColor = Colors.white24;
+  static final iconColor = Colors.white;
+  static final fontColorTitle = Color(0xFF32353E);
+  static final cardColor = Color(0xFF172E4D);
+  static final blackBackground = Color(0xFF12151C);
+  static final bottomBar = Color(0xFF202833);
+}
+
+class LightColors {
+  static final primaryColor = Color(0xFF45C2DA);
+  static final accentColor = Color(0xFF22AE60);
+  static final background = Color(0xFF0F233D);
+  static final cardColor = Colors.white;
+  static final fontColor = Colors.black;
+  static final fontSecondaryColor = Colors.black26;
+  static final iconColor = Colors.black;
+  static final blackBackground = Color(0xFF12151C);
+  static final bottomBar = Color(0xFF202833);
+}
