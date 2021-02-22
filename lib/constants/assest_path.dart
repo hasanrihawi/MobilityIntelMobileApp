@@ -6,10 +6,13 @@
 class AssetPath {
   static final splashScreen = 'assets/images/splash_screen.png';
   static final logo = 'assets/images/logo.png';
+  static final logo2 = 'assets/images/logo2.png';
   static final loginHeader = 'assets/images/loginHeader.png';
   static final signupHeader = 'assets/images/signupHeader.png';
   static final banner1 = 'assets/images/banner1.jpg';
   static final banner2 = 'assets/images/banner2.jpg';
   static final banner3 = 'assets/images/banner3.jpg';
   static final banner4 = 'assets/images/banner4.jpg';
+  static final lightMode = "assets/images/lightMode.png";
+  static final darkMode = "assets/images/darkMode.png";
 }

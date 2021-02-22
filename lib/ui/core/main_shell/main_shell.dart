@@ -1,3 +1,4 @@
+import 'package:MobilityIntelMobileApp/ui/core/drawer/drawer_layout.dart';
 import 'package:MobilityIntelMobileApp/ui/views/home/home.dart';
 import 'package:MobilityIntelMobileApp/utils/icons/app_custom_icons.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +18,8 @@ class BottomNavBarState extends State<MainShell> {
   BottomNavBarState();
   int currentIndex = 0;
   bool _color = true;
+  final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
+
   Widget callPage(int current) {
     switch (current) {
       case 0:
@@ -43,6 +46,8 @@ class BottomNavBarState extends State<MainShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: callPage(currentIndex),
+      key: _scaffoldKey,
+      drawer: DrawerLayout(),
       bottomNavigationBar: BottomNavigationDotBar(
           // Usar -> "BottomNavigationDotBar"
           color: Theme.of(context).hintColor,
@@ -84,7 +89,7 @@ class BottomNavBarState extends State<MainShell> {
                 icon: AppCustomIcons.settings,
                 onTap: () {
                   setState(() {
-                    currentIndex = 4;
+                    _scaffoldKey.currentState.openDrawer();
                   });
                 }),
           ]),

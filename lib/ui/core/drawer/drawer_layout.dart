@@ -1,0 +1,164 @@
+import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
+import 'package:MobilityIntelMobileApp/utils/icons/app_custom_icons.dart';
+import 'package:flutter/material.dart';
+
+class DrawerLayout extends StatefulWidget {
+  @override
+  _DrawerLayoutState createState() => _DrawerLayoutState();
+}
+
+class _DrawerLayoutState extends State<DrawerLayout> {
+  String modeImage = AssetPath.darkMode;
+  @override
+  Widget build(BuildContext context) {
+    return Drawer(
+        child: Container(
+      color: Theme.of(context).canvasColor,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: <Widget>[
+          Stack(
+            children: <Widget>[
+              Container(
+                height: 180.0,
+                width: 250.0,
+                decoration: BoxDecoration(
+                  borderRadius:
+                      BorderRadius.only(bottomRight: Radius.circular(350.0)),
+                  gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      tileMode: TileMode.repeated,
+                      colors: [
+                        Theme.of(context).backgroundColor.withOpacity(0.8),
+                        Theme.of(context).backgroundColor.withOpacity(0.8),
+                      ]),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 30.0, left: 20.0),
+                child: Container(
+                  height: 100.0,
+                  width: 160.0,
+                  decoration: BoxDecoration(
+                      image: DecorationImage(
+                          image: AssetImage(AssetPath.logo2),
+                          fit: BoxFit.fitWidth)),
+                ),
+              ),
+            ],
+          ),
+          Flexible(
+            child: new ListView(
+              children: <Widget>[
+                InkWell(
+                  onTap: () {
+                    if (modeImage == AssetPath.lightMode) {
+                      setState(() {
+                        modeImage = AssetPath.darkMode;
+                      });
+                      //themeBloc.selectedTheme.add(_buildLightTheme());
+                    } else {
+                      //themeBloc.selectedTheme.add(_buildDarkTheme());
+                      setState(() {
+                        modeImage = AssetPath.lightMode;
+                      });
+                    }
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                        left: 15.0, right: 15.0, top: 10, bottom: 10),
+                    child: Container(
+                      height: 100.0,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.all(Radius.circular(10.0)),
+                          image: DecorationImage(
+                              image: AssetImage(modeImage),
+                              fit: BoxFit.fitWidth)),
+                    ),
+                  ),
+                ),
+                InkWell(
+                    onTap: () {
+                      // Navigator.of(context).push(PageRouteBuilder(
+                      //     pageBuilder: (_, __, ___) => new T2_Search()));
+                    },
+                    child: itemDrawer(
+                        AppCustomIcons.profile, 25.0, "Profile", context)),
+                InkWell(
+                    onTap: () {
+                      // Navigator.of(context).push(PageRouteBuilder(
+                      //     pageBuilder: (_, __, ___) => new T2_Investment()));
+                    },
+                    child: itemDrawer(
+                        AppCustomIcons.contactus, 25.0, "Contact Us", context)),
+                InkWell(
+                    onTap: () {
+                      // Navigator.of(context).push(PageRouteBuilder(
+                      //     pageBuilder: (_, __, ___) => new T2_Amount()));
+                    },
+                    child: itemDrawer(
+                        AppCustomIcons.rateus, 15.0, "Rate Us", context)),
+                InkWell(
+                    onTap: () {
+                      // Navigator.of(context).push(PageRouteBuilder(
+                      //     pageBuilder: (_, __, ___) => new T2_Amount()));
+                    },
+                    child: itemDrawer(AppCustomIcons.changepassword, 25.0,
+                        "Change Password", context)),
+                InkWell(
+                    onTap: () {
+                      // Navigator.of(context).push(PageRouteBuilder(
+                      //     pageBuilder: (_, __, ___) => new T2_Amount()));
+                    },
+                    child: itemDrawer(
+                        AppCustomIcons.logout, 25.0, "Log Out", context)),
+                SizedBox(
+                  height: 3.0,
+                )
+              ],
+            ),
+          ),
+//
+        ],
+      ),
+    ));
+  }
+}
+
+Widget itemDrawer(
+    IconData icon, double iconSize, String txt, BuildContext context) {
+  return Padding(
+    padding: const EdgeInsets.only(top: 30.0, left: 20.0),
+    child: Row(
+      children: <Widget>[
+        Container(
+          width: 25,
+          child: Icon(
+            icon,
+            size: iconSize,
+            color: Theme.of(context).accentColor,
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: 20.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                txt,
+                style: TextStyle(color: Colors.white70, fontSize: 15.5),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 8.0),
+              )
+            ],
+          ),
+        )
+      ],
+    ),
+  );
+}
