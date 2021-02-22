@@ -101,8 +101,8 @@ class LoginState extends State<Login> {
                             // } else
                             await appAuth.loginAction().then((value) => {
                                   log('Got new token, redirect to home'),
-                                  Application.router
-                                      .navigateTo(context, Routes.shell)
+                                  Application.router.navigateTo(
+                                      context, Routes.completeRegistration)
                                 });
                           },
                           child: Container(
