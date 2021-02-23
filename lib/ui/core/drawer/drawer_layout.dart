@@ -1,6 +1,11 @@
+import 'package:MobilityIntelMobileApp/config/themes/bloc/theme_bloc.dart';
+import 'package:MobilityIntelMobileApp/config/themes/theme_config.dart';
+import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/utils/icons/app_custom_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class DrawerLayout extends StatefulWidget {
   @override
@@ -8,7 +13,6 @@ class DrawerLayout extends StatefulWidget {
 }
 
 class _DrawerLayoutState extends State<DrawerLayout> {
-  String modeImage = AssetPath.darkMode;
   @override
   Widget build(BuildContext context) {
     return Drawer(
@@ -52,33 +56,39 @@ class _DrawerLayoutState extends State<DrawerLayout> {
           Flexible(
             child: new ListView(
               children: <Widget>[
-                InkWell(
-                  onTap: () {
-                    if (modeImage == AssetPath.lightMode) {
-                      setState(() {
-                        modeImage = AssetPath.darkMode;
-                      });
-                      //themeBloc.selectedTheme.add(_buildLightTheme());
-                    } else {
-                      //themeBloc.selectedTheme.add(_buildDarkTheme());
-                      setState(() {
-                        modeImage = AssetPath.lightMode;
-                      });
-                    }
+                BlocBuilder<ThemeBloc, ThemeState>(
+                  builder: (context, state) {
+                    return FutureBuilder<String>(
+                        future: getCurrentTheme(),
+                        builder: (context, snapshot) {
+                          return InkWell(
+                            onTap: () {
+                              if (state.themeEnum == ThemeEnum.light) {
+                                BlocProvider.of<ThemeBloc>(context)
+                                    .add(ThemeChanged(theme: ThemeEnum.dark));
+                              } else {
+                                BlocProvider.of<ThemeBloc>(context)
+                                    .add(ThemeChanged(theme: ThemeEnum.light));
+                              }
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.only(
+                                  left: 15.0, right: 15.0, top: 10, bottom: 10),
+                              child: Container(
+                                height: 100.0,
+                                width: double.infinity,
+                                decoration: BoxDecoration(
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(10.0)),
+                                    image: DecorationImage(
+                                        image: AssetImage(
+                                            getImageFromState2(snapshot)),
+                                        fit: BoxFit.fitWidth)),
+                              ),
+                            ),
+                          );
+                        });
                   },
-                  child: Padding(
-                    padding: const EdgeInsets.only(
-                        left: 15.0, right: 15.0, top: 10, bottom: 10),
-                    child: Container(
-                      height: 100.0,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.all(Radius.circular(10.0)),
-                          image: DecorationImage(
-                              image: AssetImage(modeImage),
-                              fit: BoxFit.fitWidth)),
-                    ),
-                  ),
                 ),
                 InkWell(
                     onTap: () {
@@ -121,10 +131,32 @@ class _DrawerLayoutState extends State<DrawerLayout> {
               ],
             ),
           ),
-//
+          //
         ],
       ),
     ));
+  }
+
+  Future<String> getCurrentTheme() async {
+    Future<SharedPreferences> _prefs = SharedPreferences.getInstance();
+    final SharedPreferences prefs = await _prefs;
+    final currentTheme = prefs.getString(AppConstants.appUserSelectedTheme);
+    if (currentTheme == null) return ThemeEnum.dark.toString();
+    return currentTheme;
+  }
+
+  String getImageFromState(ThemeEnum themeEnum) {
+    if (themeEnum == ThemeEnum.dark)
+      return AssetPath.lightMode;
+    else
+      return AssetPath.darkMode;
+  }
+
+  String getImageFromState2(AsyncSnapshot<String> snapshot) {
+    if (snapshot.data == ThemeEnum.dark.toString())
+      return AssetPath.lightMode;
+    else
+      return AssetPath.darkMode;
   }
 }
 
@@ -150,7 +182,9 @@ Widget itemDrawer(
             children: <Widget>[
               Text(
                 txt,
-                style: TextStyle(color: Colors.white70, fontSize: 15.5),
+                style: TextStyle(
+                    color: Theme.of(context).textSelectionColor,
+                    fontSize: 15.5),
               ),
               Padding(
                 padding: const EdgeInsets.only(top: 8.0),

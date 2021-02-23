@@ -10,17 +10,18 @@ class DarkColors {
   static final fontColorTitle = Color(0xFF32353E);
   static final cardColor = Color(0xFF172E4D);
   static final blackBackground = Color(0xFF12151C);
-  static final bottomBar = Color(0xFF202833);
+  static final bottomBar = Colors.white;
 }
 
 class LightColors {
   static final primaryColor = Color(0xFF45C2DA);
   static final accentColor = Color(0xFF22AE60);
   static final background = Color(0xFF0F233D);
-  static final cardColor = Colors.white;
+  static final cardColor = Color(0xFFf4f5f7);
   static final fontColor = Colors.black;
   static final fontSecondaryColor = Colors.black26;
   static final iconColor = Colors.black;
+  static final fontColorTitle = Color(0xFF32353E);
   static final blackBackground = Color(0xFF12151C);
   static final bottomBar = Color(0xFF202833);
 }

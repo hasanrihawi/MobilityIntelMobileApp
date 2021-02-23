@@ -1,16 +1,18 @@
 part of 'theme_bloc.dart';
 
 abstract class ThemeState extends Equatable {
-  const ThemeState();
+  final ThemeData themeData;
+  final ThemeEnum themeEnum;
+  const ThemeState(this.themeData, this.themeEnum);
 
   @override
   List<Object> get props => [];
 }
 
-class ThemeInitial extends ThemeState {
-  final ThemeData themeData;
+class DarkThemeState extends ThemeState {
+  DarkThemeState() : super(appThemeData[ThemeEnum.dark], ThemeEnum.dark);
+}
 
-  ThemeInitial({
-    @required this.themeData,
-  });
+class LightThemeState extends ThemeState {
+  LightThemeState() : super(appThemeData[ThemeEnum.light], ThemeEnum.light);
 }
