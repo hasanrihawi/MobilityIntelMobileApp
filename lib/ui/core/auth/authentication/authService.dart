@@ -120,7 +120,7 @@ class AuthService {
   Future<void> initAction() async {
     final storedRefreshToken = await getRefreshToken();
     if (storedRefreshToken == null) {
-      log('No token found');
+      log('No refresh token found');
       loginAction();
       return;
     }

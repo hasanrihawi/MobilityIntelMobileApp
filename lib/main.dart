@@ -1,3 +1,4 @@
+import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,7 +8,19 @@ import 'config/routes/routes_config.dart';
 import 'config/themes/bloc/theme_bloc.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider<ThemeBloc>(
+          create: (BuildContext context) => ThemeBloc(),
+        ),
+        BlocProvider<AuthenticationBloc>(
+          create: (BuildContext context) => AuthenticationBloc(),
+        )
+      ],
+      child: MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatefulWidget {
@@ -17,6 +30,7 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  AuthenticationBloc authenticationBloc;
   _MyAppState() {
     final router = FluroRouter();
     Routes.configureRoutes(router);
@@ -25,6 +39,8 @@ class _MyAppState extends State<MyApp> {
 
   @override
   void initState() {
+    authenticationBloc = AuthenticationBloc();
+    authenticationBloc.add(AppStarted());
     super.initState();
   }
 
@@ -35,20 +51,16 @@ class _MyAppState extends State<MyApp> {
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
     ]);
-
-    return BlocProvider(
-      create: (context) => ThemeBloc(),
-      child: BlocBuilder<ThemeBloc, ThemeInitial>(
-        builder: (context, state) {
-          return MaterialApp(
-            title: 'Mobility Intel',
-            theme: state.themeData,
-            debugShowCheckedModeBanner: false,
-            onGenerateRoute: Application.router.generator,
-            //home: SplashScreen(),
-          );
-        },
-      ),
+    return BlocBuilder<ThemeBloc, ThemeInitial>(
+      builder: (context, state) {
+        return MaterialApp(
+          title: 'Mobility Intel',
+          theme: state.themeData,
+          debugShowCheckedModeBanner: false,
+          onGenerateRoute: Application.router.generator,
+          //home: SplashScreen(),
+        );
+      },
     );
 
     /// StreamBuilder for themeBloc
