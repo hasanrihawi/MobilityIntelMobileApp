@@ -22,7 +22,5 @@ class UserForAdd {
       };
 
   @override
-  String toString() {
-    return this.fullName;
-  }
+  String toString() => this.fullName;
 }

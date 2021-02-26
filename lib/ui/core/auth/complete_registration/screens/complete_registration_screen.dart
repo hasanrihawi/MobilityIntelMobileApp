@@ -1,8 +1,13 @@
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
-import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
+
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
+import 'package:MobilityIntelMobileApp/ui/core/auth/complete_registration/bloc/complete_registration_Bloc_public.dart';
+import 'package:MobilityIntelMobileApp/utils/ui/app_dialogs.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 class CompleteRegistrationScreen extends StatefulWidget {
   @override
@@ -12,17 +17,41 @@ class CompleteRegistrationScreen extends StatefulWidget {
 
 class _CompleteRegistrationScreenState
     extends State<CompleteRegistrationScreen> {
-  @override
   final TextEditingController _fullNameController = TextEditingController();
   final TextEditingController _businessNameController = TextEditingController();
   final TextEditingController _phoneNumberController = TextEditingController();
 
   String _fullName, _businessName, _phoneNumber;
-  bool _agree = false;
+  bool _agree = false, isLoading = false;
+
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   Widget build(BuildContext context) {
-    MediaQueryData mediaQuery = MediaQuery.of(context);
+    return BlocProvider(
+      create: (context) => CompleteRegistrationBloc(),
+      child: BlocConsumer<CompleteRegistrationBloc, CompleteRegistrationState>(
+        listener: (context, state) {
+          if (state is RegistrationProfileInitial) {
+            ///Initial state
+          }
+          if (state is RegistrationProfileLoading) {
+            isLoading = true;
+          }
+          if (state is RegistrationProfileComplated) {
+            Application.router.navigateTo(context, Routes.verifyPhone);
+          }
+          if (state is RegistrationProfileError) {
+            isLoading = false;
+            // show the dialog
+            showErrorDialog(context, state.errorMessage);
+          }
+        },
+        builder: (context, state) => _buildForm(context),
+      ),
+    );
+  }
+
+  Widget _buildForm(BuildContext context) {
     return Form(
       key: _formKey,
       child: Scaffold(
@@ -122,7 +151,7 @@ class _CompleteRegistrationScreenState
                                     style: new TextStyle(color: Colors.white),
                                     textAlign: TextAlign.start,
                                     controller: _fullNameController,
-                                    keyboardType: TextInputType.emailAddress,
+                                    keyboardType: TextInputType.name,
                                     autocorrect: false,
                                     autofocus: false,
                                     decoration: InputDecoration(
@@ -179,7 +208,7 @@ class _CompleteRegistrationScreenState
                                     style: new TextStyle(color: Colors.white),
                                     textAlign: TextAlign.start,
                                     controller: _businessNameController,
-                                    keyboardType: TextInputType.emailAddress,
+                                    keyboardType: TextInputType.name,
                                     autocorrect: false,
                                     autofocus: false,
                                     decoration: InputDecoration(
@@ -229,14 +258,19 @@ class _CompleteRegistrationScreenState
                                   child: TextFormField(
                                     validator: (input) {
                                       if (input.isEmpty) {
-                                        return 'Please typle phone number';
+                                        return 'Please type phone number';
                                       }
                                     },
-                                    onSaved: (input) => _businessName = input,
+                                    onSaved: (input) => _phoneNumber = input,
                                     style: new TextStyle(color: Colors.white),
                                     textAlign: TextAlign.start,
-                                    controller: _businessNameController,
-                                    keyboardType: TextInputType.emailAddress,
+                                    controller: _phoneNumberController,
+                                    keyboardType: TextInputType.phone,
+                                    inputFormatters: <TextInputFormatter>[
+                                      new MaskTextInputFormatter(
+                                          mask: '+# (###) ###-##-###',
+                                          filter: {"#": RegExp(r'[0-9]')})
+                                    ],
                                     autocorrect: false,
                                     autofocus: false,
                                     decoration: InputDecoration(
@@ -245,8 +279,9 @@ class _CompleteRegistrationScreenState
                                         filled: true,
                                         fillColor: Colors.transparent,
                                         labelText: 'Phone Number',
+                                        hintText: "+1 (234) 567-89-01",
                                         hintStyle:
-                                            TextStyle(color: Colors.white),
+                                            TextStyle(color: Colors.white30),
                                         labelStyle: TextStyle(
                                             color: Colors.white70,
                                             fontSize: 20)),
@@ -260,35 +295,61 @@ class _CompleteRegistrationScreenState
                       SizedBox(
                         height: 20.0,
                       ),
-                      CheckboxListTile(
-                        controlAffinity: ListTileControlAffinity.leading,
-                        value: _agree,
-                        title: Text(
-                            " I agree to the Privacy Policy and Terms of Service",
-                            style: TextStyle(
-                              fontFamily: "RedHatText",
-                              fontSize: 20,
-                              fontWeight: FontWeight.normal,
-                            )),
-                        checkColor: Theme.of(context).textSelectionColor,
-                        activeColor: Theme.of(context).accentColor,
-                        onChanged: (bool value) {
-                          setState(() {
-                            _agree = value;
-                          });
+                      FormField(
+                        builder: (state) {
+                          return CheckboxListTile(
+                            controlAffinity: ListTileControlAffinity.leading,
+                            value: _agree,
+                            title: Text(
+                                " I agree to the Privacy Policy and Terms of Service",
+                                style: TextStyle(
+                                  fontFamily: "RedHatText",
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.normal,
+                                )),
+                            checkColor: Theme.of(context).textSelectionColor,
+                            subtitle: Text(
+                              state.errorText ?? '',
+                              style: TextStyle(
+                                color: Theme.of(context).errorColor,
+                              ),
+                            ),
+                            activeColor: Theme.of(context).accentColor,
+                            onChanged: (bool value) {
+                              setState(() {
+                                _agree = value;
+                              });
+                            },
+                          );
                         },
+                        validator: (value) {
+                          if (!_agree) {
+                            return 'You need to accept terms';
+                          } else {
+                            return null;
+                          }
+                        },
+                        autovalidate: true,
                       ),
 
                       Padding(
                         padding: const EdgeInsets.only(
-                            left: 20.0, right: 20.0, top: 40.0),
+                            left: 20.0, right: 20.0, top: 20.0),
                         child: GestureDetector(
                           onTap: () {
                             final formState = _formKey.currentState;
                             if (formState.validate()) {
+                              formState.validate();
                               formState.save();
-                              Application.router
-                                  .navigateTo(context, Routes.shell);
+
+                              final submitProfileEvent = new SubmitProfileEvent(
+                                  _fullName, _businessName, _phoneNumber);
+
+                              final completeRegistrationBloc =
+                                  BlocProvider.of<CompleteRegistrationBloc>(
+                                      context);
+
+                              completeRegistrationBloc.add(submitProfileEvent);
                             }
                           },
                           child: Container(
@@ -299,22 +360,31 @@ class _CompleteRegistrationScreenState
                                   BorderRadius.all(Radius.circular(0.0)),
                               color: Theme.of(context).canvasColor,
                             ),
-                            child: Center(
-                              child: Text(
-                                "Next",
-                                style: TextStyle(
-                                    color: Theme.of(context).accentColor,
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 20.0,
-                                    letterSpacing: 1.0),
-                              ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Center(
+                                  child: Text(
+                                    "Next",
+                                    style: TextStyle(
+                                        color: Theme.of(context).accentColor,
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 20.0,
+                                        letterSpacing: 1.0),
+                                  ),
+                                ),
+                                SizedBox(width: 10),
+                                Visibility(
+                                    visible: isLoading,
+                                    child: SizedBox(
+                                        width: 20,
+                                        height: 20,
+                                        child: new CircularProgressIndicator()))
+                              ],
                             ),
                           ),
                         ),
-                      ),
-
-                      SizedBox(
-                        height: 20.0,
                       ),
                     ],
                   ),
