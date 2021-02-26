@@ -4,8 +4,6 @@ import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:flutter/material.dart';
 
-import 'login.dart';
-
 class ForgetPassword extends StatefulWidget {
   ForgetPassword();
   @override

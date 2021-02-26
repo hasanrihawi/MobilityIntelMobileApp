@@ -53,7 +53,7 @@ class BottomNavBarState extends State<MainShell> {
           color: Theme.of(context).hintColor,
           items: <BottomNavigationDotBarItem>[
             BottomNavigationDotBarItem(
-                colorIcon: Colors.white,
+                colorIcon: Theme.of(context).bottomAppBarColor,
                 icon: AppCustomIcons.home,
                 onTap: () {
                   setState(() {
@@ -61,7 +61,7 @@ class BottomNavBarState extends State<MainShell> {
                   });
                 }),
             BottomNavigationDotBarItem(
-                colorIcon: Colors.white,
+                colorIcon: Theme.of(context).bottomAppBarColor,
                 icon: AppCustomIcons.networking,
                 onTap: () {
                   setState(() {
@@ -69,7 +69,7 @@ class BottomNavBarState extends State<MainShell> {
                   });
                 }),
             BottomNavigationDotBarItem(
-                colorIcon: Colors.white,
+                colorIcon: Theme.of(context).bottomAppBarColor,
                 icon: AppCustomIcons.pricing,
                 onTap: () {
                   setState(() {
@@ -77,7 +77,7 @@ class BottomNavBarState extends State<MainShell> {
                   });
                 }),
             BottomNavigationDotBarItem(
-                colorIcon: Colors.white,
+                colorIcon: Theme.of(context).bottomAppBarColor,
                 icon: AppCustomIcons.watchlist,
                 onTap: () {
                   setState(() {
@@ -85,7 +85,7 @@ class BottomNavBarState extends State<MainShell> {
                   });
                 }),
             BottomNavigationDotBarItem(
-                colorIcon: Colors.white,
+                colorIcon: Theme.of(context).bottomAppBarColor,
                 icon: AppCustomIcons.settings,
                 onTap: () {
                   setState(() {

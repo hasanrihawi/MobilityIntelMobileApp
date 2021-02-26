@@ -4,8 +4,9 @@ import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
-import '../auth/authService.dart';
 import 'package:flutter/material.dart';
+
+import '../authService.dart';
 
 class Login extends StatefulWidget {
   Login();

@@ -2,8 +2,7 @@ import 'dart:async';
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
-import 'package:MobilityIntelMobileApp/ui/core/auth/authService.dart';
-import 'package:MobilityIntelMobileApp/ui/core/auth/login.dart';
+import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/authService.dart';
 import 'package:flutter/material.dart';
 
 /// Component UI
