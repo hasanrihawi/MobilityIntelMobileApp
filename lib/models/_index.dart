@@ -5,3 +5,4 @@ export 'response_result.dart';
 export 'user.dart';
 export 'userForAdd.dart';
 export 'userForUpdate.dart';
+export 'InitialProfile.dart';

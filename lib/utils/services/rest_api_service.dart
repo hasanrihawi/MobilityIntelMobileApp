@@ -65,6 +65,10 @@ class RestApiService {
     return result;
   }
 
+  Future initialProfile(InitialProfile model) async {
+    return await _dio.post(ApiPath.profile, data: model.toJson());
+  }
+
   Future updateUser(UserForUpdate model) async {
     return await _dio.put(ApiPath.users, data: model.toJson());
   }
