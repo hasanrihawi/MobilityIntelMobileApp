@@ -50,7 +50,7 @@ class AuthService {
             ),
       );
       final idToken = parseIdToken(result.idToken);
-      final profile = await getUserDetails(result.accessToken);
+      // final profile = await getUserDetails(result.accessToken);
       setToken(result);
       await saveImportantInfo(result);
     } catch (e, s) {
@@ -81,6 +81,7 @@ class AuthService {
 
   // ignore: missing_return
   Future<void> logout() async {
+    log('Logout');
     final SharedPreferences prefs = await _prefs;
     prefs.remove(AuthConstants.refreshToken);
     prefs.remove(AuthConstants.accessToken);
@@ -91,7 +92,7 @@ class AuthService {
     if (token.refreshToken != null) {
       await prefs.setString(AuthConstants.refreshToken, token.refreshToken);
     }
-    await prefs.setString(AuthConstants.accessToken, token.accessToken);
+    await prefs.setString(AuthConstants.accessToken, token.idToken);
   }
 
   Future<String> getToken() async {

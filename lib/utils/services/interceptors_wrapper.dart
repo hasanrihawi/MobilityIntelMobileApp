@@ -5,10 +5,10 @@ import 'package:dio/dio.dart';
 
 class AppInterceptors extends InterceptorsWrapper {
   @override
-  Future onRequest(RequestOptions options) {
+  Future onRequest(RequestOptions options) async {
     print(options.baseUrl + options.path);
     AuthService auth = new AuthService();
-    var accessToken = auth.getToken();
+    var accessToken = await auth.getToken();
     if (accessToken == null) {
       log('trying to send request withour token exist');
       return super.onRequest(options);
