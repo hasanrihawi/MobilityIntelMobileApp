@@ -1,3 +1,4 @@
+import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:flutter/material.dart';
 import '../../constants/app_colors.dart';
 
@@ -17,7 +18,8 @@ final appThemeData = {
       cardColor: DarkColors.cardColor,
       textSelectionColor: DarkColors.fontColor,
       textSelectionHandleColor: DarkColors.fontColorTitle,
-      bottomAppBarColor: DarkColors.bottomBar),
+      bottomAppBarColor: DarkColors.bottomBar,
+      fontFamily: AppConstants.fontFamily),
   ThemeEnum.light: ThemeData(
       brightness: Brightness.light,
       scaffoldBackgroundColor: Color(0xFFFDFDFD),
@@ -31,5 +33,6 @@ final appThemeData = {
       cardColor: LightColors.cardColor,
       textSelectionColor: LightColors.fontColor,
       textSelectionHandleColor: LightColors.fontColorTitle,
-      bottomAppBarColor: LightColors.bottomBar),
+      bottomAppBarColor: LightColors.bottomBar,
+      fontFamily: AppConstants.fontFamily),
 };
