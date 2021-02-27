@@ -134,7 +134,8 @@ class LoginState extends State<Login> {
                             );
                           },
                           listener: (BuildContext context, state) {
-                            if (state is AuthenticationAuthenticated) {
+                            if (state
+                                is AuthenticationAuthenticatedNeedInformation) {
                               Application.router.navigateTo(
                                   context, Routes.completeRegistration);
                             }
