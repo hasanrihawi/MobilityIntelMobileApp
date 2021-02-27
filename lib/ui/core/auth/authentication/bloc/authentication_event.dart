@@ -14,15 +14,22 @@ class AppStarted extends AuthenticationEvent {
   String toString() => 'AppStarted';
 }
 
+class NewTokenRequested extends AuthenticationEvent {
+  NewTokenRequested() : super();
+
+  @override
+  String toString() => 'NewTokenRequested';
+}
+
 class LoggedIn extends AuthenticationEvent {
   LoggedIn() : super();
 
   @override
-  String toString() => 'LoggedIn ';
+  String toString() => 'LoggedIn';
 }
 
 class LoggedOut extends AuthenticationEvent {
-  LoggedOut(List<String> list) : super();
+  LoggedOut() : super();
 
   @override
   String toString() => 'LoggedOut';

@@ -4,7 +4,9 @@ import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
+import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../authService.dart';
 
@@ -92,39 +94,52 @@ class LoginState extends State<Login> {
                       Padding(
                         padding: const EdgeInsets.only(
                             left: 20.0, right: 20.0, top: 40.0),
-                        child: GestureDetector(
-                          onTap: () async {
-                            // var isAuthenticated =
-                            //     await appAuth.isAuthenticated();
-                            // if (isAuthenticated) {
-                            //   Application.router
-                            //       .navigateTo(context, Routes.shell);
-                            // } else
-                            await appAuth.loginAction().then((value) => {
-                                  log('Got new token, redirect to home'),
-                                  Application.router.navigateTo(
-                                      context, Routes.completeRegistration)
-                                });
-                          },
-                          child: Container(
-                            height: 50.0,
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(0.0)),
-                              color: Theme.of(context).primaryColor,
-                            ),
-                            child: Center(
-                              child: Text(
-                                "Get Started",
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 20.0,
-                                    letterSpacing: 1.0),
+                        child: BlocConsumer<AuthenticationBloc,
+                            AuthenticationState>(
+                          builder: (BuildContext context, state) {
+                            return GestureDetector(
+                              onTap: () async {
+                                BlocProvider.of<AuthenticationBloc>(context)
+                                    .add(NewTokenRequested());
+                                // var isAuthenticated =
+                                //     await appAuth.isAuthenticated();
+                                // if (isAuthenticated) {
+                                //   Application.router
+                                //       .navigateTo(context, Routes.shell);
+                                // } else
+                                // await appAuth.loginAction().then((value) => {
+                                //       log('Got new token, redirect to home'),
+                                //       Application.router.navigateTo(context,
+                                //           Routes.completeRegistration)
+                                //     });
+                              },
+                              child: Container(
+                                height: 50.0,
+                                width: double.infinity,
+                                decoration: BoxDecoration(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(0.0)),
+                                  color: Theme.of(context).primaryColor,
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    "Get Started",
+                                    style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 20.0,
+                                        letterSpacing: 1.0),
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
+                            );
+                          },
+                          listener: (BuildContext context, state) {
+                            if (state is AuthenticationAuthenticated) {
+                              Application.router.navigateTo(
+                                  context, Routes.completeRegistration);
+                            }
+                          },
                         ),
                       ),
 
