@@ -1,5 +1,8 @@
 import 'dart:async';
+import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
+import 'package:MobilityIntelMobileApp/ui/shared/widgets/FlatRoundedButton.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_pro/carousel_pro.dart';
 import 'package:flutter_sparkline/flutter_sparkline.dart';
@@ -15,9 +18,8 @@ class HomeState extends State<Home> {
   bool loadCard = true;
 
   @override
-  @override
   void initState() {
-    Timer(Duration(seconds: 3), () {
+    Timer(Duration(seconds: 2), () {
       setState(() {
         loadCard = false;
       });
@@ -55,7 +57,34 @@ class HomeState extends State<Home> {
                     AssetImage(AssetPath.banner4),
                   ],
                 )),
-            SizedBox(height: 10.0),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.only(left: 10, right: 5),
+                      height: 35,
+                      alignment: Alignment.center,
+                      child: Text(
+                        "Market Ratio",
+                        style: TextStyle(fontSize: 18),
+                      ),
+                    ),
+                    Icon(
+                      CupertinoIcons.info_circle_fill,
+                      color: SharedColors.successColor,
+                      size: 25,
+                    )
+                  ],
+                ),
+                flatRoundedButton("View All", Theme.of(context).canvasColor,
+                    SharedColors.textLightBlueColor, 111, 28, 14, () => {})
+              ],
+            ),
 
             ///
             ///
@@ -66,100 +95,22 @@ class HomeState extends State<Home> {
 
             loadCard ? _loadingCardAnimation(context) : _cardLoaded(context),
 
-            ///
-            /// Tab bar custom
-            ///
             Container(
-              height: 700.0,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Expanded(
-                    child: DefaultTabController(
-                      length: 2,
-                      child: new Scaffold(
-                        appBar: PreferredSize(
-                          preferredSize:
-                              Size.fromHeight(53.0), // here the desired height
-                          child: new AppBar(
-                            backgroundColor:
-                                Theme.of(context).scaffoldBackgroundColor,
-                            elevation: 0.0,
-                            centerTitle: true,
-                            flexibleSpace: SafeArea(
-                              child: Container(
-                                child: Padding(
-                                  padding: const EdgeInsets.only(right: 100.0),
-                                  child: new TabBar(
-                                    indicatorColor:
-                                        Theme.of(context).primaryColor,
-                                    labelColor: Theme.of(context).primaryColor,
-                                    unselectedLabelColor:
-                                        Theme.of(context).textSelectionColor,
-                                    indicatorSize: TabBarIndicatorSize.label,
-                                    tabs: [
-                                      new Tab(
-                                        child: Row(
-                                          children: <Widget>[
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  left: 4.0),
-                                              child: Icon(
-                                                IconData(0xe900,
-                                                    fontFamily: 'gainers'),
-                                                size: 15.0,
-                                              ),
-                                            ),
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  left: 8.0),
-                                              child: Text(
-                                                "Gainers",
-                                                style: TextStyle(
-                                                    fontFamily: "Sans"),
-                                              ),
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                      new Tab(
-                                        child: Row(
-                                          children: <Widget>[
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  left: 8.0),
-                                              child: Icon(
-                                                IconData(0xe901,
-                                                    fontFamily: 'loser'),
-                                                size: 15.0,
-                                              ),
-                                            ),
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  left: 8.0),
-                                              child: Text("Loser"),
-                                            )
-                                          ],
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                            automaticallyImplyLeading: false,
-                          ),
-                        ),
-                        body: Padding(
-                            padding: const EdgeInsets.only(top: 10.0),
-                            child: new Container()),
-                      ),
-                    ),
-                  ),
-                ],
+              padding: EdgeInsets.only(
+                  top: 20,
+                  bottom: 10,
+                  left: MediaQuery.of(context).size.width / 8,
+                  right: MediaQuery.of(context).size.width / 8),
+              child: Text(
+                "Want to find information prices for any product?",
+                style: TextStyle(
+                    color: Theme.of(context).textSelectionColor,
+                    fontWeight: FontWeight.w500,
+                    fontSize: 18),
               ),
             ),
+            flatRoundedButton("Get Started", Theme.of(context).canvasColor,
+                SharedColors.textLightBlueColor, 111, 28, 14, () => {})
           ],
         ),
       ),
@@ -167,9 +118,9 @@ class HomeState extends State<Home> {
   }
 }
 
-class card extends StatelessWidget {
-  gridHome item;
-  card(this.item);
+class Card extends StatelessWidget {
+  final gridHome item;
+  Card(this.item);
   @override
   Widget build(BuildContext context) {
     double _width = MediaQuery.of(context).size.width;
@@ -190,62 +141,43 @@ class card extends StatelessWidget {
                     spreadRadius: 1.0,
                     offset: Offset(0.1, 1.0))
               ]),
-          child: Stack(
-            children: <Widget>[
-              Padding(
-                padding: const EdgeInsets.only(top: 12.0, left: 10.0),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      item.name,
-                      style: TextStyle(
-                          color: Theme.of(context).textSelectionColor,
-                          fontFamily: "Popins",
-                          fontWeight: FontWeight.w500,
-                          fontSize: 14.0),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(right: 6.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            item.valueMarket,
-                            style: TextStyle(
-                                color: item.chartColor,
-                                fontFamily: "Gotik",
-                                fontSize: 13.5),
-                          ),
-                          Text(
-                            item.valuePercent,
-                            style: TextStyle(color: item.chartColor),
-                          ),
-                        ],
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: Container(
-                  height: 30.0,
-                  child: new Sparkline(
-                    data: item.data,
-                    lineWidth: 0.3,
-                    fillMode: FillMode.below,
-                    lineColor: item.chartColor,
-                    fillGradient: new LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: item.chartColorGradient,
-                    ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: <Widget>[
+                  Text(
+                    item.name,
+                    style: TextStyle(
+                        color: Theme.of(context).textSelectionColor,
+                        fontWeight: FontWeight.w500,
+                        fontSize: 20),
                   ),
-                ),
+                  Row(
+                    children: [
+                      Icon(
+                        CupertinoIcons.chevron_up,
+                        color: SharedColors.successColor,
+                        size: 32,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 6.0),
+                        child: Text(
+                          item.valueMarket + "%",
+                          style: TextStyle(
+                              color: item.chartColor,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 22),
+                        ),
+                      ),
+                    ],
+                  )
+                ],
               ),
+              Image.asset(AssetPath.appleBrand, height: 35.0),
             ],
           ),
         ),
@@ -254,9 +186,9 @@ class card extends StatelessWidget {
   }
 }
 
-class cardLoading extends StatelessWidget {
-  gridHome item;
-  cardLoading(this.item);
+class CardLoading extends StatelessWidget {
+  final gridHome item;
+  CardLoading(this.item);
   @override
   Widget build(BuildContext context) {
     double _width = MediaQuery.of(context).size.width;
@@ -353,7 +285,7 @@ Widget _loadingCardAnimation(BuildContext context) {
       primary: false,
       children: List.generate(
         listGridHome.length,
-        (index) => cardLoading(listGridHome[index]),
+        (index) => CardLoading(listGridHome[index]),
       ));
 }
 
@@ -373,6 +305,6 @@ Widget _cardLoaded(BuildContext context) {
       primary: false,
       children: List.generate(
         listGridHome.length,
-        (index) => card(listGridHome[index]),
+        (index) => Card(listGridHome[index]),
       ));
 }

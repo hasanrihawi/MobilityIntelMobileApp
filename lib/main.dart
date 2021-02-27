@@ -3,9 +3,12 @@ import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'config/routes/routes.dart';
 import 'config/routes/routes_config.dart';
 import 'config/themes/bloc/theme_bloc.dart';
+import 'config/themes/theme_config.dart';
+import 'constants/app_constants.dart';
 
 void main() {
   runApp(
@@ -58,29 +61,26 @@ class _MyAppState extends State<MyApp> {
 
     return BlocBuilder<ThemeBloc, ThemeState>(
       builder: (context, state) {
-        return MaterialApp(
-          title: 'Mobility Intel',
-          theme: state.themeData,
-          debugShowCheckedModeBanner: false,
-          onGenerateRoute: Application.router.generator,
-          //home: SplashScreen(),
-        );
+        return FutureBuilder<String>(
+            future: getCurrentTheme(),
+            builder: (context, snapshot) {
+              return MaterialApp(
+                title: 'Mobility Intel',
+                theme: state.themeData,
+                debugShowCheckedModeBanner: false,
+                onGenerateRoute: Application.router.generator,
+                //home: SplashScreen(),
+              );
+            });
       },
     );
+  }
 
-    /// StreamBuilder for themeBloc
-    // return StreamBuilder<ThemeData>(
-    //   initialData: ApplicationTheme.getDarkTheme().data,
-    //   stream: _themeBloc.themeDataStream,
-    //   builder: (BuildContext context, AsyncSnapshot<ThemeData> snapshot) {
-    //     return MaterialApp(
-    //       title: 'Mobility Intel',
-    //       theme: snapshot.data,
-    //       debugShowCheckedModeBanner: false,
-    //       onGenerateRoute: Application.router.generator,
-    //       //home: SplashScreen(),
-    //     );
-    //   },
-    // );
+  Future<String> getCurrentTheme() async {
+    Future<SharedPreferences> _prefs = SharedPreferences.getInstance();
+    final SharedPreferences prefs = await _prefs;
+    final currentTheme = prefs.getString(AppConstants.appUserSelectedTheme);
+    if (currentTheme == null) return ThemeEnum.dark.toString();
+    return currentTheme;
   }
 }
