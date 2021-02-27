@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 
 var rootHandler = Handler(
     handlerFunc: (BuildContext context, Map<String, List<String>> params) {
-  return CompleteRegistrationScreen();
+  return VerifyPhoneScreen();
 });
 
 var shellHandler = Handler(
