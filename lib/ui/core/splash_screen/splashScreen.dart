@@ -1,9 +1,15 @@
 import 'dart:async';
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
+import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/authService.dart';
+import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/core/auth/complete_registration/screens/complete_registration_screen.dart';
+import 'package:MobilityIntelMobileApp/ui/core/auth/login/login.dart';
+import 'package:MobilityIntelMobileApp/ui/core/main_shell/main_shell.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Component UI
 class SplashScreen extends StatefulWidget {
@@ -33,58 +39,63 @@ class _SplashScreenState extends State<SplashScreen> {
       Application.router.navigateTo(context, Routes.login);
   }
 
-  /// Declare startTime to InitState
-  @override
-  void initState() {
-    super.initState();
-    startTime();
-  }
-
   /// Code Create UI Splash Screen
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: Container(
-        /// Set Background image in splash screen layout (Click to open code)
-        decoration: BoxDecoration(
-            image: DecorationImage(
-                image: AssetImage(AssetPath.splashScreen), fit: BoxFit.cover)),
-        child: Container(
-          /// Set gradient black in image splash screen (Click to open code)
-          decoration: BoxDecoration(
-              gradient: LinearGradient(
-                  colors: [
-                Color.fromRGBO(0, 0, 0, 0.1),
-                Color.fromRGBO(0, 0, 0, 0.1)
-              ],
-                  begin: FractionalOffset.topCenter,
-                  end: FractionalOffset.bottomCenter)),
-          child: Center(
-            child: Container(
+    return SafeArea(child: BlocBuilder<AuthenticationBloc, AuthenticationState>(
+      builder: (context, state) {
+        AuthenticationBloc authBloc;
+        authBloc = BlocProvider.of<AuthenticationBloc>(context);
+        if (state is AuthenticationLoading) {
+          return splashUi();
+        }
+        if (state is AuthenticationUnauthenticated) {
+          print('Splash AuthenticationUnauthenticated');
+          return Login();
+        }
+        if (state is AuthenticationAuthenticated) {
+          print('Splash AuthenticationAuthenticated');
+          return MainShell();
+        }
+        if (state is AuthenticationAuthenticatedNeedInformation) {
+          print('Splash AuthenticationAuthenticated');
+          return CompleteRegistrationScreen();
+        }
+        if (state is AuthenticationFailure) {
+          print('Splash AuthenticationFailure');
+          // show error message
+          return Center(
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  // Row(
-                  //   mainAxisAlignment: MainAxisAlignment.center,
-                  //   children: <Widget>[
-                  //     Image.asset(AssetPath.logo, height: 35.0),
-                  //     Padding(
-                  //       padding: const EdgeInsets.only(left: 17.0, top: 7.0),
-                  //       child: Text(
-                  //         "Mobility Intel",
-                  //         style: TextStyle(
-                  //             fontFamily: "Sans",
-                  //             color: Colors.white,
-                  //             fontSize: 32.0,
-                  //             fontWeight: FontWeight.w300,
-                  //             letterSpacing: 3.9),
-                  //       ),
-                  //     ),
-                  //   ],
-                  // ),
-                ],
-              ),
-            ),
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: <Widget>[
+              Text('error'),
+              FlatButton(
+                textColor: Theme.of(context).primaryColor,
+                child: Text('Retry'),
+                onPressed: () {
+                  authBloc.add(NewTokenRequested());
+                },
+              )
+            ],
+          ));
+        }
+        print('show Splash');
+        // show splash screen
+        return splashUi();
+      },
+    ));
+  }
+
+  Scaffold splashUi() {
+    return Scaffold(
+      backgroundColor: DarkColors.background,
+      body: Container(
+        height: double.infinity,
+        width: double.infinity,
+        decoration: BoxDecoration(color: DarkColors.background),
+        child: Center(
+          child: CircularProgressIndicator(
+            backgroundColor: DarkColors.background,
           ),
         ),
       ),

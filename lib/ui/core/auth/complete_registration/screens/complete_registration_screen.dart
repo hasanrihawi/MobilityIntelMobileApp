@@ -38,6 +38,7 @@ class _CompleteRegistrationScreenState
             isLoading = true;
           }
           if (state is RegistrationProfileComplated) {
+            isLoading = false;
             Application.router.navigateTo(context, Routes.verifyPhone);
           }
           if (state is RegistrationProfileError) {
@@ -68,16 +69,16 @@ class _CompleteRegistrationScreenState
               ///
               /// Set image in top
               ///
-              Padding(
-                padding: const EdgeInsets.only(top: 35, left: 30),
-                child: Container(
-                  width: 156,
-                  decoration: BoxDecoration(
-                      image: DecorationImage(
-                          image: AssetImage(AssetPath.logo2),
-                          alignment: Alignment.topLeft)),
-                ),
-              ),
+              // Padding(
+              //   padding: const EdgeInsets.only(top: 35, left: 30),
+              //   child: Container(
+              //     width: 156,
+              //     decoration: BoxDecoration(
+              //         image: DecorationImage(
+              //             image: AssetImage(AssetPath.logo2),
+              //             alignment: Alignment.topLeft)),
+              //   ),
+              // ),
               Container(
                 height: double.infinity,
                 width: double.infinity,
@@ -87,7 +88,19 @@ class _CompleteRegistrationScreenState
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: <Widget>[
                       Padding(
-                        padding: EdgeInsets.only(top: 120, left: 60),
+                        padding: const EdgeInsets.only(top: 25, left: 28),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Image.asset(
+                              AssetPath.logo2,
+                              width: 156,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(top: 20, left: 60),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: <Widget>[
@@ -268,7 +281,7 @@ class _CompleteRegistrationScreenState
                                     keyboardType: TextInputType.phone,
                                     inputFormatters: <TextInputFormatter>[
                                       new MaskTextInputFormatter(
-                                          mask: '+# (###) ###-##-###',
+                                          mask: '+###############',
                                           filter: {"#": RegExp(r'[0-9]')})
                                     ],
                                     autocorrect: false,
@@ -279,7 +292,6 @@ class _CompleteRegistrationScreenState
                                         filled: true,
                                         fillColor: Colors.transparent,
                                         labelText: 'Phone Number',
-                                        hintText: "+1 (234) 567-89-01",
                                         hintStyle:
                                             TextStyle(color: Colors.white30),
                                         labelStyle: TextStyle(
@@ -300,13 +312,19 @@ class _CompleteRegistrationScreenState
                           return CheckboxListTile(
                             controlAffinity: ListTileControlAffinity.leading,
                             value: _agree,
-                            title: Text(
-                                " I agree to the Privacy Policy and Terms of Service",
-                                style: TextStyle(
-                                  fontFamily: "RedHatText",
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.normal,
-                                )),
+                            title: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                    " I agree to the Privacy Policy and Terms of Service",
+                                    style: TextStyle(
+                                      fontFamily: "RedHatText",
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.normal,
+                                    )),
+                              ],
+                            ),
                             checkColor: Theme.of(context).textSelectionColor,
                             subtitle: Text(
                               state.errorText ?? '',
@@ -324,7 +342,7 @@ class _CompleteRegistrationScreenState
                         },
                         validator: (value) {
                           if (!_agree) {
-                            return 'You need to accept terms';
+                            return 'You have to accept terms to continue';
                           } else {
                             return null;
                           }
