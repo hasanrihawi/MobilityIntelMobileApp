@@ -11,6 +11,7 @@ class DarkColors {
   static final cardColor = Color(0xFF172E4D);
   static final blackBackground = Color(0xFF12151C);
   static final bottomBar = Colors.white;
+  static final highlightColor = Color(0xFF1f2c40);
 }
 
 class LightColors {
@@ -24,6 +25,7 @@ class LightColors {
   static final fontColorTitle = Color(0xFF32353E);
   static final blackBackground = Color(0xFF12151C);
   static final bottomBar = Color(0xFF202833);
+  static final highlightColor = Color(0xFFf4f5f7);
 }
 
 class SharedColors {

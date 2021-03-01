@@ -28,6 +28,7 @@ class HomeState extends State<Home> {
   }
 
   Widget build(BuildContext context) {
+    final ScrollController _scrollController = ScrollController();
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -102,7 +103,8 @@ class HomeState extends State<Home> {
                   left: MediaQuery.of(context).size.width / 8,
                   right: MediaQuery.of(context).size.width / 8),
               child: Text(
-                "Want to find information prices for any product?",
+                "Want to find price information for any product?",
+                textAlign: TextAlign.center,
                 style: TextStyle(
                     color: Theme.of(context).textSelectionColor,
                     fontWeight: FontWeight.w500,
@@ -110,7 +112,69 @@ class HomeState extends State<Home> {
               ),
             ),
             flatRoundedButton("Get Started", Theme.of(context).canvasColor,
-                SharedColors.textLightBlueColor, 111, 28, 14, () => {})
+                SharedColors.textLightBlueColor, 111, 28, 14, () => {}),
+
+            Column(
+              children: [
+                Container(
+                  padding: EdgeInsets.only(
+                      top: 0,
+                      bottom: 10,
+                      left: MediaQuery.of(context).size.width / 35,
+                      right: MediaQuery.of(context).size.width / 35),
+                  child: Container(
+                    color: Theme.of(context).canvasColor,
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
+                              child: Text(
+                                "Your Preferred Topics To Listen on:",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    color: Theme.of(context).textSelectionColor,
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 11),
+                              ),
+                            ),
+                            PopupMenuButton<int>(
+                              icon: Icon(
+                                CupertinoIcons.ellipsis,
+                                size: 20,
+                              ),
+                              itemBuilder: (context) => [
+                                PopupMenuItem(
+                                  value: 1,
+                                  child: Text("Customize"),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        ConstrainedBox(
+                          constraints: BoxConstraints(maxHeight: 145),
+                          child: ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: 50,
+                              itemBuilder: (context, index) => Container(
+                                    padding: EdgeInsets.fromLTRB(10, 0, 0, 0),
+                                    width: 100.0,
+                                    child: CircularInfoCard(index),
+                                  )),
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+
+            SizedBox(
+              height: 10,
+            )
           ],
         ),
       ),
@@ -118,9 +182,75 @@ class HomeState extends State<Home> {
   }
 }
 
-class Card extends StatelessWidget {
+class CircularInfoCard extends StatelessWidget {
+  final int item;
+  CircularInfoCard(this.item);
+  @override
+  Widget build(BuildContext context) {
+    // double _width = MediaQuery.of(context).size.width;
+    return Padding(
+      padding: const EdgeInsets.only(top: 3.0, bottom: 3.0),
+      child: InkWell(
+        onTap: () {},
+        child: Column(
+          children: [
+            Container(
+              height: 90.0,
+              width: 90.0,
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(100)),
+                  color: Theme.of(context).scaffoldBackgroundColor,
+                  boxShadow: [
+                    BoxShadow(
+                        color: Theme.of(context)
+                            .scaffoldBackgroundColor
+                            .withOpacity(0.15),
+                        blurRadius: 1.0,
+                        spreadRadius: 1.0,
+                        offset: Offset(0.1, 1.0))
+                  ]),
+              child: Column(
+                children: [
+                  Container(
+                    child: Text(
+                      "29",
+                      style: TextStyle(
+                          color: SharedColors.successColor,
+                          fontWeight: FontWeight.w900,
+                          fontSize: 35),
+                    ),
+                  ),
+                  Container(
+                    width: 60,
+                    child: Text(
+                      "New Discussion",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          color: Theme.of(context).textSelectionColor,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 12),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Text(
+              "Apple",
+              style: TextStyle(
+                  color: Theme.of(context).textSelectionColor,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 22),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class RatioCard extends StatelessWidget {
   final gridHome item;
-  Card(this.item);
+  RatioCard(this.item);
   @override
   Widget build(BuildContext context) {
     double _width = MediaQuery.of(context).size.width;
@@ -305,6 +435,6 @@ Widget _cardLoaded(BuildContext context) {
       primary: false,
       children: List.generate(
         listGridHome.length,
-        (index) => Card(listGridHome[index]),
+        (index) => RatioCard(listGridHome[index]),
       ));
 }
