@@ -1,7 +1,6 @@
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
-import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
-import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
+
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/verify_phone/bloc/verify_phone_bloc_public.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/flatRoundedButton.dart';
@@ -9,6 +8,7 @@ import 'package:MobilityIntelMobileApp/utils/ui/app_dialogs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 class VerifyPhoneScreen extends StatefulWidget {
@@ -30,10 +30,14 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
       create: (context) => VerifyPhoneBloc(),
       child: BlocConsumer<VerifyPhoneBloc, VerifyPhoneState>(
         listener: (context, state) {
+          EasyLoading.dismiss();
+
           if (state is VerifyPhoneInitial) {
             ///Initial state
           } else if (state is VerifyPhoneLoading) {
-            isLoading = true;
+            //isLoading = true;
+            EasyLoading.show(
+                status: 'loading...', maskType: EasyLoadingMaskType.black);
           } else if (state is VerifyPhoneCodeResent) {
             isLoading = false;
           } else if (state is VerifyPhoneSuccess) {
@@ -41,7 +45,9 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
             Application.router.navigateTo(context, Routes.verifyPhone);
           } else if (state is VerifyPhoneFailed) {
             isLoading = false;
-            showErrorDialog(context, "The code you have enter is wrong");
+            //showErrorDialog(context, "The code you have enter is wrong");
+            EasyLoading.showError('Failed with Error',
+                duration: Duration(seconds: 5));
           } else if (state is VerifyPhoneError) {
             isLoading = false;
             showErrorDialog(context, state.errorMessage);
