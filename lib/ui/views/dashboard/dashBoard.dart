@@ -10,11 +10,11 @@ import 'package:shimmer/shimmer.dart';
 
 import 'modelGridHome.dart';
 
-class Home extends StatefulWidget {
-  HomeState createState() => HomeState();
+class DashBoard extends StatefulWidget {
+  DashBoardState createState() => DashBoardState();
 }
 
-class HomeState extends State<Home> {
+class DashBoardState extends State<DashBoard> {
   bool loadCard = true;
 
   @override
@@ -159,11 +159,8 @@ class HomeState extends State<Home> {
                           child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               itemCount: 50,
-                              itemBuilder: (context, index) => Container(
-                                    padding: EdgeInsets.fromLTRB(10, 0, 0, 0),
-                                    width: 100.0,
-                                    child: CircularInfoCard(index),
-                                  )),
+                              itemBuilder: (context, index) =>
+                                  CircularInfoCard(index)),
                         )
                       ],
                     ),
@@ -188,18 +185,19 @@ class CircularInfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // double _width = MediaQuery.of(context).size.width;
-    return Padding(
-      padding: const EdgeInsets.only(top: 3.0, bottom: 3.0),
+    return Container(
+      padding: EdgeInsets.only(top: 5),
+      width: 100,
       child: InkWell(
         onTap: () {},
         child: Column(
           children: [
             Container(
-              height: 90.0,
-              width: 90.0,
+              height: 85.0,
+              width: 85.0,
               decoration: BoxDecoration(
-                  borderRadius: BorderRadius.all(Radius.circular(100)),
                   color: Theme.of(context).scaffoldBackgroundColor,
+                  shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
                         color: Theme.of(context)
@@ -233,6 +231,9 @@ class CircularInfoCard extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+            SizedBox(
+              height: 10,
             ),
             Text(
               "Apple",
