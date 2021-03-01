@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/authService.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
 
 part 'authentication_event.dart';
 part 'authentication_state.dart';
@@ -19,24 +18,54 @@ class AuthenticationBloc
     AuthService authservice = new AuthService();
 
     if (event is AppStarted) {
+      yield AuthenticationLoading();
       final bool hasToken = await authservice.isAuthenticated();
+      print('Auth Bloc appStarted');
 
       if (hasToken) {
-        yield AuthenticationAuthenticated();
+        print('Auth Bloc init token');
+        await authservice.initAction();
+        var isRegesterationCompleated = await authservice.getBusinessName();
+        print('Business name is ' + isRegesterationCompleated.toString());
+        if (isRegesterationCompleated == null) {
+          yield AuthenticationAuthenticatedNeedInformation();
+        } else
+          yield AuthenticationAuthenticated();
       } else {
+        print('Auth Bloc AuthenticationUnauthenticated');
+        yield AuthenticationUnauthenticated();
+      }
+    }
+
+    if (event is NewTokenRequested) {
+      print('Auth Bloc New TokenRequested');
+      yield AuthenticationLoading();
+      await authservice.loginAction();
+      if (await authservice.isAuthenticated()) {
+        print('Auth Bloc isAuthenticated');
+        var isRegesterationCompleated = await authservice.getBusinessName();
+        print('Business name is ' + isRegesterationCompleated.toString());
+        if (isRegesterationCompleated == null) {
+          yield AuthenticationAuthenticatedNeedInformation();
+        } else
+          yield AuthenticationAuthenticated();
+      } else {
+        print('Auth Bloc NOT isAuthenticated');
         yield AuthenticationUnauthenticated();
       }
     }
 
     if (event is LoggedIn) {
+      print('Auth Bloc LoggedIn');
       yield AuthenticationLoading();
-      //  await authservice.initAction();
+      await authservice.initAction();
       yield AuthenticationAuthenticated();
     }
 
     if (event is LoggedOut) {
+      print('Auth Bloc LoggedOut');
       yield AuthenticationLoading();
-      // await userRepository.deleteToken();
+      await authservice.logout();
       yield AuthenticationUnauthenticated();
     }
   }

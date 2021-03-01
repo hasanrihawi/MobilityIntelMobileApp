@@ -56,6 +56,11 @@ class _MyAppState extends State<MyApp> {
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
     ]);
+    AuthenticationBloc authBloc;
+    authBloc = BlocProvider.of<AuthenticationBloc>(context);
+    authBloc.add(LoggedOut());
+    authBloc.add(AppStarted());
+
     return BlocBuilder<ThemeBloc, ThemeState>(
       builder: (context, state) {
         return FutureBuilder<String>(
