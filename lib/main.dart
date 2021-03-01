@@ -3,6 +3,8 @@ import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 import 'config/routes/routes.dart';
 import 'config/routes/routes_config.dart';
@@ -63,6 +65,7 @@ class _MyAppState extends State<MyApp> {
                 title: 'Mobility Intel',
                 theme: state.themeData,
                 debugShowCheckedModeBanner: false,
+                builder: EasyLoading.init(),
                 onGenerateRoute: Application.router.generator,
                 //home: SplashScreen(),
               );

@@ -281,7 +281,7 @@ class _CompleteRegistrationScreenState
                                     keyboardType: TextInputType.phone,
                                     inputFormatters: <TextInputFormatter>[
                                       new MaskTextInputFormatter(
-                                          mask: '+# (###) ###-##-###',
+                                          mask: '+###############',
                                           filter: {"#": RegExp(r'[0-9]')})
                                     ],
                                     autocorrect: false,
@@ -292,7 +292,6 @@ class _CompleteRegistrationScreenState
                                         filled: true,
                                         fillColor: Colors.transparent,
                                         labelText: 'Phone Number',
-                                        hintText: "+1 (234) 567-89-01",
                                         hintStyle:
                                             TextStyle(color: Colors.white30),
                                         labelStyle: TextStyle(
