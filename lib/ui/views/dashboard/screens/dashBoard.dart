@@ -1,14 +1,15 @@
-import 'dart:async';
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/FlatRoundedButton.dart';
+import 'package:MobilityIntelMobileApp/ui/views/dashboard/bloc/dashboard_bloc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_pro/carousel_pro.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sparkline/flutter_sparkline.dart';
 import 'package:shimmer/shimmer.dart';
 
-import 'modelGridHome.dart';
+import '../modelGridHome.dart';
 
 class DashBoard extends StatefulWidget {
   DashBoardState createState() => DashBoardState();
@@ -19,16 +20,32 @@ class DashBoardState extends State<DashBoard> {
 
   @override
   void initState() {
-    Timer(Duration(seconds: 2), () {
-      setState(() {
-        loadCard = false;
-      });
-    });
+    // Timer(Duration(seconds: 2), () {
+    //   setState(() {
+    //     loadCard = false;
+    //   });
+    // });
     super.initState();
   }
 
   Widget build(BuildContext context) {
     final ScrollController _scrollController = ScrollController();
+    return BlocProvider(
+      create: (context) => DashboardBloc(),
+      child: BlocConsumer<DashboardBloc, DashboardState>(
+        listener: (context, state) {
+          if (state != null) {}
+        },
+        builder: (context, state) => buildScaffold(context, state),
+      ),
+    );
+  }
+
+  Scaffold buildScaffold(BuildContext context, DashboardState state) {
+    final loadScreenDataEvent = new LoadScreenDataEvent();
+    final dashboardBloc = BlocProvider.of<DashboardBloc>(context);
+    dashboardBloc.add(loadScreenDataEvent);
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
