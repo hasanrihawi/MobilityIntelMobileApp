@@ -9,8 +9,8 @@ class AuthService {
   final FlutterAppAuth appAuth = FlutterAppAuth();
   Future<SharedPreferences> _prefs = SharedPreferences.getInstance();
 
-  Map<String, dynamic> parseIdToken(String idToken) {
-    final parts = idToken.split(r'.');
+  Map<String, dynamic> parseToken(String token) {
+    final parts = token.split(r'.');
     assert(parts.length == 3);
 
     return jsonDecode(
@@ -39,9 +39,13 @@ class AuthService {
         AuthorizationTokenRequest(
             AuthConstants.AUTH0_CLIENT_ID, AuthConstants.AUTH0_REDIRECT_URI,
             issuer: AuthConstants.AUTH0_ISSUER,
+            additionalParameters: {
+              'audience': 'https://mobilityintel.com'
+            },
             scopes: [
               'openid',
               'profile',
+              'email',
               'offline_access'
             ],
             promptValues: [
@@ -49,7 +53,7 @@ class AuthService {
             ] // ignore any existing session; force interactive login prompt
             ),
       );
-      final idToken = parseIdToken(result.idToken);
+      final token = parseToken(result.accessToken);
       // final profile = await getUserDetails(result.accessToken);
       setToken(result);
       await saveImportantInfo(result);
@@ -92,7 +96,8 @@ class AuthService {
     if (token.refreshToken != null) {
       await prefs.setString(AuthConstants.refreshToken, token.refreshToken);
     }
-    await prefs.setString(AuthConstants.accessToken, token.idToken);
+
+    await prefs.setString(AuthConstants.accessToken, token.accessToken);
   }
 
   Future<String> getToken() async {
@@ -107,11 +112,11 @@ class AuthService {
 
   Future<void> saveImportantInfo(TokenResponse token) async {
     final SharedPreferences prefs = await _prefs;
-    var idtoken = parseIdToken(token.idToken);
+    var accessToken = parseToken(token.accessToken);
     // final profile = await getUserDetails(token.accessToken);
     //log('user info is: $profile');
     await prefs.setString(AuthConstants.businessName,
-        idtoken["https://mobilityintel.com/businessName"]);
+        accessToken["https://mobilityintel.com/businessName"]);
   }
 
   Future<void> initAction() async {
@@ -129,7 +134,7 @@ class AuthService {
         refreshToken: storedRefreshToken,
       ));
 
-      final idToken = parseIdToken(response.idToken);
+      final token = parseToken(response.accessToken);
 
       await setToken(response);
     } catch (e, s) {
