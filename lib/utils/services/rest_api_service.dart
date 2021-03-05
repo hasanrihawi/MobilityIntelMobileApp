@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:MobilityIntelMobileApp/constants/api_path.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
+import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
 
 import 'package:dio/dio.dart';
 
@@ -75,6 +76,15 @@ class RestApiService {
 
   Future updateUser(UserForUpdate model) async {
     return await _dio.put(ApiPath.users, data: model.toJson());
+  }
+
+  Future<BrandsDailyList> getBrandsDaily() async {
+    final response = await _dio.get(ApiPath.brands_Daily);
+    BrandsDailyList result;
+    if (response.statusCode == HttpStatus.ok) {
+      result = BrandsDailyList.fromMap(response.data);
+    }
+    return result;
   }
 
   Future<bool> verifyPhoneNumber(String code) async {

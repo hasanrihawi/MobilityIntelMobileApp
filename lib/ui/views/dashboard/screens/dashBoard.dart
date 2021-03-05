@@ -1,34 +1,51 @@
-import 'dart:async';
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/FlatRoundedButton.dart';
+import 'package:MobilityIntelMobileApp/ui/views/dashboard/bloc/dashboard_bloc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_pro/carousel_pro.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sparkline/flutter_sparkline.dart';
 import 'package:shimmer/shimmer.dart';
 
-import 'modelGridHome.dart';
+import '../modelGridHome.dart';
 
-class Home extends StatefulWidget {
-  HomeState createState() => HomeState();
+class DashBoard extends StatefulWidget {
+  DashBoardState createState() => DashBoardState();
 }
 
-class HomeState extends State<Home> {
+class DashBoardState extends State<DashBoard> {
   bool loadCard = true;
 
   @override
   void initState() {
-    Timer(Duration(seconds: 2), () {
-      setState(() {
-        loadCard = false;
-      });
-    });
+    // Timer(Duration(seconds: 2), () {
+    //   setState(() {
+    //     loadCard = false;
+    //   });
+    // });
     super.initState();
   }
 
   Widget build(BuildContext context) {
     final ScrollController _scrollController = ScrollController();
+    return BlocProvider(
+      create: (context) => DashboardBloc(),
+      child: BlocConsumer<DashboardBloc, DashboardState>(
+        listener: (context, state) {
+          if (state != null) {}
+        },
+        builder: (context, state) => buildScaffold(context, state),
+      ),
+    );
+  }
+
+  Scaffold buildScaffold(BuildContext context, DashboardState state) {
+    final loadScreenDataEvent = new LoadScreenDataEvent();
+    final dashboardBloc = BlocProvider.of<DashboardBloc>(context);
+    dashboardBloc.add(loadScreenDataEvent);
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -159,11 +176,8 @@ class HomeState extends State<Home> {
                           child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               itemCount: 50,
-                              itemBuilder: (context, index) => Container(
-                                    padding: EdgeInsets.fromLTRB(10, 0, 0, 0),
-                                    width: 100.0,
-                                    child: CircularInfoCard(index),
-                                  )),
+                              itemBuilder: (context, index) =>
+                                  CircularInfoCard(index)),
                         )
                       ],
                     ),
@@ -188,18 +202,19 @@ class CircularInfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // double _width = MediaQuery.of(context).size.width;
-    return Padding(
-      padding: const EdgeInsets.only(top: 3.0, bottom: 3.0),
+    return Container(
+      padding: EdgeInsets.only(top: 5),
+      width: 100,
       child: InkWell(
         onTap: () {},
         child: Column(
           children: [
             Container(
-              height: 90.0,
-              width: 90.0,
+              height: 85.0,
+              width: 85.0,
               decoration: BoxDecoration(
-                  borderRadius: BorderRadius.all(Radius.circular(100)),
                   color: Theme.of(context).scaffoldBackgroundColor,
+                  shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
                         color: Theme.of(context)
@@ -233,6 +248,9 @@ class CircularInfoCard extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+            SizedBox(
+              height: 10,
             ),
             Text(
               "Apple",
