@@ -2,6 +2,7 @@ import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
+import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/complete_registration/bloc/complete_registration_Bloc_public.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/app_dialogs.dart';
 import 'package:flutter/material.dart';
@@ -85,20 +86,43 @@ class _CompleteRegistrationScreenState
                 child: SingleChildScrollView(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Padding(
-                        padding: const EdgeInsets.only(top: 25, left: 28),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Image.asset(
-                              AssetPath.logo2,
-                              width: 156,
+                      Row(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 25, left: 28),
+                            child: Column(
+                              children: [
+                                Image.asset(
+                                  AssetPath.logo2,
+                                  width: 156,
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
+                          ),
+                          Spacer(),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 25, right: 28),
+                            child: GestureDetector(
+                              onTap: () {
+                                BlocProvider.of<AuthenticationBloc>(context)
+                                    .add(LoggedOut());
+                              },
+                              child: Text(
+                                "Logout",
+                                style: TextStyle(
+                                  fontFamily: "RedHatText",
+                                  color: Colors.white,
+                                  fontSize: 16.0,
+                                  fontWeight: FontWeight.normal,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
+
                       Padding(
                         padding: EdgeInsets.only(top: 20, left: 60),
                         child: Row(
