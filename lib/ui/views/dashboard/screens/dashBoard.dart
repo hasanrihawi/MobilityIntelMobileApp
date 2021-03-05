@@ -1,5 +1,6 @@
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
+import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/FlatRoundedButton.dart';
 import 'package:MobilityIntelMobileApp/ui/views/dashboard/bloc/dashboard_bloc.dart';
 import 'package:flutter/cupertino.dart';
@@ -17,9 +18,12 @@ class DashBoard extends StatefulWidget {
 
 class DashBoardState extends State<DashBoard> {
   bool loadCard = true;
+  DashboardBloc dashboardBloc;
 
   @override
   void initState() {
+    dashboardBloc = DashboardBloc();
+    dashboardBloc.add(LoadScreenDataEvent());
     // Timer(Duration(seconds: 2), () {
     //   setState(() {
     //     loadCard = false;
@@ -28,12 +32,21 @@ class DashBoardState extends State<DashBoard> {
     super.initState();
   }
 
+  @override
+  void dispose() {
+    super.dispose();
+    dashboardBloc.close();
+  }
+
   Widget build(BuildContext context) {
     final ScrollController _scrollController = ScrollController();
     return BlocProvider(
-      create: (context) => DashboardBloc(),
+      create: (context) => dashboardBloc,
       child: BlocConsumer<DashboardBloc, DashboardState>(
         listener: (context, state) {
+          // final loadScreenDataEvent = new LoadScreenDataEvent();
+          // final dashboardBloc = BlocProvider.of<DashboardBloc>(context);
+          // dashboardBloc.add(loadScreenDataEvent);
           if (state != null) {}
         },
         builder: (context, state) => buildScaffold(context, state),
@@ -42,10 +55,6 @@ class DashBoardState extends State<DashBoard> {
   }
 
   Scaffold buildScaffold(BuildContext context, DashboardState state) {
-    final loadScreenDataEvent = new LoadScreenDataEvent();
-    final dashboardBloc = BlocProvider.of<DashboardBloc>(context);
-    dashboardBloc.add(loadScreenDataEvent);
-
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -99,8 +108,6 @@ class DashBoardState extends State<DashBoard> {
                     )
                   ],
                 ),
-                flatRoundedButton("View All", Theme.of(context).canvasColor,
-                    SharedColors.textLightBlueColor, 111, 28, 14, () => {})
               ],
             ),
 
@@ -111,7 +118,10 @@ class DashBoardState extends State<DashBoard> {
             /// Card to set card loading animation
             ///
 
-            loadCard ? _loadingCardAnimation(context) : _cardLoaded(context),
+            if (state is DashboardLoadingFinished)
+              _cardLoaded(context, state)
+            else
+              _loadingCardAnimation(context),
 
             Container(
               padding: EdgeInsets.only(
@@ -267,7 +277,7 @@ class CircularInfoCard extends StatelessWidget {
 }
 
 class RatioCard extends StatelessWidget {
-  final gridHome item;
+  final BrandsDaily item;
   RatioCard(this.item);
   @override
   Widget build(BuildContext context) {
@@ -298,7 +308,7 @@ class RatioCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: <Widget>[
                   Text(
-                    item.name,
+                    item.brandName,
                     style: TextStyle(
                         color: Theme.of(context).textSelectionColor,
                         fontWeight: FontWeight.w500,
@@ -307,16 +317,22 @@ class RatioCard extends StatelessWidget {
                   Row(
                     children: [
                       Icon(
-                        CupertinoIcons.chevron_up,
-                        color: SharedColors.successColor,
+                        item.ratio > 0
+                            ? CupertinoIcons.chevron_up
+                            : CupertinoIcons.chevron_down,
+                        color: item.ratio > 0
+                            ? SharedColors.successColor
+                            : SharedColors.failerColor,
                         size: 32,
                       ),
                       Padding(
                         padding: const EdgeInsets.only(left: 6.0),
                         child: Text(
-                          item.valueMarket + "%",
+                          item.ratio.toString() + "%",
                           style: TextStyle(
-                              color: item.chartColor,
+                              color: item.ratio > 0
+                                  ? SharedColors.successColor
+                                  : SharedColors.failerColor,
                               fontWeight: FontWeight.bold,
                               fontSize: 22),
                         ),
@@ -442,17 +458,27 @@ Widget _loadingCardAnimation(BuildContext context) {
 /// Calling ImageLoaded animation for set a grid layout
 ///
 ///
-Widget _cardLoaded(BuildContext context) {
-  return GridView.count(
-      shrinkWrap: true,
-      padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 0.0),
-      crossAxisSpacing: 12.0,
-      mainAxisSpacing: 12.0,
-      childAspectRatio: 1.745,
-      crossAxisCount: 2,
-      primary: false,
-      children: List.generate(
-        listGridHome.length,
-        (index) => RatioCard(listGridHome[index]),
-      ));
+Widget _cardLoaded(BuildContext context, DashboardLoadingFinished state) {
+  // ConstrainedBox(
+  //   constraints: BoxConstraints(maxHeight: 145),
+  //   child: ListView.builder(
+  //       scrollDirection: Axis.horizontal,
+  //       itemCount: 50,
+  //       itemBuilder: (context, index) => CircularInfoCard(index)),
+  // );
+  return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: 230),
+      child: GridView.count(
+          shrinkWrap: true,
+          scrollDirection: Axis.horizontal,
+          padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 0.0),
+          crossAxisSpacing: 12.0,
+          mainAxisSpacing: 12.0,
+          childAspectRatio: 0.58,
+          crossAxisCount: 2,
+          primary: false,
+          children: List.generate(
+            state.brandsDailyList.length,
+            (index) => RatioCard(state.brandsDailyList[index]),
+          )));
 }
