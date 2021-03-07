@@ -44,8 +44,6 @@ class _MyAppState extends State<MyApp> {
 
   @override
   void initState() {
-    authenticationBloc = AuthenticationBloc();
-    authenticationBloc.add(AppStarted());
     super.initState();
   }
 
@@ -56,10 +54,9 @@ class _MyAppState extends State<MyApp> {
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
     ]);
-    AuthenticationBloc authBloc;
-    authBloc = BlocProvider.of<AuthenticationBloc>(context);
-    //  authBloc.add(LoggedOut());
-    authBloc.add(AppStarted());
+
+    //force logout
+    // BlocProvider.of<AuthenticationBloc>(context).add(LoggedOut());
 
     return BlocBuilder<ThemeBloc, ThemeState>(
       builder: (context, state) {

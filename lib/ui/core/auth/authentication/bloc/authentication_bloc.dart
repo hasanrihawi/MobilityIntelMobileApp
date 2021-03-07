@@ -28,6 +28,7 @@ class AuthenticationBloc
         var isRegesterationCompleated = await authservice.getBusinessName();
         print('Business name is ' + isRegesterationCompleated.toString());
         if (isRegesterationCompleated == null) {
+          print('AuthenticationAuthenticatedNeedInformation');
           yield AuthenticationAuthenticatedNeedInformation();
         } else
           yield AuthenticationAuthenticated();

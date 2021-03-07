@@ -1,11 +1,4 @@
-import 'dart:developer';
-import 'dart:ffi';
-
-import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
-import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
-import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
-import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/authService.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,12 +14,8 @@ class LoginState extends State<Login> with TickerProviderStateMixin {
   LoginState();
 
   @override
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
-
-  @override
   void dispose() {
-    bool _introShow = false;
+     _introShow = false;
     super.dispose();
   }
 
@@ -40,7 +29,7 @@ class LoginState extends State<Login> with TickerProviderStateMixin {
     //   widget1Opacity = 1.0;
     // });
     animationController = AnimationController(
-      duration: Duration(seconds: 1),
+      duration: Duration(seconds: 2),
       vsync: this,
     );
 
