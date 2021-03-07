@@ -13,7 +13,8 @@ class DashboardLoading extends DashboardState {}
 
 class DashboardLoadingFinished extends DashboardState {
   final List<BrandsDaily> brandsDailyList;
-  DashboardLoadingFinished(this.brandsDailyList);
+  final List<UserTopics> userTopicsList;
+  DashboardLoadingFinished(this.brandsDailyList, this.userTopicsList);
 }
 
 class Error extends DashboardState {
