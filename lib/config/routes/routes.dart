@@ -12,6 +12,7 @@ class Routes {
   static String forgetPassword = "/auth/forget_password";
   static String verifyPhone = "/auth/verifyPhone";
   static String completeRegistration = "/auth/completeRegistration";
+  static String initialTags = "/auth/initialTags";
 
   static void configureRoutes(FluroRouter router) {
     router.notFoundHandler = Handler(
@@ -30,5 +31,6 @@ class Routes {
     router.define(forgetPassword, handler: forgetPasswordHandler);
     router.define(completeRegistration, handler: completeRegistrationHandler);
     router.define(verifyPhone, handler: verifyPhoneHandler);
+    router.define(initialTags, handler: initialTagsHandler);
   }
 }

@@ -74,6 +74,10 @@ class RestApiService {
     return await _dio.post(ApiPath.resendCode);
   }
 
+  Future initialTags(List<String> model) async {
+    return await _dio.post(ApiPath.userTopics, data: model);
+  }
+
   Future updateUser(UserForUpdate model) async {
     return await _dio.put(ApiPath.users, data: model.toJson());
   }
