@@ -11,8 +11,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sparkline/flutter_sparkline.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../modelGridHome.dart';
-
 class DashBoard extends StatefulWidget {
   DashBoardState createState() => DashBoardState();
 }
@@ -25,11 +23,6 @@ class DashBoardState extends State<DashBoard> {
   void initState() {
     dashboardBloc = DashboardBloc();
     dashboardBloc.add(LoadScreenDataEvent());
-    // Timer(Duration(seconds: 2), () {
-    //   setState(() {
-    //     loadCard = false;
-    //   });
-    // });
     super.initState();
   }
 
@@ -45,9 +38,6 @@ class DashBoardState extends State<DashBoard> {
       create: (context) => dashboardBloc,
       child: BlocConsumer<DashboardBloc, DashboardState>(
         listener: (context, state) {
-          // final loadScreenDataEvent = new LoadScreenDataEvent();
-          // final dashboardBloc = BlocProvider.of<DashboardBloc>(context);
-          // dashboardBloc.add(loadScreenDataEvent);
           if (state != null) {}
         },
         builder: (context, state) => buildScaffold(context, state),
@@ -112,17 +102,7 @@ class DashBoardState extends State<DashBoard> {
               ],
             ),
 
-            ///
-            ///
-            /// check the condition if image data from server firebase loaded or no
-            /// if image loaded true (image still downloading from server)
-            /// Card to set card loading animation
-            ///
-
-            if (state is DashboardLoadingFinished)
-              _cardLoaded(context, state)
-            else
-              _loadingCardAnimation(context),
+            marketRationWidget(context, state),
 
             Container(
               padding: EdgeInsets.only(
@@ -152,73 +132,110 @@ class DashBoardState extends State<DashBoard> {
       ),
     );
   }
+}
 
-  Column userTopicsWidget(BuildContext context, DashboardState state) {
-    return Column(
-      children: [
-        Container(
-          padding: EdgeInsets.only(
-              top: 0,
-              bottom: 10,
-              left: MediaQuery.of(context).size.width / 35,
-              right: MediaQuery.of(context).size.width / 35),
-          child: Container(
-            color: Theme.of(context).canvasColor,
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
-                      child: Text(
-                        "Your Preferred Topics To Listen on:",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            color: Theme.of(context).textSelectionColor,
-                            fontWeight: FontWeight.w500,
-                            fontSize: 11),
-                      ),
+///
+///
+/// Calling ImageLoaded animation for set a grid layout
+///
+///
+Widget marketRationWidget(BuildContext context, DashboardState state) {
+  if (state is DashboardLoadingFinished)
+    return ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: 230),
+        child: GridView.count(
+            shrinkWrap: true,
+            scrollDirection: Axis.horizontal,
+            padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 0.0),
+            crossAxisSpacing: 12.0,
+            mainAxisSpacing: 12.0,
+            childAspectRatio: 0.58,
+            crossAxisCount: 2,
+            primary: false,
+            children: List.generate(
+              state.brandsDailyList.length,
+              (index) => RatioCard(state.brandsDailyList[index]),
+            )));
+  else
+    return GridView.count(
+        shrinkWrap: true,
+        padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 0.0),
+        crossAxisSpacing: 12.0,
+        mainAxisSpacing: 12.0,
+        childAspectRatio: 1.745,
+        crossAxisCount: 2,
+        primary: false,
+        children: List.generate(
+          4,
+          (index) => CardLoading(),
+        ));
+}
+
+Column userTopicsWidget(BuildContext context, DashboardState state) {
+  return Column(
+    children: [
+      Container(
+        padding: EdgeInsets.only(
+            top: 0,
+            bottom: 10,
+            left: MediaQuery.of(context).size.width / 35,
+            right: MediaQuery.of(context).size.width / 35),
+        child: Container(
+          color: Theme.of(context).canvasColor,
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
+                    child: Text(
+                      "Your Preferred Topics To Listen on:",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          color: Theme.of(context).textSelectionColor,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 11),
                     ),
-                    PopupMenuButton<int>(
-                      icon: Icon(
-                        CupertinoIcons.ellipsis,
-                        size: 20,
-                      ),
-                      itemBuilder: (context) => [
-                        PopupMenuItem(
-                          value: 1,
-                          child: Text("Customize"),
-                        ),
-                      ],
+                  ),
+                  PopupMenuButton<int>(
+                    icon: Icon(
+                      CupertinoIcons.ellipsis,
+                      size: 20,
                     ),
-                  ],
-                ),
-                if (state is DashboardLoadingFinished)
-                  ConstrainedBox(
+                    itemBuilder: (context) => [
+                      PopupMenuItem(
+                        value: 1,
+                        child: Text("Customize"),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              if (state is DashboardLoadingFinished)
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: 160),
+                  child: ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: state.userTopicsList.length,
+                      itemBuilder: (context, index) =>
+                          CircularInfoCard(state.userTopicsList[index])),
+                )
+              else
+                ConstrainedBox(
                     constraints: BoxConstraints(maxHeight: 160),
                     child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: state.userTopicsList.length,
-                        itemBuilder: (context, index) =>
-                            CircularInfoCard(state.userTopicsList[index])),
-                  )
-                else
-                  ConstrainedBox(
-                      constraints: BoxConstraints(maxHeight: 160),
-                      child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: 6,
-                        itemBuilder: (context, index) =>
-                            CircularInfoCardLoading(),
-                      ))
-              ],
-            ),
+                      scrollDirection: Axis.horizontal,
+                      itemCount: 6,
+                      itemBuilder: (context, index) =>
+                          CircularInfoCardLoading(),
+                    ))
+            ],
           ),
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
 }
 
 class CircularInfoCardLoading extends StatelessWidget {
@@ -459,8 +476,7 @@ class RatioCard extends StatelessWidget {
 }
 
 class CardLoading extends StatelessWidget {
-  final gridHome item;
-  CardLoading(this.item);
+  CardLoading();
   @override
   Widget build(BuildContext context) {
     double _width = MediaQuery.of(context).size.width;
@@ -521,14 +537,31 @@ class CardLoading extends StatelessWidget {
                 child: Container(
                   height: 30.0,
                   child: new Sparkline(
-                    data: item.data,
+                    data: [
+                      0.0,
+                      0.5,
+                      0.9,
+                      1.4,
+                      2.2,
+                      1.0,
+                      3.3,
+                      0.0,
+                      -0.5,
+                      -1.0,
+                      -0.5,
+                      0.0,
+                      0.0
+                    ],
                     lineWidth: 0.3,
                     fillMode: FillMode.below,
-                    lineColor: item.chartColor,
+                    lineColor: Theme.of(context).hintColor,
                     fillGradient: new LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: item.chartColorGradient,
+                      colors: [
+                        Theme.of(context).hintColor.withOpacity(0.2),
+                        Theme.of(context).hintColor.withOpacity(0.01)
+                      ],
                     ),
                   ),
                 ),
@@ -539,47 +572,4 @@ class CardLoading extends StatelessWidget {
       ),
     );
   }
-}
-
-///
-///
-/// Calling imageLoading animation for set a grid layout
-///
-///
-Widget _loadingCardAnimation(BuildContext context) {
-  return GridView.count(
-      shrinkWrap: true,
-      padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 0.0),
-      crossAxisSpacing: 12.0,
-      mainAxisSpacing: 12.0,
-      childAspectRatio: 1.745,
-      crossAxisCount: 2,
-      primary: false,
-      children: List.generate(
-        listGridHome.length,
-        (index) => CardLoading(listGridHome[index]),
-      ));
-}
-
-///
-///
-/// Calling ImageLoaded animation for set a grid layout
-///
-///
-Widget _cardLoaded(BuildContext context, DashboardLoadingFinished state) {
-  return ConstrainedBox(
-      constraints: BoxConstraints(maxHeight: 230),
-      child: GridView.count(
-          shrinkWrap: true,
-          scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 0.0),
-          crossAxisSpacing: 12.0,
-          mainAxisSpacing: 12.0,
-          childAspectRatio: 0.58,
-          crossAxisCount: 2,
-          primary: false,
-          children: List.generate(
-            state.brandsDailyList.length,
-            (index) => RatioCard(state.brandsDailyList[index]),
-          )));
 }
