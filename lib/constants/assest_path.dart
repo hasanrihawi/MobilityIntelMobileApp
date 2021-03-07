@@ -20,4 +20,5 @@ class AssetPath {
   static final dellBrand = "assets/images/dellBrand.png";
   static final googleBrand = "assets/images/googleBrand.png";
   static final samsungBrand = "assets/images/samsungBrand.png";
+  static final getStarted = "assets/images/getStarted.jpg";
 }

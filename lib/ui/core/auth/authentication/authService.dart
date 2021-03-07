@@ -79,7 +79,7 @@ class AuthService {
 
   Future<String> getRefreshToken() async {
     final SharedPreferences prefs = await _prefs;
-    final storedRefreshToken = prefs.getString(AuthConstants.refreshToken);
+    final storedRefreshToken = prefs.getString(AuthConstants.accessToken);
     return storedRefreshToken;
   }
 
@@ -139,6 +139,7 @@ class AuthService {
       await setToken(response);
     } catch (e, s) {
       log('error on refresh token: $e - stack: $s');
+      loginAction();
     }
   }
 }

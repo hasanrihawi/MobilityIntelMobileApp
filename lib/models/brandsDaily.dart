@@ -1,14 +1,4 @@
-class BrandsDailyList {
-  List<BrandsDaily> items = [];
-
-  BrandsDailyList(List<BrandsDaily> items);
-  static fromMap(dynamic json) {
-    final List t = json.decode(json);
-    final List<BrandsDaily> items =
-        t.map((item) => BrandsDaily.fromMap(item)).toList();
-    return items;
-  }
-}
+import 'dart:convert';
 
 class BrandsDaily {
   final String brandReferenceId;
@@ -17,10 +7,13 @@ class BrandsDaily {
 
   BrandsDaily({this.brandReferenceId, this.brandName, this.ratio});
 
-  static fromMap(Map<String, dynamic> map) => BrandsDaily(
+  static fromJson(Map<String, dynamic> map) => BrandsDaily(
       brandReferenceId: map['brandReferenceId'],
       brandName: map['brandName'],
       ratio: map['ratio']);
+
+  static List<BrandsDaily> listFromJson(dynamic str) =>
+      List<BrandsDaily>.from(json.decode(str).map((x) => fromJson(x)));
 
   @override
   String toString() {
