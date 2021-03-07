@@ -17,13 +17,40 @@ class Login extends StatefulWidget {
   LoginState createState() => LoginState();
 }
 
-class LoginState extends State<Login> {
+class LoginState extends State<Login> with TickerProviderStateMixin {
   LoginState();
 
   @override
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
+  @override
+  void dispose() {
+    bool _introShow = false;
+    super.dispose();
+  }
+
+  Animation animation;
+  AnimationController animationController;
+  @override
+  void initState() {
+    super.initState();
+    // Future.delayed(Duration(milliseconds: 300), () {
+    //   _introShow = true;
+    //   widget1Opacity = 1.0;
+    // });
+    animationController = AnimationController(
+      duration: Duration(seconds: 1),
+      vsync: this,
+    );
+
+    animation = Tween(begin: -1.0, end: 0.0).animate(CurvedAnimation(
+        parent: animationController, curve: Curves.fastOutSlowIn));
+    animationController.forward();
+  }
+
+  bool _introShow;
+  double widget1Opacity = 0.0;
   String _email, _pass;
   bool _visible = true;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
@@ -37,93 +64,40 @@ class LoginState extends State<Login> {
           fit: BoxFit.cover,
         ),
       ),
-      child: AnimatedOpacity(
-          opacity: _visible ? 1.0 : 0.0,
-          duration: Duration(milliseconds: 1000),
+      child: Center(
+        child: Container(
           child: Center(
-            child: Container(
-              child: Center(
-                child: CircularParticle(
-                    awayRadius: 80,
-                    numberOfParticles: 140,
-                    speedOfParticles: 0.3,
-                    height: screenHeight,
-                    width: screenWidth,
-                    onTapAnimation: true,
-                    particleColor: Colors.white10,
-                    awayAnimationDuration: Duration(milliseconds: 10),
-                    maxParticleSize: 4,
-                    isRandSize: false,
-                    isRandomColor: true,
-                    randColorList: [
-                      Colors.white10,
-                    ],
-                    awayAnimationCurve: Curves.easeInOutBack,
-                    enableHover: false,
-                    hoverColor: Colors.white,
-                    hoverRadius: 90,
-                    connectDots: true //not recommended
-                    ),
-              ),
-            ),
-          )),
-    );
-  }
-
-  _getContent1() {
-    AuthService appAuth = AuthService();
-    MediaQueryData mediaQuery = MediaQuery.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: <Widget>[
-        SizedBox(
-          height: 50.0,
-        ),
-        Text(
-          "Mobility Intel",
-          style: TextStyle(color: Colors.white, fontSize: 40),
-        ),
-        Container(
-          margin: const EdgeInsets.only(left: 30.0, right: 30.0, top: 40.0),
-          alignment: Alignment.center,
-          child: Column(
-            children: [
-              Text(
-                "Welcome to Mobility Intel",
-                textAlign: TextAlign.left,
-                style: TextStyle(color: Colors.white, fontSize: 25),
-              ),
-              Text(
-                "It's just a few seconds to complete your registration, please fill the required information to start",
-                textAlign: TextAlign.left,
-                style: TextStyle(color: Colors.white, fontSize: 20),
-              ),
-            ],
+            child: CircularParticle(
+                awayRadius: 80,
+                numberOfParticles: 140,
+                speedOfParticles: 0.3,
+                height: screenHeight,
+                width: screenWidth,
+                onTapAnimation: true,
+                particleColor: Colors.white10,
+                awayAnimationDuration: Duration(milliseconds: 10),
+                maxParticleSize: 4,
+                isRandSize: false,
+                isRandomColor: true,
+                randColorList: [
+                  Colors.white10,
+                ],
+                awayAnimationCurve: Curves.easeInOutBack,
+                enableHover: false,
+                hoverColor: Colors.white,
+                hoverRadius: 90,
+                connectDots: true //not recommended
+                ),
           ),
         ),
-        Spacer(),
-      ],
+      ),
     );
   }
 
-  _getEx() {
+  _getContent() {
     double startLogoHeight = MediaQuery.of(context).size.height / 4;
     return Stack(
       children: <Widget>[
-        ///
-        /// Set image in top
-        ///
-        // Padding(
-        //   padding: const EdgeInsets.only(top: 35, left: 30),
-        //   child: Container(
-        //     width: 156,
-        //     decoration: BoxDecoration(
-        //         image: DecorationImage(
-        //             image: AssetImage(AssetPath.logo2),
-        //             alignment: Alignment.topLeft)),
-        //   ),
-        // ),
         Container(
           height: double.infinity,
           width: double.infinity,
@@ -216,147 +190,17 @@ class LoginState extends State<Login> {
     );
   }
 
-  _getContent() {
-    AuthService appAuth = AuthService();
-    // appAuth.isAuthenticated().then((value) => {
-    //       if (value) {Application.router.navigateTo(context, Routes.shell)}
-    //     });
-
-    MediaQueryData mediaQuery = MediaQuery.of(context);
-
-    return Form(
-      key: _formKey,
-      child: Scaffold(
-        body: Container(
-          height: double.infinity,
-          width: double.infinity,
-
-          /// Set Background image in splash screen layout (Click to open code)
-          decoration:
-              BoxDecoration(color: Theme.of(context).scaffoldBackgroundColor),
-          child: Stack(
-            children: <Widget>[
-              ///
-              /// Set image in top
-              ///
-              Container(
-                height: 219.0,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                    image: DecorationImage(
-                        image: AssetImage(AssetPath.loginHeader),
-                        fit: BoxFit.cover)),
-              ),
-              Container(
-                height: double.infinity,
-                width: double.infinity,
-                child: SingleChildScrollView(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: <Widget>[
-                      Padding(
-                        padding: EdgeInsets.only(
-                            top: mediaQuery.padding.top + 220.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            Image.asset(AssetPath.logo, height: 35.0),
-                            Padding(
-                              padding:
-                                  const EdgeInsets.only(left: 17.0, top: 0),
-                              child: Text(
-                                AppConstants.appFullName,
-                                style: TextStyle(
-                                    fontFamily: "Sans",
-                                    color: Colors.white,
-                                    fontSize: 27.0,
-                                    fontWeight: FontWeight.w300,
-                                    letterSpacing: 3.5),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(
-                        height: 100.0,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(
-                            left: 20.0, right: 20.0, top: 40.0),
-                        child: BlocConsumer<AuthenticationBloc,
-                            AuthenticationState>(
-                          builder: (BuildContext context, state) {
-                            return GestureDetector(
-                              onTap: () async {
-                                BlocProvider.of<AuthenticationBloc>(context)
-                                    .add(NewTokenRequested());
-                                // var isAuthenticated =
-                                //     await appAuth.isAuthenticated();
-                                // if (isAuthenticated) {
-                                //   Application.router
-                                //       .navigateTo(context, Routes.shell);
-                                // } else
-                                // await appAuth.loginAction().then((value) => {
-                                //       log('Got new token, redirect to home'),
-                                //       Application.router.navigateTo(context,
-                                //           Routes.completeRegistration)
-                                //     });
-                              },
-                              child: Container(
-                                height: 50.0,
-                                width: double.infinity,
-                                decoration: BoxDecoration(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(0.0)),
-                                  color: Theme.of(context).primaryColor,
-                                ),
-                                child: Center(
-                                  child: Text(
-                                    "Get Started",
-                                    style: TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.w400,
-                                        fontSize: 20.0,
-                                        letterSpacing: 1.0),
-                                  ),
-                                ),
-                              ),
-                            );
-                          },
-                          listener: (BuildContext context, state) {
-                            if (state
-                                is AuthenticationAuthenticatedNeedInformation) {
-                              Application.router.navigateTo(
-                                  context, Routes.completeRegistration);
-                            }
-                          },
-                        ),
-                      ),
-
-//                  Padding(
-//                    padding: const EdgeInsets.only(left:20.0,right: 20.0,bottom: 15.0),
-//                    child: Container(width: double.infinity,height: 0.15,color: Theme.of(context).primaryColor,),
-//                  ),
-//                  Text("Register",style: TextStyle(color: Theme.of(context).primaryColor,fontSize: 17.0,fontWeight: FontWeight.w800),),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
         child: Stack(
           children: <Widget>[
             _getVideoBackground(),
-            _getEx(),
+            FadeTransition(
+                opacity: animationController
+                    .drive(CurveTween(curve: Curves.easeOut)),
+                child: _getContent())
           ],
         ),
       ),
