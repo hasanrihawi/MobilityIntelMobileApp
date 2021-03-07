@@ -12,7 +12,7 @@ class DashboardInitial extends DashboardState {}
 class DashboardLoading extends DashboardState {}
 
 class DashboardLoadingFinished extends DashboardState {
-  final BrandsDailyList brandsDailyList;
+  final List<BrandsDaily> brandsDailyList;
   DashboardLoadingFinished(this.brandsDailyList);
 }
 

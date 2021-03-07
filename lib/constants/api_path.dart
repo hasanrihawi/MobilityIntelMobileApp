@@ -8,6 +8,7 @@ class ApiPath {
   static const String users = "/users";
   static const String profile = "/users/profile";
   static const String resendCode = "/users/resendCode";
+  static const String userTopics = "/userTopics";
   static const String verifyPhoneNumber = "/users/VerifyPhoneNumber";
   static const String brands_Daily = "/BrandsDaily";
 }

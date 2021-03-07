@@ -74,15 +74,26 @@ class RestApiService {
     return await _dio.post(ApiPath.resendCode);
   }
 
+  Future initialTags(List<String> model) async {
+    return await _dio.post(ApiPath.userTopics, data: model);
+  }
+
   Future updateUser(UserForUpdate model) async {
     return await _dio.put(ApiPath.users, data: model.toJson());
   }
 
-  Future<BrandsDailyList> getBrandsDaily() async {
-    final response = await _dio.get(ApiPath.brands_Daily);
-    BrandsDailyList result;
+  Future<List<BrandsDaily>> getBrandsDaily() async {
+    final response = await _dio.get(
+      ApiPath.brands_Daily,
+      options: Options(
+        method: 'GET',
+        responseType: ResponseType.plain,
+      ),
+    );
+
+    List<BrandsDaily> result = [];
     if (response.statusCode == HttpStatus.ok) {
-      result = BrandsDailyList.fromMap(response.data);
+      result = BrandsDaily.listFromJson(response.data);
     }
     return result;
   }
