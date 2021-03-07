@@ -1,6 +1,7 @@
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
+import 'package:MobilityIntelMobileApp/models/userTopics.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/FlatRoundedButton.dart';
 import 'package:MobilityIntelMobileApp/ui/views/dashboard/bloc/dashboard_bloc.dart';
 import 'package:flutter/cupertino.dart';
@@ -141,60 +142,7 @@ class DashBoardState extends State<DashBoard> {
             flatRoundedButton("Get Started", Theme.of(context).canvasColor,
                 SharedColors.textLightBlueColor, 111, 28, 14, () => {}),
 
-            Column(
-              children: [
-                Container(
-                  padding: EdgeInsets.only(
-                      top: 0,
-                      bottom: 10,
-                      left: MediaQuery.of(context).size.width / 35,
-                      right: MediaQuery.of(context).size.width / 35),
-                  child: Container(
-                    color: Theme.of(context).canvasColor,
-                    child: Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
-                              child: Text(
-                                "Your Preferred Topics To Listen on:",
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    color: Theme.of(context).textSelectionColor,
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 11),
-                              ),
-                            ),
-                            PopupMenuButton<int>(
-                              icon: Icon(
-                                CupertinoIcons.ellipsis,
-                                size: 20,
-                              ),
-                              itemBuilder: (context) => [
-                                PopupMenuItem(
-                                  value: 1,
-                                  child: Text("Customize"),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        ConstrainedBox(
-                          constraints: BoxConstraints(maxHeight: 160),
-                          child: ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              itemCount: 50,
-                              itemBuilder: (context, index) =>
-                                  CircularInfoCard(index)),
-                        )
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
+            userTopicsWidget(context, state),
 
             SizedBox(
               height: 10,
@@ -204,10 +152,165 @@ class DashBoardState extends State<DashBoard> {
       ),
     );
   }
+
+  Column userTopicsWidget(BuildContext context, DashboardState state) {
+    return Column(
+      children: [
+        Container(
+          padding: EdgeInsets.only(
+              top: 0,
+              bottom: 10,
+              left: MediaQuery.of(context).size.width / 35,
+              right: MediaQuery.of(context).size.width / 35),
+          child: Container(
+            color: Theme.of(context).canvasColor,
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
+                      child: Text(
+                        "Your Preferred Topics To Listen on:",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: Theme.of(context).textSelectionColor,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 11),
+                      ),
+                    ),
+                    PopupMenuButton<int>(
+                      icon: Icon(
+                        CupertinoIcons.ellipsis,
+                        size: 20,
+                      ),
+                      itemBuilder: (context) => [
+                        PopupMenuItem(
+                          value: 1,
+                          child: Text("Customize"),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                if (state is DashboardLoadingFinished)
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxHeight: 160),
+                    child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: state.userTopicsList.length,
+                        itemBuilder: (context, index) =>
+                            CircularInfoCard(state.userTopicsList[index])),
+                  )
+                else
+                  ConstrainedBox(
+                      constraints: BoxConstraints(maxHeight: 160),
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: 6,
+                        itemBuilder: (context, index) =>
+                            CircularInfoCardLoading(),
+                      ))
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class CircularInfoCardLoading extends StatelessWidget {
+  CircularInfoCardLoading();
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.only(top: 5),
+      width: 100,
+      child: InkWell(
+        onTap: () {},
+        child: Column(
+          children: [
+            Shimmer.fromColors(
+                baseColor: Theme.of(context).hintColor,
+                highlightColor: Theme.of(context).highlightColor,
+                child: Container(
+                  padding: EdgeInsets.only(top: 5),
+                  width: 100,
+                  child: InkWell(
+                    onTap: () {},
+                    child: Column(
+                      children: [
+                        Center(
+                          child: Container(
+                            height: 85.0,
+                            width: 85.0,
+                            decoration: BoxDecoration(
+                                color:
+                                    Theme.of(context).scaffoldBackgroundColor,
+                                shape: BoxShape.circle,
+                                boxShadow: [
+                                  BoxShadow(
+                                      color: Theme.of(context)
+                                          .scaffoldBackgroundColor
+                                          .withOpacity(0.15),
+                                      blurRadius: 1.0,
+                                      spreadRadius: 1.0,
+                                      offset: Offset(0.1, 1.0))
+                                ]),
+                            child: Column(
+                              children: [
+                                Container(
+                                  child: Text(
+                                    "",
+                                    style: TextStyle(
+                                        color: SharedColors.successColor,
+                                        fontWeight: FontWeight.w900,
+                                        fontSize: 30),
+                                  ),
+                                ),
+                                Container(
+                                  width: 70,
+                                  child: Text(
+                                    "New Discussion",
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                        color: Theme.of(context)
+                                            .textSelectionColor,
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 10),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          height: 10,
+                        ),
+                      ],
+                    ),
+                  ),
+                )),
+            Shimmer.fromColors(
+              baseColor: Theme.of(context).hintColor,
+              highlightColor: Theme.of(context).highlightColor,
+              child: Container(
+                color: Theme.of(context).hintColor,
+                height: 20.0,
+                width: 85.0,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class CircularInfoCard extends StatelessWidget {
-  final int item;
+  final UserTopics item;
   CircularInfoCard(this.item);
   @override
   Widget build(BuildContext context) {
@@ -239,7 +342,7 @@ class CircularInfoCard extends StatelessWidget {
                   children: [
                     Container(
                       child: Text(
-                        "29",
+                        item.newTopicsCount.toString(),
                         style: TextStyle(
                             color: SharedColors.successColor,
                             fontWeight: FontWeight.w900,
@@ -264,12 +367,15 @@ class CircularInfoCard extends StatelessWidget {
             SizedBox(
               height: 10,
             ),
-            Text(
-              "Apple",
-              style: TextStyle(
-                  color: Theme.of(context).textSelectionColor,
-                  fontWeight: FontWeight.w500,
-                  fontSize: 20),
+            Flexible(
+              child: Text(
+                item.name,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    color: Theme.of(context).textSelectionColor,
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14),
+              ),
             ),
           ],
         ),
@@ -461,13 +567,6 @@ Widget _loadingCardAnimation(BuildContext context) {
 ///
 ///
 Widget _cardLoaded(BuildContext context, DashboardLoadingFinished state) {
-  // ConstrainedBox(
-  //   constraints: BoxConstraints(maxHeight: 145),
-  //   child: ListView.builder(
-  //       scrollDirection: Axis.horizontal,
-  //       itemCount: 50,
-  //       itemBuilder: (context, index) => CircularInfoCard(index)),
-  // );
   return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: 230),
       child: GridView.count(
