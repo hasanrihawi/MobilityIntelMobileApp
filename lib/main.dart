@@ -58,7 +58,7 @@ class _MyAppState extends State<MyApp> {
     ]);
     AuthenticationBloc authBloc;
     authBloc = BlocProvider.of<AuthenticationBloc>(context);
-    //authBloc.add(LoggedOut());
+    //  authBloc.add(LoggedOut());
     authBloc.add(AppStarted());
 
     return BlocBuilder<ThemeBloc, ThemeState>(

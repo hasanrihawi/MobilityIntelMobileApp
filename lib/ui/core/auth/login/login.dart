@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:ffi';
 
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
@@ -8,6 +9,7 @@ import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/authService.d
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:particles_flutter/particles_flutter.dart';
 
 class Login extends StatefulWidget {
   Login();
@@ -23,16 +25,205 @@ class LoginState extends State<Login> {
   final TextEditingController _passwordController = TextEditingController();
 
   String _email, _pass;
-
+  bool _visible = true;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  _getVideoBackground() {
+    double screenHeight = MediaQuery.of(context).size.height;
+    double screenWidth = MediaQuery.of(context).size.width;
+    return Container(
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage(AssetPath.getStarted),
+          fit: BoxFit.cover,
+        ),
+      ),
+      child: AnimatedOpacity(
+          opacity: _visible ? 1.0 : 0.0,
+          duration: Duration(milliseconds: 1000),
+          child: Center(
+            child: Container(
+              child: Center(
+                child: CircularParticle(
+                    awayRadius: 80,
+                    numberOfParticles: 140,
+                    speedOfParticles: 0.3,
+                    height: screenHeight,
+                    width: screenWidth,
+                    onTapAnimation: true,
+                    particleColor: Colors.white10,
+                    awayAnimationDuration: Duration(milliseconds: 10),
+                    maxParticleSize: 4,
+                    isRandSize: false,
+                    isRandomColor: true,
+                    randColorList: [
+                      Colors.white10,
+                    ],
+                    awayAnimationCurve: Curves.easeInOutBack,
+                    enableHover: false,
+                    hoverColor: Colors.white,
+                    hoverRadius: 90,
+                    connectDots: true //not recommended
+                    ),
+              ),
+            ),
+          )),
+    );
+  }
 
-  Widget build(BuildContext context) {
+  _getContent1() {
+    AuthService appAuth = AuthService();
+    MediaQueryData mediaQuery = MediaQuery.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: <Widget>[
+        SizedBox(
+          height: 50.0,
+        ),
+        Text(
+          "Mobility Intel",
+          style: TextStyle(color: Colors.white, fontSize: 40),
+        ),
+        Container(
+          margin: const EdgeInsets.only(left: 30.0, right: 30.0, top: 40.0),
+          alignment: Alignment.center,
+          child: Column(
+            children: [
+              Text(
+                "Welcome to Mobility Intel",
+                textAlign: TextAlign.left,
+                style: TextStyle(color: Colors.white, fontSize: 25),
+              ),
+              Text(
+                "It's just a few seconds to complete your registration, please fill the required information to start",
+                textAlign: TextAlign.left,
+                style: TextStyle(color: Colors.white, fontSize: 20),
+              ),
+            ],
+          ),
+        ),
+        Spacer(),
+      ],
+    );
+  }
+
+  _getEx() {
+    double startLogoHeight = MediaQuery.of(context).size.height / 4;
+    return Stack(
+      children: <Widget>[
+        ///
+        /// Set image in top
+        ///
+        // Padding(
+        //   padding: const EdgeInsets.only(top: 35, left: 30),
+        //   child: Container(
+        //     width: 156,
+        //     decoration: BoxDecoration(
+        //         image: DecorationImage(
+        //             image: AssetImage(AssetPath.logo2),
+        //             alignment: Alignment.topLeft)),
+        //   ),
+        // ),
+        Container(
+          height: double.infinity,
+          width: double.infinity,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                Padding(
+                  padding:
+                      EdgeInsets.only(top: startLogoHeight.toDouble(), left: 0),
+                  child: Center(
+                    child: Image.asset(
+                      AssetPath.lightLogo,
+                      width: 256,
+                    ),
+                  ),
+                ),
+                Center(
+                  child: Text(
+                    "Welcome to Mobility Intel",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: "RedHatText",
+                      color: Colors.white,
+                      fontSize: 25.0,
+                      fontWeight: FontWeight.normal,
+                    ),
+                  ),
+                ),
+                Center(
+                  child: Text(
+                    "Pricing Engine, Business Communications & More",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: "RedHatText",
+                      fontSize: 24,
+                      color: const Color(0xFFAFAFAF),
+                      fontWeight: FontWeight.normal,
+                    ),
+                  ),
+                ),
+                SizedBox(height: 30),
+                Padding(
+                  padding:
+                      const EdgeInsets.only(left: 20.0, right: 20.0, top: 20.0),
+                  child: GestureDetector(
+                    onTap: () {
+                      BlocProvider.of<AuthenticationBloc>(context)
+                          .add(NewTokenRequested());
+                    },
+                    child: Container(
+                      height: 50.0,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.all(Radius.circular(0.0)),
+                        color: Theme.of(context).canvasColor,
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Center(
+                            child: Text(
+                              "Get Started",
+                              style: TextStyle(
+                                  color: Theme.of(context).accentColor,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 20.0,
+                                  letterSpacing: 1.0),
+                            ),
+                          ),
+                          SizedBox(width: 10),
+                          // Visibility(
+                          //     visible: isLoading,
+                          //     child: SizedBox(
+                          //         width: 20,
+                          //         height: 20,
+                          //         child: new CircularProgressIndicator()))
+                        ],
+                      ),
+                    ),
+                  ),
+                )
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  _getContent() {
     AuthService appAuth = AuthService();
     // appAuth.isAuthenticated().then((value) => {
     //       if (value) {Application.router.navigateTo(context, Routes.shell)}
     //     });
 
     MediaQueryData mediaQuery = MediaQuery.of(context);
+
     return Form(
       key: _formKey,
       child: Scaffold(
@@ -154,6 +345,19 @@ class LoginState extends State<Login> {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Stack(
+          children: <Widget>[
+            _getVideoBackground(),
+            _getEx(),
+          ],
         ),
       ),
     );

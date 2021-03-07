@@ -182,7 +182,7 @@ class DashBoardState extends State<DashBoard> {
                           ],
                         ),
                         ConstrainedBox(
-                          constraints: BoxConstraints(maxHeight: 145),
+                          constraints: BoxConstraints(maxHeight: 160),
                           child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               itemCount: 50,
@@ -219,44 +219,46 @@ class CircularInfoCard extends StatelessWidget {
         onTap: () {},
         child: Column(
           children: [
-            Container(
-              height: 85.0,
-              width: 85.0,
-              decoration: BoxDecoration(
-                  color: Theme.of(context).scaffoldBackgroundColor,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                        color: Theme.of(context)
-                            .scaffoldBackgroundColor
-                            .withOpacity(0.15),
-                        blurRadius: 1.0,
-                        spreadRadius: 1.0,
-                        offset: Offset(0.1, 1.0))
-                  ]),
-              child: Column(
-                children: [
-                  Container(
-                    child: Text(
-                      "29",
-                      style: TextStyle(
-                          color: SharedColors.successColor,
-                          fontWeight: FontWeight.w900,
-                          fontSize: 35),
+            Center(
+              child: Container(
+                height: 85.0,
+                width: 85.0,
+                decoration: BoxDecoration(
+                    color: Theme.of(context).scaffoldBackgroundColor,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                          color: Theme.of(context)
+                              .scaffoldBackgroundColor
+                              .withOpacity(0.15),
+                          blurRadius: 1.0,
+                          spreadRadius: 1.0,
+                          offset: Offset(0.1, 1.0))
+                    ]),
+                child: Column(
+                  children: [
+                    Container(
+                      child: Text(
+                        "29",
+                        style: TextStyle(
+                            color: SharedColors.successColor,
+                            fontWeight: FontWeight.w900,
+                            fontSize: 30),
+                      ),
                     ),
-                  ),
-                  Container(
-                    width: 60,
-                    child: Text(
-                      "New Discussion",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: Theme.of(context).textSelectionColor,
-                          fontWeight: FontWeight.w500,
-                          fontSize: 12),
+                    Container(
+                      width: 70,
+                      child: Text(
+                        "New Discussion",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: Theme.of(context).textSelectionColor,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 10),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
             SizedBox(
@@ -266,8 +268,8 @@ class CircularInfoCard extends StatelessWidget {
               "Apple",
               style: TextStyle(
                   color: Theme.of(context).textSelectionColor,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 22),
+                  fontWeight: FontWeight.w500,
+                  fontSize: 20),
             ),
           ],
         ),

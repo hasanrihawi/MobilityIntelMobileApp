@@ -2,6 +2,7 @@ import 'package:MobilityIntelMobileApp/config/themes/bloc/theme_bloc.dart';
 import 'package:MobilityIntelMobileApp/config/themes/theme_config.dart';
 import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
+import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
 import 'package:MobilityIntelMobileApp/utils/icons/app_custom_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -122,6 +123,8 @@ class _DrawerLayoutState extends State<DrawerLayout> {
                     onTap: () {
                       // Navigator.of(context).push(PageRouteBuilder(
                       //     pageBuilder: (_, __, ___) => new T2_Amount()));
+                      BlocProvider.of<AuthenticationBloc>(context)
+                          .add(LoggedOut());
                     },
                     child: itemDrawer(
                         AppCustomIcons.logout, 25.0, "Log Out", context)),

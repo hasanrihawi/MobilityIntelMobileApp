@@ -24,7 +24,7 @@ class AuthenticationBloc
 
       if (hasToken) {
         print('Auth Bloc init token');
-        await authservice.initAction();
+        // await authservice.initAction();
         var isRegesterationCompleated = await authservice.getBusinessName();
         print('Business name is ' + isRegesterationCompleated.toString());
         if (isRegesterationCompleated == null) {
