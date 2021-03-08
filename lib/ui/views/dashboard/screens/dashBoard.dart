@@ -1,9 +1,11 @@
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
+import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
 import 'package:MobilityIntelMobileApp/models/userTopics.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/FlatRoundedButton.dart';
 import 'package:MobilityIntelMobileApp/ui/views/dashboard/bloc/dashboard_bloc.dart';
+import 'package:MobilityIntelMobileApp/utils/ui/app_dialogs.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_pro/carousel_pro.dart';
@@ -92,10 +94,15 @@ class DashBoardState extends State<DashBoard> {
                         style: TextStyle(fontSize: 18),
                       ),
                     ),
-                    Icon(
-                      CupertinoIcons.info_circle_fill,
-                      color: SharedColors.successColor,
-                      size: 25,
+                    InkWell(
+                      onTap: () {
+                        showInfo(context, AppConstants.marketRationInfoMessage);
+                      },
+                      child: Icon(
+                        CupertinoIcons.info_circle_fill,
+                        color: SharedColors.successColor,
+                        size: 25,
+                      ),
                     )
                   ],
                 ),
@@ -426,47 +433,57 @@ class RatioCard extends StatelessWidget {
               ]),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: <Widget>[
-                  Text(
-                    item.brandName,
-                    style: TextStyle(
-                        color: Theme.of(context).textSelectionColor,
-                        fontWeight: FontWeight.w500,
-                        fontSize: 20),
+                  Container(
+                    padding: EdgeInsets.only(left: 15),
+                    child: Text(
+                      item.brandName,
+                      textAlign: TextAlign.start,
+                      style: TextStyle(
+                          color: Theme.of(context).textSelectionColor,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 20),
+                    ),
                   ),
-                  Row(
-                    children: [
-                      Icon(
-                        item.ratio > 0
-                            ? CupertinoIcons.chevron_up
-                            : CupertinoIcons.chevron_down,
-                        color: item.ratio > 0
-                            ? SharedColors.successColor
-                            : SharedColors.failerColor,
-                        size: 32,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 6.0),
-                        child: Text(
-                          item.ratio.toString() + "%",
-                          style: TextStyle(
-                              color: item.ratio > 0
-                                  ? SharedColors.successColor
-                                  : SharedColors.failerColor,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 22),
+                  Container(
+                    padding: EdgeInsets.only(left: 10),
+                    child: Row(
+                      children: [
+                        Icon(
+                          item.ratio > 0
+                              ? CupertinoIcons.chevron_up
+                              : CupertinoIcons.chevron_down,
+                          color: item.ratio > 0
+                              ? SharedColors.successColor
+                              : SharedColors.failerColor,
+                          size: 32,
                         ),
-                      ),
-                    ],
+                        Padding(
+                          padding: const EdgeInsets.only(left: 2.0),
+                          child: Text(
+                            item.ratio.toString() + "%",
+                            style: TextStyle(
+                                color: item.ratio > 0
+                                    ? SharedColors.successColor
+                                    : SharedColors.failerColor,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 22),
+                          ),
+                        ),
+                      ],
+                    ),
                   )
                 ],
               ),
-              Image.asset(AssetPath.appleBrand, height: 35.0),
+              Container(
+                  padding: EdgeInsets.only(right: 10),
+                  alignment: Alignment.centerRight,
+                  child: Image.asset(AssetPath.appleBrand, height: 35.0)),
             ],
           ),
         ),
