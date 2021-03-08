@@ -42,11 +42,12 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
             isLoading = false;
           } else if (state is VerifyPhoneSuccess) {
             isLoading = false;
-            Application.router.navigateTo(context, Routes.verifyPhone);
+            Application.router.navigateTo(context, Routes.initialTags);
           } else if (state is VerifyPhoneFailed) {
             isLoading = false;
             //showErrorDialog(context, "The code you have enter is wrong");
-            EasyLoading.showError('Failed with Error',
+            EasyLoading.showError(
+                'SMS code is not valid, Make sure you are using valid code',
                 duration: Duration(seconds: 5));
           } else if (state is VerifyPhoneError) {
             isLoading = false;
@@ -168,6 +169,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                                     onSaved: (input) => _code = input,
                                     style: new TextStyle(
                                       color: Colors.white,
+                                      letterSpacing: 10,
                                       fontSize: 30,
                                     ),
                                     textAlign: TextAlign.center,
@@ -182,7 +184,8 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                                     autofocus: true,
                                     decoration: InputDecoration(
                                         border: InputBorder.none,
-                                        contentPadding: EdgeInsets.all(0.0),
+                                        contentPadding:
+                                            EdgeInsets.only(top: 20),
                                         filled: true,
                                         fillColor: Colors.transparent,
                                         hintStyle:
