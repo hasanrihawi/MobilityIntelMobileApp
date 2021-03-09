@@ -483,7 +483,9 @@ class RatioCard extends StatelessWidget {
               Container(
                   padding: EdgeInsets.only(right: 10),
                   alignment: Alignment.centerRight,
-                  child: Image.asset(AssetPath.appleBrand, height: 35.0)),
+                  child: Image.asset(
+                      "assets/images/" + item.brandName.toLowerCase() + ".png",
+                      height: 35.0)),
             ],
           ),
         ),
