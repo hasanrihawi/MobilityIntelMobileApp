@@ -1,3 +1,4 @@
+import 'package:MobilityIntelMobileApp/ui/core/account_info/screens/account_info_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/complete_registration/screens/complete_registration_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/forget_password.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/initial_tags/screens/initial_tags_screen.dart';
@@ -47,4 +48,9 @@ var completeRegistrationHandler = Handler(
 var initialTagsHandler = Handler(
     handlerFunc: (BuildContext context, Map<String, List<String>> params) {
   return InitialTagsScreen();
+});
+
+var accountInfoHandler = Handler(
+    handlerFunc: (BuildContext context, Map<String, List<String>> params) {
+  return AccountInfoScreen();
 });

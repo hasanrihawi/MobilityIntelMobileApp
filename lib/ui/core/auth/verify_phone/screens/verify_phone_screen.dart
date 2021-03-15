@@ -51,7 +51,8 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                 duration: Duration(seconds: 5));
           } else if (state is VerifyPhoneError) {
             isLoading = false;
-            showErrorDialog(context, state.errorMessage);
+            EasyLoading.showError(state.errorMessage,
+                duration: Duration(seconds: 5));
           }
         },
         builder: (context, state) => _buildForm(context),

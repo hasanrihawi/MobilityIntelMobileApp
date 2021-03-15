@@ -70,6 +70,19 @@ class RestApiService {
     return await _dio.post(ApiPath.profile, data: model.toJson());
   }
 
+  Future updateProfile(Profile model) async {
+    return await _dio.put(ApiPath.profile, data: model.toJson());
+  }
+
+  Future<Profile> getProfile() async {
+    final response = await _dio.get(ApiPath.profile);
+    Profile result;
+    if (response.statusCode == HttpStatus.ok) {
+      result = Profile.fromMap(response.data);
+    }
+    return result;
+  }
+
   Future resendCode() async {
     return await _dio.post(ApiPath.resendCode);
   }

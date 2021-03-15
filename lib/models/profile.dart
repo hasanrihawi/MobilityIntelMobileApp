@@ -1,0 +1,109 @@
+import 'package:flutter/foundation.dart';
+
+class Profile {
+  String fullName;
+  String email;
+
+  String businessName;
+  String website;
+  int yearEstablish;
+  String einOrVatNumber;
+  BusinessFieldEnum businessField = BusinessFieldEnum.Other;
+  OwnershipTypeEnum ownershipType = OwnershipTypeEnum.Other;
+
+  String country;
+  String state;
+  String city;
+  String zip;
+  String address;
+
+  Profile(
+      {this.website,
+      this.yearEstablish = 2020,
+      this.einOrVatNumber,
+      this.businessField = BusinessFieldEnum.Other,
+      this.ownershipType = OwnershipTypeEnum.Other,
+      this.country,
+      this.state,
+      this.city,
+      this.zip,
+      this.address,
+      this.fullName,
+      this.email,
+      this.businessName});
+
+  Map<String, dynamic> toJson() => {
+        'fullName': fullName,
+        'email': email,
+        'businessName': businessName,
+        'website': website,
+        'yearEstablish': yearEstablish,
+        'businessField': describeEnum(businessField),
+        'ownershipType': describeEnum(ownershipType),
+        'country': country,
+        'state': state,
+        'city': city,
+        'zip': zip,
+        'address': address,
+      };
+
+  static fromMap(Map<String, dynamic> map) => Profile(
+      fullName: map['fullName'],
+      email: map['email'],
+      businessName: map['businessName'],
+      website: map['website'],
+      yearEstablish: map['yearEstablish'] as int,
+      businessField: findBusinessField(map['businessField']),
+      ownershipType: findOwnershipType(map['ownershipType']),
+      country: map['country'],
+      state: map['state'],
+      city: map['city'],
+      zip: map['zip'],
+      address: map['address']);
+
+  static BusinessFieldEnum findBusinessField(String value) {
+    for (var item in BusinessFieldEnum.values) {
+      final itemStr = describeEnum(item);
+      if (itemStr.toLowerCase() == value.toLowerCase()) return item;
+    }
+
+    return null;
+  }
+
+  static findOwnershipType(String value) {
+    for (var item in OwnershipTypeEnum.values) {
+      final itemStr = describeEnum(item);
+      if (itemStr.toLowerCase() == value.toLowerCase()) return item;
+    }
+
+    return null;
+  }
+}
+
+enum BusinessFieldEnum {
+  Other,
+  Retail,
+  Warehouse,
+}
+
+enum OwnershipTypeEnum {
+  Other,
+  SoleProprietorship,
+  Partnership,
+  Corporation,
+}
+
+extension OwnershipTypeEnumEnumExt on OwnershipTypeEnum {
+  String get friendlyName {
+    if (this == OwnershipTypeEnum.SoleProprietorship)
+      return "Sole Proprietorship";
+    else
+      return describeEnum(this);
+  }
+}
+
+extension BusinessFieldEnumEnumExt on BusinessFieldEnum {
+  String get friendlyName {
+    return describeEnum(this);
+  }
+}

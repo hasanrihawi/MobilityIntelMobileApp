@@ -3,11 +3,13 @@ import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
+import 'package:MobilityIntelMobileApp/ui/core/account_info/screens/account_info_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/authService.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/complete_registration/screens/complete_registration_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/initial_tags/screens/initial_tags_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/login/login.dart';
+import 'package:MobilityIntelMobileApp/ui/core/auth/verify_phone/screens/verify_phone_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/main_shell/main_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -42,7 +44,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   /// Code Create UI Splash Screen
   Widget build(BuildContext context) {
-    //return InitialTagsScreen();
+    return AccountInfoScreen();
     return SafeArea(child: BlocBuilder<AuthenticationBloc, AuthenticationState>(
       builder: (context, state) {
         AuthenticationBloc authBloc;
