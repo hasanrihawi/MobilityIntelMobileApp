@@ -4,11 +4,13 @@ import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/networking_bloc.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/searchBar/search_bar.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sparkline/flutter_sparkline.dart';
 import 'package:shimmer/shimmer.dart';
+
 import 'package:timeago/timeago.dart' as timeago;
 
 class Networking extends StatefulWidget {
@@ -217,11 +219,24 @@ class PostCard extends StatelessWidget {
               leading: Container(
                 width: 50,
                 height: 50,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  image: DecorationImage(
-                      image: NetworkImage(item.user.imageUrl),
-                      fit: BoxFit.fill),
+                child: CachedNetworkImage(
+                  imageUrl: item.user.imageUrl ?? "",
+                  imageBuilder: (context, imageProvider) => Container(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      image: DecorationImage(
+                        image: imageProvider,
+                        fit: BoxFit.fill,
+                      ),
+                    ),
+                  ),
+                  placeholder: (context, url) => CircularProgressIndicator(),
+                  errorWidget: (context, url, error) => CircleAvatar(
+                    foregroundColor: Theme.of(context).textSelectionColor,
+                    backgroundColor:
+                        Theme.of(context).accentColor.withOpacity(0.4),
+                    child: Text(item.user.fullName[0]),
+                  ),
                 ),
               ),
               title: Row(
