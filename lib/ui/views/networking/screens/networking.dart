@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sparkline/flutter_sparkline.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:timeago/timeago.dart' as timeago;
 
 class Networking extends StatefulWidget {
   NetworkingWidgetState createState() => NetworkingWidgetState();
@@ -253,7 +254,7 @@ class PostCard extends StatelessWidget {
                 ],
               ),
               subtitle: Text(
-                item.createdDate.toLocal().toIso8601String(),
+                timeago.format(item.createdDate.toLocal()),
               ),
             ),
             Padding(
@@ -328,10 +329,10 @@ class PostCardLoading extends StatelessWidget {
   Widget build(BuildContext context) {
     double _width = MediaQuery.of(context).size.width;
     return Padding(
-      padding: const EdgeInsets.only(top: 3.0, bottom: 3.0),
+      padding: EdgeInsets.fromLTRB(10, 10, 10, 10),
       child: Container(
-        height: 200,
-        width: _width / 2.2,
+        height: 150,
+        width: _width / 2.3,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.all(Radius.circular(5.0)),
             color: Theme.of(context).canvasColor,
@@ -345,7 +346,9 @@ class PostCardLoading extends StatelessWidget {
         child: Shimmer.fromColors(
           baseColor: Color(0xFF3B4659),
           highlightColor: Color(0xFF606B78),
-          child: Stack(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Padding(
                 padding: const EdgeInsets.only(top: 12.0, left: 10.0),
@@ -353,64 +356,78 @@ class PostCardLoading extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    Container(
-                      color: Theme.of(context).hintColor,
-                      height: 20.0,
-                      width: 70.0,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              padding: EdgeInsets.only(left: 12.0),
+                              width: 50,
+                              height: 50,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Theme.of(context).hintColor,
+                              ),
+                            ),
+                            SizedBox(
+                              width: 10,
+                            ),
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  color: Theme.of(context).hintColor,
+                                  height: 10.0,
+                                  width: 120.0,
+                                ),
+                                Container(
+                                  color: Theme.of(context).hintColor,
+                                  height: 10.0,
+                                  width: 120.0,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            Container(
+                              color: Theme.of(context).hintColor,
+                              height: 17.0,
+                              width: 20.0,
+                            ),
+                            SizedBox(
+                              width: 10,
+                            ),
+                          ],
+                        )
+                      ],
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(right: 6.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Container(
-                            height: 17.0,
-                            width: 70.0,
-                          ),
-                          Container(
-                            color: Theme.of(context).hintColor,
-                            height: 17.0,
-                            width: 70.0,
-                          ),
-                        ],
-                      ),
-                    )
                   ],
                 ),
               ),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: Container(
-                  height: 30.0,
-                  child: new Sparkline(
-                    data: [
-                      0.0,
-                      0.5,
-                      0.9,
-                      1.4,
-                      2.2,
-                      1.0,
-                      3.3,
-                      0.0,
-                      -0.5,
-                      -1.0,
-                      -0.5,
-                      0.0,
-                      0.0
-                    ],
-                    lineWidth: 0.3,
-                    fillMode: FillMode.below,
-                    lineColor: Theme.of(context).hintColor,
-                    fillGradient: new LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Theme.of(context).hintColor.withOpacity(0.2),
-                        Theme.of(context).hintColor.withOpacity(0.01)
-                      ],
+              Padding(
+                padding: const EdgeInsets.only(top: 15.0, left: 15.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      color: Theme.of(context).hintColor,
+                      height: 30.0,
+                      width: 250.0,
                     ),
-                  ),
+                    SizedBox(
+                      height: 15,
+                    ),
+                    Container(
+                      color: Theme.of(context).hintColor,
+                      height: 10.0,
+                      width: 60.0,
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -574,15 +591,15 @@ class CardLoading extends StatelessWidget {
           child: Stack(
             children: <Widget>[
               Padding(
-                padding: const EdgeInsets.only(top: 12.0, left: 10.0),
+                padding: EdgeInsets.only(top: 12.0, left: 10.0),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Container(
                       color: Theme.of(context).hintColor,
-                      height: 20.0,
-                      width: 70.0,
+                      height: 15.0,
+                      width: 50.0,
                     ),
                     Padding(
                       padding: const EdgeInsets.only(right: 6.0),
@@ -591,13 +608,13 @@ class CardLoading extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Container(
-                            height: 17.0,
-                            width: 70.0,
+                            height: 15.0,
+                            width: 60.0,
                           ),
                           Container(
                             color: Theme.of(context).hintColor,
-                            height: 17.0,
-                            width: 70.0,
+                            height: 15.0,
+                            width: 50.0,
                           ),
                         ],
                       ),
