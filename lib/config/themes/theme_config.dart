@@ -20,6 +20,9 @@ final appThemeData = {
       textSelectionHandleColor: DarkColors.fontColorTitle,
       bottomAppBarColor: DarkColors.bottomBar,
       highlightColor: DarkColors.highlightColor,
+      iconTheme: new IconThemeData(
+        color: DarkColors.iconColor,
+      ),
       fontFamily: AppConstants.fontFamily),
   ThemeEnum.light: ThemeData(
       brightness: Brightness.light,
@@ -35,6 +38,9 @@ final appThemeData = {
       textSelectionColor: LightColors.fontColor,
       textSelectionHandleColor: LightColors.fontColorTitle,
       bottomAppBarColor: LightColors.bottomBar,
-      highlightColor: DarkColors.highlightColor,
+      highlightColor: LightColors.highlightColor,
+      iconTheme: new IconThemeData(
+        color: LightColors.iconColor,
+      ),
       fontFamily: AppConstants.fontFamily),
 };

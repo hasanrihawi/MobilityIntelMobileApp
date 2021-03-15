@@ -485,7 +485,7 @@ class RatioCard extends StatelessWidget {
                   alignment: Alignment.centerRight,
                   child: Image.asset(
                       "assets/images/" + item.brandName.toLowerCase() + ".png",
-                      height: 35.0)),
+                      height: 40.0)),
             ],
           ),
         ),

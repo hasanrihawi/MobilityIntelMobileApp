@@ -11,4 +11,5 @@ class ApiPath {
   static const String resendCode = "/users/resendCode";
   static const String verifyPhoneNumber = "/users/VerifyPhoneNumber";
   static const String brands_Daily = "/BrandsDaily";
+  static const String posts = "/Posts";
 }

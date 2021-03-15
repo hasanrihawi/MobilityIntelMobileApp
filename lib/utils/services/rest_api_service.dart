@@ -99,6 +99,14 @@ class RestApiService {
     return result;
   }
 
+  Future<ResponseResult<Post>> getGlobalPosts(
+      SearchCriteria searchCriteria) async {
+    final response =
+        await _dio.post(ApiPath.posts, data: searchCriteria.toJson());
+
+    return _convertToModel<Post>(response, Post.fromMap);
+  }
+
   Future<List<UserTopics>> getUserTopics() async {
     final response = await _dio.get(
       ApiPath.userTopics,
