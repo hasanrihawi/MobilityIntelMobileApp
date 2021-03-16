@@ -1,5 +1,4 @@
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
-import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/networking_bloc.dart';
@@ -55,110 +54,128 @@ class NetworkingWidgetState extends State<Networking> {
   Scaffold buildScaffold(BuildContext context, NetworkingState state) {
     return Scaffold(
       appBar: searchBar.build(context),
-      body: SingleChildScrollView(
-        child: Column(
-          children: <Widget>[
-            marketRatioWidget(context, state),
-            Container(
-              padding: EdgeInsets.fromLTRB(5, 5, 5, 0),
-              child: Card(
-                clipBehavior: Clip.antiAlias,
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(left: 15),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
+      body: CustomScrollView(
+        slivers: <Widget>[
+          SliverAppBar(
+            pinned: false,
+            snap: true,
+            floating: true,
+            stretch: true,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            expandedHeight: 220.0,
+            flexibleSpace: FlexibleSpaceBar(
+              background: Column(
+                children: [
+                  marketRatioWidget(context, state),
+                  Container(
+                    padding: EdgeInsets.fromLTRB(5, 5, 5, 0),
+                    child: Card(
+                      clipBehavior: Clip.antiAlias,
+                      child: Column(
                         children: [
-                          Container(
-                            padding: EdgeInsets.only(top: 10),
-                            child: Image.asset('assets/images/userPhoto.png'),
-                          ),
-                          Container(
-                            padding: EdgeInsets.fromLTRB(15, 0, 0, 0),
-                            width: MediaQuery.of(context).size.width / 1.4,
-                            child: TextField(
-                              keyboardType: TextInputType.multiline,
-                              decoration: InputDecoration(
-                                hintText: 'What\'s on your mind?',
-                              ),
-                              minLines: 2,
-                              maxLines: 7,
+                          Padding(
+                            padding: const EdgeInsets.only(left: 15),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  padding: EdgeInsets.only(top: 10),
+                                  child: Image.asset(
+                                      'assets/images/userPhoto.png'),
+                                ),
+                                Container(
+                                  padding: EdgeInsets.fromLTRB(15, 0, 0, 0),
+                                  width:
+                                      MediaQuery.of(context).size.width / 1.4,
+                                  child: TextField(
+                                    keyboardType: TextInputType.multiline,
+                                    decoration: InputDecoration(
+                                      hintText: 'What\'s on your mind?',
+                                    ),
+                                    minLines: 2,
+                                    maxLines: 7,
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 5),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              IconButton(
-                                onPressed: () {},
-                                icon: Icon(
-                                  CupertinoIcons.photo,
-                                  color: Theme.of(context).accentColor,
-                                ),
-                                iconSize: 20.0,
-                              ),
-                              IconButton(
-                                onPressed: () {},
-                                icon: Icon(
-                                  CupertinoIcons.video_camera,
-                                  color: Theme.of(context).accentColor,
-                                ),
-                                iconSize: 32.0,
-                              ),
-                              IconButton(
-                                onPressed: () {},
-                                icon: Icon(
-                                  CupertinoIcons.smiley,
-                                  color: Theme.of(context).accentColor,
-                                ),
-                                iconSize: 20.0,
-                              ),
-                            ],
                           ),
                           Padding(
-                            padding: const EdgeInsets.only(right: 20),
-                            child: ElevatedButton.icon(
-                              onPressed: () {
-                                // Respond to button press
-                              },
-                              icon: Icon(CupertinoIcons.paperplane_fill,
-                                  size: 15),
-                              style: ButtonStyle(
-                                backgroundColor:
-                                    MaterialStateProperty.resolveWith<Color>(
-                                  (Set<MaterialState> states) {
-                                    if (states.contains(MaterialState.pressed))
-                                      return Theme.of(context).accentColor;
-                                    return Theme.of(context)
-                                        .accentColor; // Use the component's default.
-                                  },
+                            padding: const EdgeInsets.only(left: 5),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    IconButton(
+                                      onPressed: () {},
+                                      icon: Icon(
+                                        CupertinoIcons.photo,
+                                        color: Theme.of(context).accentColor,
+                                      ),
+                                      iconSize: 20.0,
+                                    ),
+                                    IconButton(
+                                      onPressed: () {},
+                                      icon: Icon(
+                                        CupertinoIcons.video_camera,
+                                        color: Theme.of(context).accentColor,
+                                      ),
+                                      iconSize: 32.0,
+                                    ),
+                                    IconButton(
+                                      onPressed: () {},
+                                      icon: Icon(
+                                        CupertinoIcons.smiley,
+                                        color: Theme.of(context).accentColor,
+                                      ),
+                                      iconSize: 20.0,
+                                    ),
+                                  ],
                                 ),
-                              ),
-                              label: Text("Post"),
+                                Padding(
+                                  padding: const EdgeInsets.only(right: 20),
+                                  child: ElevatedButton.icon(
+                                    onPressed: () {
+                                      // Respond to button press
+                                    },
+                                    icon: Icon(CupertinoIcons.paperplane_fill,
+                                        size: 15),
+                                    style: ButtonStyle(
+                                      backgroundColor: MaterialStateProperty
+                                          .resolveWith<Color>(
+                                        (Set<MaterialState> states) {
+                                          if (states
+                                              .contains(MaterialState.pressed))
+                                            return Theme.of(context)
+                                                .accentColor;
+                                          return Theme.of(context)
+                                              .accentColor; // Use the component's default.
+                                        },
+                                      ),
+                                    ),
+                                    label: Text("Post"),
+                                  ),
+                                )
+                              ],
                             ),
+                          ),
+                          SizedBox(
+                            height: 5,
                           )
                         ],
                       ),
                     ),
-                    SizedBox(
-                      height: 5,
-                    )
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
-            postsWidget(context, state),
-          ],
-        ),
+          ),
+          SliverToBoxAdapter(
+            child: postsWidget(context, state),
+          ),
+        ],
       ),
     );
   }
@@ -186,11 +203,19 @@ Widget postsWidget(BuildContext context, NetworkingState state) {
     return ListView.builder(
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),
-      itemCount: state.globalPosts.totalCount,
+      itemCount: state.globalPosts.result.length,
       itemBuilder: (context, index) {
         return PostCard(state.globalPosts.result[index]);
       },
     );
+  // ListView.builder(
+  //   shrinkWrap: true,
+  //   physics: NeverScrollableScrollPhysics(),
+  //   itemCount: state.globalPosts.totalCount,
+  //   itemBuilder: (context, index) {
+  //     return PostCard(state.globalPosts.result[index]);
+  //   },
+  // );
   else
     return ListView.builder(
       shrinkWrap: true,

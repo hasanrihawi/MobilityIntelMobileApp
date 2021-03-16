@@ -1,4 +1,4 @@
 class ResponseResult<T> {
-  List<T> result = new List<T>();
+  List<T> result = <T>[];
   int totalCount;
 }
