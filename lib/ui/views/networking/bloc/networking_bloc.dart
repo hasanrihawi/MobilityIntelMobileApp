@@ -23,7 +23,7 @@ class NetworkingBloc extends Bloc<NetworkingEvent, NetworkingState> {
       try {
         var brandsDailyList = await new RestApiService().getBrandsDaily();
         var globalPosts = await new RestApiService()
-            .getGlobalPosts(SearchCriteria(take: 50, skip: 0));
+            .getGlobalPosts(SearchCriteria(take: 100, skip: 0));
         yield NetworkingLoadingFinished(brandsDailyList, globalPosts);
       } on Exception catch (ex) {
         yield Error(ErrorConstants.defaultError);

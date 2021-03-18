@@ -58,8 +58,8 @@ class NetworkingWidgetState extends State<Networking> {
         slivers: <Widget>[
           SliverAppBar(
             pinned: false,
-            snap: true,
-            floating: true,
+            snap: false,
+            floating: false,
             stretch: true,
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             expandedHeight: 220.0,

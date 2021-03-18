@@ -24,8 +24,8 @@ dependencies:
   flutter:
     sdk: flutter
 
-  flutter_bloc: ^6.1.2
-  equatable: ^1.2.6
+  flutter_bloc: ^7.0.0
+  equatable: ^2.0.0
   carousel_pro: ^0.0.13
   flutter_sparkline: ^0.1.0
   font_awesome_flutter: ^8.4.0
