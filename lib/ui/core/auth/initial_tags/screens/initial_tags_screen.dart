@@ -34,12 +34,10 @@ class _InitialTagsScreenState extends State<InitialTagsScreen> {
           } else if (state is InitialTagsSubmited) {
             EasyLoading.showSuccess('Profile has been completed',
                 duration: Duration(seconds: 3));
-
             Application.router.navigateTo(context, Routes.shell);
           } else if (state is InitialTagsError) {
-            showErrorDialog(context, state.errorMessage);
-          } else if (state is InitialTagsError) {
-            showErrorDialog(context, state.errorMessage);
+            EasyLoading.showError(state.errorMessage,
+                duration: Duration(seconds: 5));
           }
         },
         builder: (context, state) {

@@ -13,6 +13,7 @@ class Routes {
   static String verifyPhone = "/auth/verifyPhone";
   static String completeRegistration = "/auth/completeRegistration";
   static String initialTags = "/auth/initialTags";
+  static String accountInfo = "/accountInfo";
 
   static void configureRoutes(FluroRouter router) {
     router.notFoundHandler = Handler(

@@ -6,5 +6,6 @@ export 'user.dart';
 export 'userForAdd.dart';
 export 'userForUpdate.dart';
 export 'InitialProfile.dart';
+export 'Profile.dart';
 export 'post.dart';
 export 'searchCriteria.dart';

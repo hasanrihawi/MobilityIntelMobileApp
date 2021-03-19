@@ -2,6 +2,7 @@
 // for that we need to write the rest API call at a single place and need to return the data
 
 import 'dart:io';
+import 'dart:ui';
 
 import 'package:MobilityIntelMobileApp/constants/api_path.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
@@ -69,6 +70,23 @@ class RestApiService {
 
   Future initialProfile(InitialProfile model) async {
     return await _dio.post(ApiPath.profile, data: model.toJson());
+  }
+
+  Future updateProfile(Profile model) async {
+    return await _dio.put(ApiPath.profile, data: model.toJson());
+  }
+
+  Future updateProfileImage(File _image) async {
+    return await _dio.post(ApiPath.profileImage, data: _image);
+  }
+
+  Future<Profile> getProfile() async {
+    final response = await _dio.get(ApiPath.profile);
+    Profile result;
+    if (response.statusCode == HttpStatus.ok) {
+      result = Profile.fromMap(response.data);
+    }
+    return result;
   }
 
   Future resendCode() async {
