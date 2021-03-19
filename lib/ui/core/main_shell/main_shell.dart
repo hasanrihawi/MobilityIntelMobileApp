@@ -1,5 +1,6 @@
 import 'package:MobilityIntelMobileApp/ui/core/drawer/drawer_layout.dart';
 import 'package:MobilityIntelMobileApp/ui/views/dashboard/screens/dashBoard.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/screens/networking.dart';
 import 'package:MobilityIntelMobileApp/utils/icons/app_custom_icons.dart';
 import 'package:flutter/material.dart';
 
@@ -23,10 +24,10 @@ class BottomNavBarState extends State<MainShell> {
   Widget callPage(int current) {
     switch (current) {
       case 0:
-        return new DashBoard();
+        return DashBoard();
         break;
       case 1:
-        //return new market();
+        return Networking();
         break;
       case 2:
         //return new wallet();

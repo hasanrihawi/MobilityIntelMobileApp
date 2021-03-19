@@ -56,6 +56,7 @@ class AuthService {
       final token = parseToken(result.accessToken);
       // final profile = await getUserDetails(result.accessToken);
       setToken(result);
+      setRefreshToken(result);
       await saveImportantInfo(result);
     } catch (e, s) {
       print('login error: $e - stack: $s');
@@ -79,7 +80,7 @@ class AuthService {
 
   Future<String> getRefreshToken() async {
     final SharedPreferences prefs = await _prefs;
-    final storedRefreshToken = prefs.getString(AuthConstants.accessToken);
+    final storedRefreshToken = prefs.getString(AuthConstants.refreshToken);
     return storedRefreshToken;
   }
 
@@ -93,11 +94,14 @@ class AuthService {
 
   Future<void> setToken(TokenResponse token) async {
     final SharedPreferences prefs = await _prefs;
+    await prefs.setString(AuthConstants.accessToken, token.accessToken);
+  }
+
+  Future<void> setRefreshToken(TokenResponse token) async {
+    final SharedPreferences prefs = await _prefs;
     if (token.refreshToken != null) {
       await prefs.setString(AuthConstants.refreshToken, token.refreshToken);
     }
-
-    await prefs.setString(AuthConstants.accessToken, token.accessToken);
   }
 
   Future<String> getToken() async {

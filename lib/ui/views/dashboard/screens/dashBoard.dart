@@ -1,16 +1,17 @@
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
+import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
+import 'package:MobilityIntelMobileApp/models/userTopics.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/FlatRoundedButton.dart';
 import 'package:MobilityIntelMobileApp/ui/views/dashboard/bloc/dashboard_bloc.dart';
+import 'package:MobilityIntelMobileApp/utils/ui/app_dialogs.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_pro/carousel_pro.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sparkline/flutter_sparkline.dart';
 import 'package:shimmer/shimmer.dart';
-
-import '../modelGridHome.dart';
 
 class DashBoard extends StatefulWidget {
   DashBoardState createState() => DashBoardState();
@@ -24,11 +25,6 @@ class DashBoardState extends State<DashBoard> {
   void initState() {
     dashboardBloc = DashboardBloc();
     dashboardBloc.add(LoadScreenDataEvent());
-    // Timer(Duration(seconds: 2), () {
-    //   setState(() {
-    //     loadCard = false;
-    //   });
-    // });
     super.initState();
   }
 
@@ -44,9 +40,6 @@ class DashBoardState extends State<DashBoard> {
       create: (context) => dashboardBloc,
       child: BlocConsumer<DashboardBloc, DashboardState>(
         listener: (context, state) {
-          // final loadScreenDataEvent = new LoadScreenDataEvent();
-          // final dashboardBloc = BlocProvider.of<DashboardBloc>(context);
-          // dashboardBloc.add(loadScreenDataEvent);
           if (state != null) {}
         },
         builder: (context, state) => buildScaffold(context, state),
@@ -101,27 +94,22 @@ class DashBoardState extends State<DashBoard> {
                         style: TextStyle(fontSize: 18),
                       ),
                     ),
-                    Icon(
-                      CupertinoIcons.info_circle_fill,
-                      color: SharedColors.successColor,
-                      size: 25,
+                    InkWell(
+                      onTap: () {
+                        showInfo(context, AppConstants.marketRationInfoMessage);
+                      },
+                      child: Icon(
+                        CupertinoIcons.info_circle_fill,
+                        color: SharedColors.successColor,
+                        size: 25,
+                      ),
                     )
                   ],
                 ),
               ],
             ),
 
-            ///
-            ///
-            /// check the condition if image data from server firebase loaded or no
-            /// if image loaded true (image still downloading from server)
-            /// Card to set card loading animation
-            ///
-
-            if (state is DashboardLoadingFinished)
-              _cardLoaded(context, state)
-            else
-              _loadingCardAnimation(context),
+            marketRationWidget(context, state),
 
             Container(
               padding: EdgeInsets.only(
@@ -141,60 +129,7 @@ class DashBoardState extends State<DashBoard> {
             flatRoundedButton("Get Started", Theme.of(context).canvasColor,
                 SharedColors.textLightBlueColor, 111, 28, 14, () => {}),
 
-            Column(
-              children: [
-                Container(
-                  padding: EdgeInsets.only(
-                      top: 0,
-                      bottom: 10,
-                      left: MediaQuery.of(context).size.width / 35,
-                      right: MediaQuery.of(context).size.width / 35),
-                  child: Container(
-                    color: Theme.of(context).canvasColor,
-                    child: Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
-                              child: Text(
-                                "Your Preferred Topics To Listen on:",
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    color: Theme.of(context).textSelectionColor,
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 11),
-                              ),
-                            ),
-                            PopupMenuButton<int>(
-                              icon: Icon(
-                                CupertinoIcons.ellipsis,
-                                size: 20,
-                              ),
-                              itemBuilder: (context) => [
-                                PopupMenuItem(
-                                  value: 1,
-                                  child: Text("Customize"),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        ConstrainedBox(
-                          constraints: BoxConstraints(maxHeight: 160),
-                          child: ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              itemCount: 50,
-                              itemBuilder: (context, index) =>
-                                  CircularInfoCard(index)),
-                        )
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
+            userTopicsWidget(context, state),
 
             SizedBox(
               height: 10,
@@ -206,8 +141,200 @@ class DashBoardState extends State<DashBoard> {
   }
 }
 
+///
+///
+/// Calling ImageLoaded animation for set a grid layout
+///
+///
+Widget marketRationWidget(BuildContext context, DashboardState state) {
+  if (state is DashboardLoadingFinished)
+    return ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: 230),
+        child: GridView.count(
+            shrinkWrap: true,
+            scrollDirection: Axis.horizontal,
+            padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 0.0),
+            crossAxisSpacing: 12.0,
+            mainAxisSpacing: 12.0,
+            childAspectRatio: 0.58,
+            crossAxisCount: 2,
+            primary: false,
+            children: List.generate(
+              state.brandsDailyList.length,
+              (index) => RatioCard(state.brandsDailyList[index]),
+            )));
+  else
+    return GridView.count(
+        shrinkWrap: true,
+        padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 0.0),
+        crossAxisSpacing: 12.0,
+        mainAxisSpacing: 12.0,
+        childAspectRatio: 1.745,
+        crossAxisCount: 2,
+        primary: false,
+        children: List.generate(
+          4,
+          (index) => CardLoading(),
+        ));
+}
+
+Column userTopicsWidget(BuildContext context, DashboardState state) {
+  return Column(
+    children: [
+      Container(
+        padding: EdgeInsets.only(
+            top: 0,
+            bottom: 10,
+            left: MediaQuery.of(context).size.width / 35,
+            right: MediaQuery.of(context).size.width / 35),
+        child: Container(
+          color: Theme.of(context).canvasColor,
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
+                    child: Text(
+                      "Your Preferred Topics To Listen on:",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          color: Theme.of(context).textSelectionColor,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 11),
+                    ),
+                  ),
+                  PopupMenuButton<int>(
+                    icon: Icon(
+                      CupertinoIcons.ellipsis,
+                      size: 20,
+                    ),
+                    itemBuilder: (context) => [
+                      PopupMenuItem(
+                        value: 1,
+                        child: Text("Customize"),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              if (state is DashboardLoadingFinished)
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: 160),
+                  child: ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: state.userTopicsList.length,
+                      itemBuilder: (context, index) =>
+                          CircularInfoCard(state.userTopicsList[index])),
+                )
+              else
+                ConstrainedBox(
+                    constraints: BoxConstraints(maxHeight: 160),
+                    child: ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: 6,
+                      itemBuilder: (context, index) =>
+                          CircularInfoCardLoading(),
+                    ))
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+class CircularInfoCardLoading extends StatelessWidget {
+  CircularInfoCardLoading();
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.only(top: 5),
+      width: 100,
+      child: InkWell(
+        onTap: () {},
+        child: Column(
+          children: [
+            Shimmer.fromColors(
+                baseColor: Theme.of(context).hintColor,
+                highlightColor: Theme.of(context).highlightColor,
+                child: Container(
+                  padding: EdgeInsets.only(top: 5),
+                  width: 100,
+                  child: InkWell(
+                    onTap: () {},
+                    child: Column(
+                      children: [
+                        Center(
+                          child: Container(
+                            height: 85.0,
+                            width: 85.0,
+                            decoration: BoxDecoration(
+                                color:
+                                    Theme.of(context).scaffoldBackgroundColor,
+                                shape: BoxShape.circle,
+                                boxShadow: [
+                                  BoxShadow(
+                                      color: Theme.of(context)
+                                          .scaffoldBackgroundColor
+                                          .withOpacity(0.15),
+                                      blurRadius: 1.0,
+                                      spreadRadius: 1.0,
+                                      offset: Offset(0.1, 1.0))
+                                ]),
+                            child: Column(
+                              children: [
+                                Container(
+                                  child: Text(
+                                    "",
+                                    style: TextStyle(
+                                        color: SharedColors.successColor,
+                                        fontWeight: FontWeight.w900,
+                                        fontSize: 30),
+                                  ),
+                                ),
+                                Container(
+                                  width: 70,
+                                  child: Text(
+                                    "New Discussion",
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                        color: Theme.of(context)
+                                            .textSelectionColor,
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 10),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          height: 10,
+                        ),
+                      ],
+                    ),
+                  ),
+                )),
+            Shimmer.fromColors(
+              baseColor: Theme.of(context).hintColor,
+              highlightColor: Theme.of(context).highlightColor,
+              child: Container(
+                color: Theme.of(context).hintColor,
+                height: 20.0,
+                width: 85.0,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class CircularInfoCard extends StatelessWidget {
-  final int item;
+  final UserTopics item;
   CircularInfoCard(this.item);
   @override
   Widget build(BuildContext context) {
@@ -239,7 +366,7 @@ class CircularInfoCard extends StatelessWidget {
                   children: [
                     Container(
                       child: Text(
-                        "29",
+                        item.newTopicsCount.toString(),
                         style: TextStyle(
                             color: SharedColors.successColor,
                             fontWeight: FontWeight.w900,
@@ -264,12 +391,15 @@ class CircularInfoCard extends StatelessWidget {
             SizedBox(
               height: 10,
             ),
-            Text(
-              "Apple",
-              style: TextStyle(
-                  color: Theme.of(context).textSelectionColor,
-                  fontWeight: FontWeight.w500,
-                  fontSize: 20),
+            Flexible(
+              child: Text(
+                item.name,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    color: Theme.of(context).textSelectionColor,
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14),
+              ),
             ),
           ],
         ),
@@ -303,47 +433,59 @@ class RatioCard extends StatelessWidget {
               ]),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: <Widget>[
-                  Text(
-                    item.brandName,
-                    style: TextStyle(
-                        color: Theme.of(context).textSelectionColor,
-                        fontWeight: FontWeight.w500,
-                        fontSize: 20),
+                  Container(
+                    padding: EdgeInsets.only(left: 15),
+                    child: Text(
+                      item.brandName,
+                      textAlign: TextAlign.start,
+                      style: TextStyle(
+                          color: Theme.of(context).textSelectionColor,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 20),
+                    ),
                   ),
-                  Row(
-                    children: [
-                      Icon(
-                        item.ratio > 0
-                            ? CupertinoIcons.chevron_up
-                            : CupertinoIcons.chevron_down,
-                        color: item.ratio > 0
-                            ? SharedColors.successColor
-                            : SharedColors.failerColor,
-                        size: 32,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 6.0),
-                        child: Text(
-                          item.ratio.toString() + "%",
-                          style: TextStyle(
-                              color: item.ratio > 0
-                                  ? SharedColors.successColor
-                                  : SharedColors.failerColor,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 22),
+                  Container(
+                    padding: EdgeInsets.only(left: 10),
+                    child: Row(
+                      children: [
+                        Icon(
+                          item.ratio > 0
+                              ? CupertinoIcons.chevron_up
+                              : CupertinoIcons.chevron_down,
+                          color: item.ratio > 0
+                              ? SharedColors.successColor
+                              : SharedColors.failerColor,
+                          size: 32,
                         ),
-                      ),
-                    ],
+                        Padding(
+                          padding: const EdgeInsets.only(left: 2.0),
+                          child: Text(
+                            item.ratio.toString() + "%",
+                            style: TextStyle(
+                                color: item.ratio > 0
+                                    ? SharedColors.successColor
+                                    : SharedColors.failerColor,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 22),
+                          ),
+                        ),
+                      ],
+                    ),
                   )
                 ],
               ),
-              Image.asset(AssetPath.appleBrand, height: 35.0),
+              Container(
+                  padding: EdgeInsets.only(right: 10),
+                  alignment: Alignment.centerRight,
+                  child: Image.asset(
+                      "assets/images/" + item.brandName.toLowerCase() + ".png",
+                      height: 40.0)),
             ],
           ),
         ),
@@ -353,8 +495,7 @@ class RatioCard extends StatelessWidget {
 }
 
 class CardLoading extends StatelessWidget {
-  final gridHome item;
-  CardLoading(this.item);
+  CardLoading();
   @override
   Widget build(BuildContext context) {
     double _width = MediaQuery.of(context).size.width;
@@ -415,14 +556,31 @@ class CardLoading extends StatelessWidget {
                 child: Container(
                   height: 30.0,
                   child: new Sparkline(
-                    data: item.data,
+                    data: [
+                      0.0,
+                      0.5,
+                      0.9,
+                      1.4,
+                      2.2,
+                      1.0,
+                      3.3,
+                      0.0,
+                      -0.5,
+                      -1.0,
+                      -0.5,
+                      0.0,
+                      0.0
+                    ],
                     lineWidth: 0.3,
                     fillMode: FillMode.below,
-                    lineColor: item.chartColor,
+                    lineColor: Theme.of(context).hintColor,
                     fillGradient: new LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: item.chartColorGradient,
+                      colors: [
+                        Theme.of(context).hintColor.withOpacity(0.2),
+                        Theme.of(context).hintColor.withOpacity(0.01)
+                      ],
                     ),
                   ),
                 ),
@@ -433,54 +591,4 @@ class CardLoading extends StatelessWidget {
       ),
     );
   }
-}
-
-///
-///
-/// Calling imageLoading animation for set a grid layout
-///
-///
-Widget _loadingCardAnimation(BuildContext context) {
-  return GridView.count(
-      shrinkWrap: true,
-      padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 0.0),
-      crossAxisSpacing: 12.0,
-      mainAxisSpacing: 12.0,
-      childAspectRatio: 1.745,
-      crossAxisCount: 2,
-      primary: false,
-      children: List.generate(
-        listGridHome.length,
-        (index) => CardLoading(listGridHome[index]),
-      ));
-}
-
-///
-///
-/// Calling ImageLoaded animation for set a grid layout
-///
-///
-Widget _cardLoaded(BuildContext context, DashboardLoadingFinished state) {
-  // ConstrainedBox(
-  //   constraints: BoxConstraints(maxHeight: 145),
-  //   child: ListView.builder(
-  //       scrollDirection: Axis.horizontal,
-  //       itemCount: 50,
-  //       itemBuilder: (context, index) => CircularInfoCard(index)),
-  // );
-  return ConstrainedBox(
-      constraints: BoxConstraints(maxHeight: 230),
-      child: GridView.count(
-          shrinkWrap: true,
-          scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 0.0),
-          crossAxisSpacing: 12.0,
-          mainAxisSpacing: 12.0,
-          childAspectRatio: 0.58,
-          crossAxisCount: 2,
-          primary: false,
-          children: List.generate(
-            state.brandsDailyList.length,
-            (index) => RatioCard(state.brandsDailyList[index]),
-          )));
 }

@@ -6,7 +6,7 @@ class User {
   final String externalReferenceId;
   final String createdDate;
   final String updatedDate;
-  final Business business;
+  final String businessName;
   final String businessSubscriptionExpire;
   final String fullName;
   final String userName;
@@ -22,7 +22,7 @@ class User {
     this.externalReferenceId,
     this.createdDate,
     this.updatedDate,
-    this.business,
+    this.businessName,
     this.businessSubscriptionExpire,
     this.fullName,
     this.userName,
@@ -39,8 +39,7 @@ class User {
       referenceId: map['referenceId'],
       createdDate: map['createdDate'],
       updatedDate: map['updatedDate'],
-      business:
-          map['business'] == null ? null : Business.fromMap(map['business']),
+      businessName: map['businessName'],
       businessSubscriptionExpire: map['businessSubscriptionExpire'],
       fullName: map['fullName'],
       userName: map['userName'],

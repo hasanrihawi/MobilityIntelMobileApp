@@ -7,6 +7,7 @@ import 'dart:ui';
 import 'package:MobilityIntelMobileApp/constants/api_path.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
+import 'package:MobilityIntelMobileApp/models/userTopics.dart';
 
 import 'package:dio/dio.dart';
 
@@ -112,6 +113,30 @@ class RestApiService {
     List<BrandsDaily> result = [];
     if (response.statusCode == HttpStatus.ok) {
       result = BrandsDaily.listFromJson(response.data);
+    }
+    return result;
+  }
+
+  Future<ResponseResult<Post>> getGlobalPosts(
+      SearchCriteria searchCriteria) async {
+    final response =
+        await _dio.post(ApiPath.posts, data: searchCriteria.toJson());
+
+    return _convertToModel<Post>(response, Post.fromMap);
+  }
+
+  Future<List<UserTopics>> getUserTopics() async {
+    final response = await _dio.get(
+      ApiPath.userTopics,
+      options: Options(
+        method: 'GET',
+        responseType: ResponseType.plain,
+      ),
+    );
+
+    List<UserTopics> result = [];
+    if (response.statusCode == HttpStatus.ok) {
+      result = UserTopics.listFromJson(response.data);
     }
     return result;
   }

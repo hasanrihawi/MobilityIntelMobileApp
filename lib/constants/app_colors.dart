@@ -6,7 +6,7 @@ class DarkColors {
   static final background = Color(0xFF0F233D);
   static final fontColor = Color(0xFFE0DFDF);
   static final fontSecondaryColor = Colors.white24;
-  static final iconColor = Colors.white;
+  static final iconColor = Color(0xFFE5E5E5);
   static final fontColorTitle = Color(0xFF32353E);
   static final cardColor = Color(0xFF172E4D);
   static final blackBackground = Color(0xFF12151C);
