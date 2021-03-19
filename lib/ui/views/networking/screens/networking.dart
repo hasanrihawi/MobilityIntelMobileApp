@@ -8,6 +8,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sparkline/flutter_sparkline.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:shimmer/shimmer.dart';
 
 import 'package:timeago/timeago.dart' as timeago;
@@ -137,8 +138,10 @@ class NetworkingWidgetState extends State<Networking> {
                                 Padding(
                                   padding: const EdgeInsets.only(right: 20),
                                   child: ElevatedButton.icon(
-                                    onPressed: () {
-                                      // Respond to button press
+                                    onPressed: () async {
+                                      final pickedFile = await ImagePicker()
+                                          .getImage(
+                                              source: ImageSource.gallery);
                                     },
                                     icon: Icon(CupertinoIcons.paperplane_fill,
                                         size: 15),
