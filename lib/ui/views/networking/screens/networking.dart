@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
@@ -110,7 +112,12 @@ class NetworkingWidgetState extends State<Networking> {
                                 Row(
                                   children: [
                                     IconButton(
-                                      onPressed: () {},
+                                      onPressed: () async {
+                                        final pickedFile = await ImagePicker()
+                                            .getImage(
+                                                source: ImageSource.camera);
+                                        log(pickedFile.path);
+                                      },
                                       icon: Icon(
                                         CupertinoIcons.photo,
                                         color: Theme.of(context).accentColor,
@@ -118,7 +125,11 @@ class NetworkingWidgetState extends State<Networking> {
                                       iconSize: 20.0,
                                     ),
                                     IconButton(
-                                      onPressed: () {},
+                                      onPressed: () async {
+                                        final pickedFile = await ImagePicker()
+                                            .getVideo(
+                                                source: ImageSource.camera);
+                                      },
                                       icon: Icon(
                                         CupertinoIcons.video_camera,
                                         color: Theme.of(context).accentColor,
@@ -138,11 +149,7 @@ class NetworkingWidgetState extends State<Networking> {
                                 Padding(
                                   padding: const EdgeInsets.only(right: 20),
                                   child: ElevatedButton.icon(
-                                    onPressed: () async {
-                                      final pickedFile = await ImagePicker()
-                                          .getImage(
-                                              source: ImageSource.gallery);
-                                    },
+                                    onPressed: () async {},
                                     icon: Icon(CupertinoIcons.paperplane_fill,
                                         size: 15),
                                     style: ButtonStyle(
