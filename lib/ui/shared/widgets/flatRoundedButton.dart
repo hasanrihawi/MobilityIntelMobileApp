@@ -7,7 +7,8 @@ ButtonTheme flatRoundedButton(
     double width,
     double height,
     double fontSize,
-    VoidCallback onCustomButtonPressed) {
+    VoidCallback onCustomButtonPressed,
+    {bool isLoading = false}) {
   return ButtonTheme(
       minWidth: width,
       height: height,
@@ -18,7 +19,18 @@ ButtonTheme flatRoundedButton(
         onPressed: onCustomButtonPressed,
         color: backGroundcolor,
         textColor: Colors.white,
-        child:
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
             Text(title, style: TextStyle(fontSize: fontSize, color: textColor)),
+            SizedBox(width: 10),
+            Visibility(
+                visible: isLoading,
+                child: SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: new CircularProgressIndicator()))
+          ],
+        ),
       ));
 }

@@ -37,3 +37,17 @@ class AccountInfoError extends AccountInfoState {
 
   AccountInfoError(this.errorMessage, Profile payload) : super(payload);
 }
+
+///Image Upload steps
+class AccountInfoUploading extends AccountInfoState {
+  AccountInfoUploading(Profile payload) : super(payload);
+}
+
+class AccountInfoSuccessUpload extends AccountInfoState {
+  final String newImageUrl;
+  AccountInfoSuccessUpload(this.newImageUrl, Profile payload) : super(payload);
+}
+
+class AccountInfoFailedUpload extends AccountInfoState {
+  AccountInfoFailedUpload(Profile payload) : super(payload);
+}

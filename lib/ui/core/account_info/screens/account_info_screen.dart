@@ -11,7 +11,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_sparkline/flutter_sparkline.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:rxdart/rxdart.dart';
+import 'package:shimmer/shimmer.dart';
 
 class AccountInfoScreen extends StatefulWidget {
   @override
@@ -20,6 +23,10 @@ class AccountInfoScreen extends StatefulWidget {
 
 class _AccountInfoScreenState extends State<AccountInfoScreen> {
   Profile model = Profile();
+  final picker = ImagePicker();
+  File _image;
+  bool isSaving = false, isUploading = false;
+
   var fullNameController = TextEditingController();
   var emailController = TextEditingController();
   var businessNameController = TextEditingController();
@@ -39,15 +46,18 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
       child: BlocConsumer<AccountInfoBloc, AccountInfoState>(
         listener: (context, state) {
           EasyLoading.dismiss();
-          if (state is AccountInfoLoaded) {
+          isSaving = false;
+          isUploading = false;
+
+          if (state is AccountInfoSuccessUpload) {
+            model.imageUrl = state.newImageUrl;
+          } else if (state is AccountInfoLoaded) {
             fill(state.payload);
-            // setState(() {
-            //   model = state.payload;
-            // });
-            //model = state.payload;
           } else if (state is AccountInfoLoading) {
-            EasyLoading.show(
-                status: 'loading...', maskType: EasyLoadingMaskType.black);
+          } else if (state is AccountInfoSaving) {
+            isSaving = true;
+          } else if (state is AccountInfoUploading) {
+            isUploading = true;
           } else if (state is AccountInfoSuccess) {
             EasyLoading.showSuccess('Profile has been saved',
                 duration: Duration(seconds: 2));
@@ -78,11 +88,112 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
         elevation: 0.0,
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       ),
-      body: _buildBody(context),
+      //body: _buildShimmerBody(context),
+      body: _buildBody(context, state),
     );
   }
 
-  _buildBody(BuildContext context) {
+  _buildShimmerBody(BuildContext context) {
+    return Shimmer.fromColors(
+      baseColor: Color(0xFF3B4659),
+      highlightColor: Color(0xFF606B78),
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: <Widget>[
+            SizedBox(
+              height: 10.0,
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 12.0, left: 10.0),
+              child: Column(
+                children: <Widget>[
+                  Container(
+                    padding: EdgeInsets.only(left: 12.0),
+                    width: 100,
+                    height: 100,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Theme.of(context).hintColor,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(left: 25, right: 25),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    height: 20.0,
+                  ),
+                  Container(
+                    color: Theme.of(context).hintColor,
+                    height: 50.0,
+                  ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Container(
+                    color: Theme.of(context).hintColor,
+                    height: 50.0,
+                  ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Container(
+                    color: Theme.of(context).hintColor,
+                    height: 50.0,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  _buildImageAvatar(BuildContext context) {
+    if (isUploading)
+      return Container(
+        decoration: BoxDecoration(
+            color: Theme.of(context).canvasColor,
+            borderRadius: BorderRadius.circular(50)),
+        width: 100,
+        height: 100,
+        child: SizedBox(
+            width: 10, height: 10, child: new CircularProgressIndicator()),
+      );
+    else if (model != null && model.imageUrl != null)
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(50),
+        child: Image.network(
+          model.imageUrl,
+          width: 100,
+          height: 100,
+          fit: BoxFit.fitHeight,
+        ),
+      );
+    else
+      return Container(
+        decoration: BoxDecoration(
+            color: Theme.of(context).canvasColor,
+            borderRadius: BorderRadius.circular(50)),
+        width: 100,
+        height: 100,
+        child: Icon(
+          Icons.camera_alt,
+          color: Theme.of(context).accentColor,
+        ),
+      );
+  }
+
+  _buildBody(BuildContext context, AccountInfoState state) {
+    if (state is AccountInfoLoading) return _buildShimmerBody(context);
     return SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -90,6 +201,23 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
           children: <Widget>[
             SizedBox(
               height: 10.0,
+            ),
+
+            ///Avatar
+            Center(
+              child: GestureDetector(
+                onTap: () {
+                  _showPicker(context);
+                },
+                child: CircleAvatar(
+                    radius: 55,
+                    //backgroundColor: Color(0xffFDCF09),
+                    child: _buildImageAvatar(context)),
+              ),
+            ),
+
+            SizedBox(
+              height: 20.0,
             ),
 
             ///Personal Info
@@ -416,8 +544,8 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
               width: double.infinity,
               child: flatRoundedButton("Save", Theme.of(context).canvasColor,
                   Theme.of(context).accentColor, 300, 57, 24, () {
-                saveBtn(context);
-              }),
+                _saveBtn(context);
+              }, isLoading: isSaving),
             ),
 
             SizedBox(
@@ -443,55 +571,74 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
     addressController.text = model.address;
   }
 
-  // _imgFromCamera() async {
-  //   File image = await ImagePicker.pickImage(
-  //       source: ImageSource.camera, imageQuality: 50);
+  _imgFromCamera(BuildContext context) async {
+    final pickedFile = await picker.getImage(
+        source: ImageSource.camera,
+        maxHeight: 400,
+        maxWidth: 400,
+        imageQuality: 50,
+        preferredCameraDevice: CameraDevice.front);
 
-  //   setState(() {
-  //     _image = image;
-  //   });
-  // }
+    if (pickedFile != null) {
+      setState(() {
+        _image = File(pickedFile.path);
+      });
+      _uploadImage(context);
+    }
+  }
 
-  // _imgFromGallery() async {
-  //   File image = await ImagePicker.pickImage(
-  //       source: ImageSource.gallery, imageQuality: 50);
+  _imgFromGallery(BuildContext context) async {
+    final pickedFile = await picker.getImage(source: ImageSource.gallery);
 
-  //   setState(() {
-  //     _image = image;
-  //   });
-  // }
+    if (pickedFile != null) {
+      setState(() {
+        _image = File(pickedFile.path);
+      });
+      _uploadImage(context);
+    }
+  }
 
-  // void _showPicker(context) {
-  //   showModalBottomSheet(
-  //       context: context,
-  //       builder: (BuildContext bc) {
-  //         return SafeArea(
-  //           child: Container(
-  //             child: new Wrap(
-  //               children: <Widget>[
-  //                 new ListTile(
-  //                     leading: new Icon(Icons.photo_library),
-  //                     title: new Text('Photo Library'),
-  //                     onTap: () {
-  //                       _imgFromGallery();
-  //                       Navigator.of(context).pop();
-  //                     }),
-  //                 new ListTile(
-  //                   leading: new Icon(Icons.photo_camera),
-  //                   title: new Text('Camera'),
-  //                   onTap: () {
-  //                     _imgFromCamera();
-  //                     Navigator.of(context).pop();
-  //                   },
-  //                 ),
-  //               ],
-  //             ),
-  //           ),
-  //         );
-  //       });
-  // }
+  _showPicker(BuildContext context) {
+    showModalBottomSheet(
+        context: context,
+        builder: (BuildContext bc) {
+          return SafeArea(
+            child: Container(
+              child: new Wrap(
+                children: <Widget>[
+                  new ListTile(
+                      leading: new Icon(
+                        Icons.photo_library,
+                        color: Theme.of(context).accentColor,
+                      ),
+                      title: new Text('Gallery'),
+                      onTap: () {
+                        _imgFromGallery(context);
+                        Navigator.of(context).pop();
+                      }),
+                  new ListTile(
+                    leading: new Icon(Icons.photo_camera,
+                        color: Theme.of(context).accentColor),
+                    title: new Text('Camera'),
+                    onTap: () {
+                      _imgFromCamera(context);
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                ],
+              ),
+            ),
+          );
+        });
+  }
 
-  void saveBtn(BuildContext context) {
+  _uploadImage(BuildContext context) {
+    final event = new UploadImageAccountInfoEvent(_image);
+    final bloc = BlocProvider.of<AccountInfoBloc>(context);
+    bloc.add(event);
+  }
+
+  _saveBtn(BuildContext context) {
     final event = new SaveAccountInfoEvent(model);
     final bloc = BlocProvider.of<AccountInfoBloc>(context);
     bloc.add(event);

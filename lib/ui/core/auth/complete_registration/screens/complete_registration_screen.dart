@@ -117,19 +117,6 @@ class _CompleteRegistrationScreenState extends State<CompleteRegistrationScreen>
               ),
               child: Stack(
                 children: <Widget>[
-                  ///
-                  /// Set image in top
-                  ///
-                  // Padding(
-                  //   padding: const EdgeInsets.only(top: 35, left: 30),
-                  //   child: Container(
-                  //     width: 156,
-                  //     decoration: BoxDecoration(
-                  //         image: DecorationImage(
-                  //             image: AssetImage(AssetPath.logo2),
-                  //             alignment: Alignment.topLeft)),
-                  //   ),
-                  // ),
                   Container(
                     height: double.infinity,
                     width: double.infinity,

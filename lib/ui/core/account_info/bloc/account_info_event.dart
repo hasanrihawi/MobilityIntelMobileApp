@@ -13,6 +13,12 @@ class SaveAccountInfoEvent extends AccountInfoEvent {
   SaveAccountInfoEvent(this.payload);
 }
 
+class UploadImageAccountInfoEvent extends AccountInfoEvent {
+  final File file;
+
+  UploadImageAccountInfoEvent(this.file);
+}
+
 class LoadAccountInfoEvent extends AccountInfoEvent {}
 
 //class AccountInfoOpenedEvent extends AccountInfoEvent {}

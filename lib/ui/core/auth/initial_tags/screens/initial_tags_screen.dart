@@ -15,8 +15,8 @@ class InitialTagsScreen extends StatefulWidget {
 }
 
 class _InitialTagsScreenState extends State<InitialTagsScreen> {
-  List<Option> brandList = new List<Option>();
-  List<Option> categoryList = new List<Option>();
+  List<Option> brandList = <Option>[];
+  List<Option> categoryList = <Option>[];
 
   @override
   Widget build(BuildContext context) {
@@ -215,7 +215,7 @@ class _InitialTagsScreenState extends State<InitialTagsScreen> {
       return;
     }
 
-    List<String> finalList = new List<String>();
+    List<String> finalList = <String>[];
 
     categoryList.where((e) => e.selected).forEach((e) => finalList.add(e.name));
     brandList.where((e) => e.selected).forEach((e) => finalList.add(e.name));
