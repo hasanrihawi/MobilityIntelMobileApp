@@ -18,6 +18,13 @@ class Profile {
   String zip;
   String address;
 
+  String get imageUrlFullSize {
+    if (imageUrl != null && imageUrl.isNotEmpty) {
+      return imageUrl.replaceFirst("profile/thump", "profile");
+    } else
+      return imageUrl;
+  }
+
   Profile(
       {this.website,
       this.yearEstablish = 2020,
