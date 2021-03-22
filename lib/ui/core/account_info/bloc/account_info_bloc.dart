@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
@@ -20,6 +21,7 @@ class AccountInfoBloc extends Bloc<AccountInfoEvent, AccountInfoState> {
   Stream<AccountInfoState> mapEventToState(
     AccountInfoEvent event,
   ) async* {
+    ///Save profile information
     if (event is SaveAccountInfoEvent) {
       yield AccountInfoSaving(model);
 
@@ -30,7 +32,26 @@ class AccountInfoBloc extends Bloc<AccountInfoEvent, AccountInfoState> {
         yield AccountInfoError(
             "An error has been occurred, please try again", model);
       }
-    } else if (event is LoadAccountInfoEvent) {
+    }
+
+    ///Upload profile image
+    else if (event is UploadImageAccountInfoEvent) {
+      yield AccountInfoUploading(model);
+
+      try {
+        final newModel =
+            await new RestApiService().updateProfileImage(event.file);
+
+        model.imageUrl = newModel.imageUrl;
+        yield AccountInfoSuccessUpload(model.imageUrl, newModel);
+      } catch (ex) {
+        yield AccountInfoError(
+            "An error has been occurred, please try again", model);
+      }
+    }
+
+    ///Load Profile info from backend
+    else if (event is LoadAccountInfoEvent) {
       yield AccountInfoLoading(model);
 
       try {

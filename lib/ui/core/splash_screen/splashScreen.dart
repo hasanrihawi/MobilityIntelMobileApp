@@ -24,6 +24,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   /// Code Create UI Splash Screen
   Widget build(BuildContext context) {
+    //return AccountInfoScreen();
     return BlocProvider(
       create: (context) => AuthenticationBloc(),
       child: BlocConsumer<AuthenticationBloc, AuthenticationState>(

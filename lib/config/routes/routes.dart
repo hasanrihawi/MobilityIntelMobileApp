@@ -33,5 +33,6 @@ class Routes {
     router.define(completeRegistration, handler: completeRegistrationHandler);
     router.define(verifyPhone, handler: verifyPhoneHandler);
     router.define(initialTags, handler: initialTagsHandler);
+    router.define(accountInfo, handler: accountInfoHandler);
   }
 }

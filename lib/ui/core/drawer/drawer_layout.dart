@@ -1,3 +1,5 @@
+import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
+import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/config/themes/bloc/theme_bloc.dart';
 import 'package:MobilityIntelMobileApp/config/themes/theme_config.dart';
 import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
@@ -95,6 +97,8 @@ class _DrawerLayoutState extends State<DrawerLayout> {
                     onTap: () {
                       // Navigator.of(context).push(PageRouteBuilder(
                       //     pageBuilder: (_, __, ___) => new T2_Search()));
+                      Application.router
+                          .navigateTo(context, Routes.accountInfo);
                     },
                     child: itemDrawer(
                         AppCustomIcons.profile, 25.0, "Profile", context)),

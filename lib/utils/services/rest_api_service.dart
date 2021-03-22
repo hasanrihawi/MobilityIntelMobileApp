@@ -76,8 +76,24 @@ class RestApiService {
     return await _dio.put(ApiPath.profile, data: model.toJson());
   }
 
-  Future updateProfileImage(File _image) async {
-    return await _dio.post(ApiPath.profileImage, data: _image);
+  Future<Profile> updateProfileImage(File file) async {
+    String fileName = file.path.split('/').last;
+    FormData formData = FormData.fromMap({
+      "file": await MultipartFile.fromFile(file.path, filename: fileName),
+    });
+
+    try {
+      final response = await _dio.post(ApiPath.profileImage, data: formData);
+
+      if (response.statusCode == HttpStatus.ok)
+        return Profile.fromMap(response.data);
+      else if (response.statusCode == HttpStatus.badRequest)
+        throw new Exception("BadRequest");
+      else
+        throw new Exception();
+    } catch (e) {
+      throw e;
+    }
   }
 
   Future<Profile> getProfile() async {
