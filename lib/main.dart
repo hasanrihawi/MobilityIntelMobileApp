@@ -11,6 +11,7 @@ import 'config/routes/routes_config.dart';
 import 'config/themes/bloc/theme_bloc.dart';
 import 'config/themes/theme_config.dart';
 import 'constants/app_constants.dart';
+import 'package:flutter_mentions/flutter_mentions.dart';
 
 void main() {
   runApp(
@@ -67,7 +68,8 @@ class _MyAppState extends State<MyApp> {
                 title: 'Mobility Intel',
                 theme: state.themeData,
                 debugShowCheckedModeBanner: false,
-                builder: EasyLoading.init(),
+                builder: EasyLoading.init(
+                    builder: (_, child) => Portal(child: child)),
                 onGenerateRoute: Application.router.generator,
                 //home: SplashScreen(),
               );

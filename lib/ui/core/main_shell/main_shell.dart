@@ -1,6 +1,7 @@
 import 'package:MobilityIntelMobileApp/ui/core/drawer/drawer_layout.dart';
 import 'package:MobilityIntelMobileApp/ui/views/dashboard/screens/dashBoard.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/networking.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/screens/post.dart';
 import 'package:MobilityIntelMobileApp/utils/icons/app_custom_icons.dart';
 import 'package:flutter/material.dart';
 
@@ -30,7 +31,12 @@ class BottomNavBarState extends State<MainShell> {
         return Networking();
         break;
       case 2:
-        //return new wallet();
+        // Navigator.push(
+        //   context,
+        //   MaterialPageRoute(builder: (context) => Post()),
+        // );
+        return Post();
+
         break;
       case 3:
         //return new news();

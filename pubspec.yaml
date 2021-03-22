@@ -23,7 +23,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
+  flutter_mentions: ^1.0.11
   flutter_bloc: ^7.0.0
   equatable: ^2.0.0
   carousel_pro: ^0.0.13
