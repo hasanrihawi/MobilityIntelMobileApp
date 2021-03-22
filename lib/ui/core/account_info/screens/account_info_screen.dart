@@ -26,6 +26,7 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
   final picker = ImagePicker();
   File _image;
   bool isSaving = false, isUploading = false;
+  final _formKey = GlobalKey<FormState>();
 
   var fullNameController = TextEditingController();
   var emailController = TextEditingController();
@@ -111,8 +112,8 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
                 children: <Widget>[
                   Container(
                     padding: EdgeInsets.only(left: 12.0),
-                    width: 100,
-                    height: 100,
+                    width: 200,
+                    height: 200,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: Theme.of(context).hintColor,
@@ -131,22 +132,10 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
                     height: 20.0,
                   ),
                   Container(
-                    color: Theme.of(context).hintColor,
-                    height: 50.0,
-                  ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  Container(
-                    color: Theme.of(context).hintColor,
-                    height: 50.0,
-                  ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  Container(
-                    color: Theme.of(context).hintColor,
-                    height: 50.0,
+                    decoration: BoxDecoration(
+                        color: Theme.of(context).canvasColor,
+                        borderRadius: BorderRadius.all(Radius.circular(10.0))),
+                    height: 230.0,
                   ),
                 ],
               ),
@@ -162,31 +151,35 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
       return Container(
         decoration: BoxDecoration(
             color: Theme.of(context).canvasColor,
-            borderRadius: BorderRadius.circular(50)),
-        width: 100,
-        height: 100,
-        child: SizedBox(
-            width: 10, height: 10, child: new CircularProgressIndicator()),
+            borderRadius: BorderRadius.circular(95)),
+        width: 190,
+        height: 190,
+        child:
+            SizedBox(width: 10, height: 10, child: CircularProgressIndicator()),
       );
-    else if (model != null && model.imageUrl != null)
+    else if (model != null &&
+        model.imageUrl != null &&
+        model.imageUrl.isNotEmpty)
       return ClipRRect(
-        borderRadius: BorderRadius.circular(50),
+        borderRadius: BorderRadius.circular(95),
         child: Image.network(
-          model.imageUrl,
-          width: 100,
-          height: 100,
+          model.imageUrlFullSize,
+          //loadingBuilder: (c) => CircularProgressIndicator(),
+          width: 190,
+          height: 190,
           fit: BoxFit.fitHeight,
         ),
       );
     else
       return Container(
         decoration: BoxDecoration(
-            color: Theme.of(context).canvasColor,
-            borderRadius: BorderRadius.circular(50)),
-        width: 100,
-        height: 100,
+            color: Theme.of(context).dividerColor,
+            borderRadius: BorderRadius.circular(95)),
+        width: 190,
+        height: 190,
         child: Icon(
           Icons.camera_alt,
+          size: 80,
           color: Theme.of(context).accentColor,
         ),
       );
@@ -194,364 +187,373 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
 
   _buildBody(BuildContext context, AccountInfoState state) {
     if (state is AccountInfoLoading) return _buildShimmerBody(context);
-    return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: Column(
-          children: <Widget>[
-            SizedBox(
-              height: 10.0,
-            ),
-
-            ///Avatar
-            Center(
-              child: GestureDetector(
-                onTap: () {
-                  _showPicker(context);
-                },
-                child: CircleAvatar(
-                    radius: 55,
-                    //backgroundColor: Color(0xffFDCF09),
-                    child: _buildImageAvatar(context)),
+    return Form(
+      key: _formKey,
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            children: <Widget>[
+              SizedBox(
+                height: 10.0,
               ),
-            ),
 
-            SizedBox(
-              height: 20.0,
-            ),
-
-            ///Personal Info
-            Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                  color: Theme.of(context).canvasColor,
-                  borderRadius: BorderRadius.all(Radius.circular(10.0))),
-              child: Padding(
-                padding: const EdgeInsets.only(left: 18.0, right: 18.0),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    SizedBox(
-                      height: 20.0,
-                    ),
-                    Align(
-                      child: Text(
-                        "Personal Info",
-                        style: Theme.of(context).textTheme.headline5,
-                      ),
-                    ),
-                    SizedBox(
-                      height: 10.0,
-                    ),
-                    Text("Full Name"),
-                    TextFormField(
-                      controller: fullNameController,
-                      onChanged: (text) {
-                        setState(() {
-                          model.fullName = text;
-                        });
-                      },
-                      decoration: InputDecoration(
-                          hintText: "ex: Jon Snow",
-                          hintStyle: TextStyle(fontSize: 15.0)),
-                    ),
-                    SizedBox(
-                      height: 20.0,
-                    ),
-                    Text("Email"),
-                    TextFormField(
-                      controller: emailController,
-                      autovalidateMode: AutovalidateMode.always,
-                      onChanged: (text) {
-                        setState(() {
-                          model.email = text;
-                        });
-                      },
-                      validator: (input) => isEmailValid(input) || input.isEmpty
-                          ? null
-                          : "Not valid",
-                      keyboardType: TextInputType.emailAddress,
-                      decoration: InputDecoration(
-                          hintText: "ex: example@website.com",
-                          hintStyle: TextStyle(fontSize: 15.0)),
-                    ),
-                    SizedBox(
-                      height: 20.0,
-                    ),
-                  ],
+              ///Avatar
+              Center(
+                child: GestureDetector(
+                  onTap: () {
+                    _showPicker(context);
+                  },
+                  child: CircleAvatar(
+                      radius: 100,
+                      backgroundColor: Theme.of(context).dividerColor,
+                      child: _buildImageAvatar(context)),
                 ),
               ),
-            ),
 
-            SizedBox(
-              height: 10.0,
-            ),
+              SizedBox(
+                height: 20.0,
+              ),
 
-            ///Business Info
-            Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                  color: Theme.of(context).canvasColor,
-                  borderRadius: BorderRadius.all(Radius.circular(10.0))),
-              child: Padding(
-                padding: const EdgeInsets.only(left: 18.0, right: 18.0),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    SizedBox(
-                      height: 20.0,
-                    ),
-                    Align(
-                      child: Text(
-                        "Business Info",
-                        style: Theme.of(context).textTheme.headline5,
+              ///Personal Info
+              Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                    color: Theme.of(context).canvasColor,
+                    borderRadius: BorderRadius.all(Radius.circular(10.0))),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 18.0, right: 18.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      SizedBox(
+                        height: 20.0,
                       ),
-                    ),
-                    SizedBox(
-                      height: 10.0,
-                    ),
-                    Text("Business Name"),
-                    TextFormField(
-                      controller: businessNameController,
-                      onChanged: (text) {
-                        setState(() {
-                          model.businessName = text;
-                        });
-                      },
-                      decoration: InputDecoration(
-                          hintText: "ex: Tesla",
-                          hintStyle: TextStyle(fontSize: 15.0)),
-                    ),
-                    SizedBox(
-                      height: 20.0,
-                    ),
-                    Text("Website"),
-                    TextFormField(
-                      controller: websiteController,
-                      autovalidateMode: AutovalidateMode.always,
-                      onChanged: (text) {
-                        setState(() {
-                          model.website = text;
-                        });
-                      },
-                      validator: (input) =>
-                          isWebsiteValid(input) || input.isEmpty
-                              ? null
-                              : "Not valid",
-                      keyboardType: TextInputType.url,
-                      decoration: InputDecoration(
-                          hintText: "ex: website.com",
-                          hintStyle: TextStyle(fontSize: 15.0)),
-                    ),
-                    SizedBox(
-                      height: 20.0,
-                    ),
-                    Text("Establish Year"),
-                    TextFormField(
-                      controller: yearEstablishController,
-                      autovalidateMode: AutovalidateMode.always,
-                      keyboardType: TextInputType.number,
-                      onChanged: (text) {
-                        setState(() {
-                          model.yearEstablish = int.parse(text);
-                        });
-                      },
-                      validator: (input) =>
-                          isYearEstablishValid(input) ? null : "Not valid",
-                      decoration: InputDecoration(
-                          hintText: "ex: 1990",
-                          hintStyle: TextStyle(fontSize: 15.0)),
-                    ),
-                    SizedBox(
-                      height: 20.0,
-                    ),
-                    Text("EIN/Vat Number"),
-                    TextFormField(
-                      controller: einOrVatNumberController,
-                      decoration: InputDecoration(
-                          hintText: "ex: ZZ99999999",
-                          hintStyle: TextStyle(fontSize: 15.0)),
-                      onChanged: (text) {
-                        setState(() {
-                          model.einOrVatNumber = text;
-                        });
-                      },
-                    ),
-                    SizedBox(
-                      height: 20.0,
-                    ),
-                    Text("Business Field"),
-                    new DropdownButton<BusinessFieldEnum>(
-                      items: BusinessFieldEnum.values
-                          .map((BusinessFieldEnum value) {
-                        return new DropdownMenuItem<BusinessFieldEnum>(
-                          value: value,
-                          child: new Text(value.friendlyName),
-                        );
-                      }).toList(),
-                      value: model.businessField,
-                      isExpanded: true,
-                      onChanged: (newValue) {
-                        setState(() {
-                          model.businessField = newValue;
-                        });
-                      },
-                    ),
-                    SizedBox(
-                      height: 20.0,
-                    ),
-                    Text("Ownership Type"),
-                    new DropdownButton<OwnershipTypeEnum>(
-                      items: OwnershipTypeEnum.values
-                          .map((OwnershipTypeEnum value) {
-                        return new DropdownMenuItem<OwnershipTypeEnum>(
-                            value: value, child: new Text(value.friendlyName));
-                      }).toList(),
-                      value: model.ownershipType,
-                      isExpanded: true,
-                      onChanged: (newValue) {
-                        setState(() {
-                          model.ownershipType = newValue;
-                        });
-                      },
-                    ),
-                    SizedBox(
-                      height: 20.0,
-                    ),
-                  ],
+                      Align(
+                        child: Text(
+                          "Personal Info",
+                          style: Theme.of(context).textTheme.headline5,
+                        ),
+                      ),
+                      SizedBox(
+                        height: 10.0,
+                      ),
+                      Text("Full Name"),
+                      TextFormField(
+                        controller: fullNameController,
+                        autovalidateMode: AutovalidateMode.always,
+                        validator: (input) => input.isEmpty ? "Required" : null,
+                        onChanged: (text) {
+                          setState(() {
+                            model.fullName = text;
+                          });
+                        },
+                        decoration: InputDecoration(
+                            hintText: "ex: Jon Snow",
+                            hintStyle: TextStyle(fontSize: 15.0)),
+                      ),
+                      SizedBox(
+                        height: 20.0,
+                      ),
+                      Text("Email"),
+                      TextFormField(
+                        controller: emailController,
+                        autovalidateMode: AutovalidateMode.always,
+                        onChanged: (text) {
+                          setState(() {
+                            model.email = text;
+                          });
+                        },
+                        validator: (input) =>
+                            isEmailValid(input) || input.isEmpty
+                                ? null
+                                : "Not valid",
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: InputDecoration(
+                            hintText: "ex: example@website.com",
+                            hintStyle: TextStyle(fontSize: 15.0)),
+                      ),
+                      SizedBox(
+                        height: 20.0,
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
 
-            SizedBox(
-              height: 10.0,
-            ),
+              SizedBox(
+                height: 10.0,
+              ),
 
-            ///Business Address
-            Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                  color: Theme.of(context).canvasColor,
-                  borderRadius: BorderRadius.all(Radius.circular(10.0))),
-              child: Padding(
-                padding: const EdgeInsets.only(left: 18.0, right: 18.0),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    SizedBox(
-                      height: 20.0,
-                    ),
-                    Align(
-                      child: Text(
-                        "Business Address",
-                        style: Theme.of(context).textTheme.headline5,
+              ///Business Info
+              Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                    color: Theme.of(context).canvasColor,
+                    borderRadius: BorderRadius.all(Radius.circular(10.0))),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 18.0, right: 18.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      SizedBox(
+                        height: 20.0,
                       ),
-                    ),
-                    SizedBox(
-                      height: 10.0,
-                    ),
-                    Text("Country"),
-                    TextFormField(
-                      decoration: InputDecoration(
-                          hintText: "ex: USA",
-                          hintStyle: TextStyle(fontSize: 15.0)),
-                      controller: countryController,
-                      onChanged: (text) {
-                        setState(() {
-                          model.country = text;
-                        });
-                      },
-                    ),
-                    SizedBox(
-                      height: 20.0,
-                    ),
-                    Text("State"),
-                    TextFormField(
-                      decoration: InputDecoration(
-                          hintText: "ex:  California",
-                          hintStyle: TextStyle(fontSize: 15.0)),
-                      onChanged: (text) {
-                        setState(() {
-                          model.state = text;
-                        });
-                      },
-                    ),
-                    SizedBox(
-                      height: 20.0,
-                    ),
-                    Text("City"),
-                    TextFormField(
-                      controller: cityController,
-                      decoration: InputDecoration(
-                          hintText: "ex: Los Angeles",
-                          hintStyle: TextStyle(fontSize: 15.0)),
-                      onChanged: (text) {
-                        setState(() {
-                          model.city = text;
-                        });
-                      },
-                    ),
-                    SizedBox(
-                      height: 20.0,
-                    ),
-                    Text("Zip Code"),
-                    TextFormField(
-                      controller: zipController,
-                      keyboardType: TextInputType.number,
-                      decoration: InputDecoration(
-                          hintText: "ex: 90703",
-                          hintStyle: TextStyle(fontSize: 15.0)),
-                      onChanged: (text) {
-                        setState(() {
-                          model.zip = text;
-                        });
-                      },
-                    ),
-                    SizedBox(
-                      height: 20.0,
-                    ),
-                    Text("Address"),
-                    TextFormField(
-                      controller: addressController,
-                      keyboardType: TextInputType.multiline,
-                      maxLines: 3,
-                      decoration: InputDecoration(
-                          hintText: "ex: 234 Brickyard Road Cerritos, CA 90703",
-                          hintStyle: TextStyle(fontSize: 15.0)),
-                      onChanged: (text) {
-                        setState(() {
-                          model.address = text;
-                        });
-                      },
-                    ),
-                    SizedBox(
-                      height: 20.0,
-                    ),
-                  ],
+                      Align(
+                        child: Text(
+                          "Business Info",
+                          style: Theme.of(context).textTheme.headline5,
+                        ),
+                      ),
+                      SizedBox(
+                        height: 10.0,
+                      ),
+                      Text("Business Name"),
+                      TextFormField(
+                        enabled: false,
+                        controller: businessNameController,
+                        onChanged: (text) {
+                          setState(() {
+                            model.businessName = text;
+                          });
+                        },
+                        decoration: InputDecoration(
+                            hintText: "ex: Tesla",
+                            hintStyle: TextStyle(fontSize: 15.0)),
+                      ),
+                      SizedBox(
+                        height: 20.0,
+                      ),
+                      Text("Website"),
+                      TextFormField(
+                        controller: websiteController,
+                        autovalidateMode: AutovalidateMode.always,
+                        onChanged: (text) {
+                          setState(() {
+                            model.website = text;
+                          });
+                        },
+                        validator: (input) =>
+                            isWebsiteValid(input) || input.isEmpty
+                                ? null
+                                : "Not valid",
+                        keyboardType: TextInputType.url,
+                        decoration: InputDecoration(
+                            hintText: "ex: website.com",
+                            hintStyle: TextStyle(fontSize: 15.0)),
+                      ),
+                      SizedBox(
+                        height: 20.0,
+                      ),
+                      Text("Establish Year"),
+                      TextFormField(
+                        controller: yearEstablishController,
+                        autovalidateMode: AutovalidateMode.always,
+                        keyboardType: TextInputType.number,
+                        onChanged: (text) {
+                          setState(() {
+                            model.yearEstablish = int.parse(text);
+                          });
+                        },
+                        validator: (input) =>
+                            isYearEstablishValid(input) ? null : "Not valid",
+                        decoration: InputDecoration(
+                            hintText: "ex: 1990",
+                            hintStyle: TextStyle(fontSize: 15.0)),
+                      ),
+                      SizedBox(
+                        height: 20.0,
+                      ),
+                      Text("EIN/Vat Number"),
+                      TextFormField(
+                        controller: einOrVatNumberController,
+                        decoration: InputDecoration(
+                            hintText: "ex: ZZ99999999",
+                            hintStyle: TextStyle(fontSize: 15.0)),
+                        onChanged: (text) {
+                          setState(() {
+                            model.einOrVatNumber = text;
+                          });
+                        },
+                      ),
+                      SizedBox(
+                        height: 20.0,
+                      ),
+                      Text("Business Field"),
+                      new DropdownButton<BusinessFieldEnum>(
+                        items: BusinessFieldEnum.values
+                            .map((BusinessFieldEnum value) {
+                          return new DropdownMenuItem<BusinessFieldEnum>(
+                            value: value,
+                            child: new Text(value.friendlyName),
+                          );
+                        }).toList(),
+                        value: model.businessField,
+                        isExpanded: true,
+                        onChanged: (newValue) {
+                          setState(() {
+                            model.businessField = newValue;
+                          });
+                        },
+                      ),
+                      SizedBox(
+                        height: 20.0,
+                      ),
+                      Text("Ownership Type"),
+                      new DropdownButton<OwnershipTypeEnum>(
+                        items: OwnershipTypeEnum.values
+                            .map((OwnershipTypeEnum value) {
+                          return new DropdownMenuItem<OwnershipTypeEnum>(
+                              value: value,
+                              child: new Text(value.friendlyName));
+                        }).toList(),
+                        value: model.ownershipType,
+                        isExpanded: true,
+                        onChanged: (newValue) {
+                          setState(() {
+                            model.ownershipType = newValue;
+                          });
+                        },
+                      ),
+                      SizedBox(
+                        height: 20.0,
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
 
-            SizedBox(
-              height: 10.0,
-            ),
+              SizedBox(
+                height: 10.0,
+              ),
 
-            ///Save
-            Container(
-              width: double.infinity,
-              child: flatRoundedButton("Save", Theme.of(context).canvasColor,
-                  Theme.of(context).accentColor, 300, 57, 24, () {
-                _saveBtn(context);
-              }, isLoading: isSaving),
-            ),
+              ///Business Address
+              Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                    color: Theme.of(context).canvasColor,
+                    borderRadius: BorderRadius.all(Radius.circular(10.0))),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 18.0, right: 18.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      SizedBox(
+                        height: 20.0,
+                      ),
+                      Align(
+                        child: Text(
+                          "Business Address",
+                          style: Theme.of(context).textTheme.headline5,
+                        ),
+                      ),
+                      SizedBox(
+                        height: 10.0,
+                      ),
+                      Text("Country"),
+                      TextFormField(
+                        decoration: InputDecoration(
+                            hintText: "ex: USA",
+                            hintStyle: TextStyle(fontSize: 15.0)),
+                        controller: countryController,
+                        onChanged: (text) {
+                          setState(() {
+                            model.country = text;
+                          });
+                        },
+                      ),
+                      SizedBox(
+                        height: 20.0,
+                      ),
+                      Text("State"),
+                      TextFormField(
+                        decoration: InputDecoration(
+                            hintText: "ex:  California",
+                            hintStyle: TextStyle(fontSize: 15.0)),
+                        onChanged: (text) {
+                          setState(() {
+                            model.state = text;
+                          });
+                        },
+                      ),
+                      SizedBox(
+                        height: 20.0,
+                      ),
+                      Text("City"),
+                      TextFormField(
+                        controller: cityController,
+                        decoration: InputDecoration(
+                            hintText: "ex: Los Angeles",
+                            hintStyle: TextStyle(fontSize: 15.0)),
+                        onChanged: (text) {
+                          setState(() {
+                            model.city = text;
+                          });
+                        },
+                      ),
+                      SizedBox(
+                        height: 20.0,
+                      ),
+                      Text("Zip Code"),
+                      TextFormField(
+                        controller: zipController,
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                            hintText: "ex: 90703",
+                            hintStyle: TextStyle(fontSize: 15.0)),
+                        onChanged: (text) {
+                          setState(() {
+                            model.zip = text;
+                          });
+                        },
+                      ),
+                      SizedBox(
+                        height: 20.0,
+                      ),
+                      Text("Address"),
+                      TextFormField(
+                        controller: addressController,
+                        keyboardType: TextInputType.multiline,
+                        maxLines: 3,
+                        decoration: InputDecoration(
+                            hintText:
+                                "ex: 234 Brickyard Road Cerritos, CA 90703",
+                            hintStyle: TextStyle(fontSize: 15.0)),
+                        onChanged: (text) {
+                          setState(() {
+                            model.address = text;
+                          });
+                        },
+                      ),
+                      SizedBox(
+                        height: 20.0,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
 
-            SizedBox(
-              height: 20.0,
-            ),
-          ],
+              SizedBox(
+                height: 10.0,
+              ),
+
+              ///Save
+              Container(
+                width: double.infinity,
+                child: flatRoundedButton("Save", Theme.of(context).canvasColor,
+                    Theme.of(context).accentColor, 300, 57, 24, () {
+                  _saveBtn(context);
+                }, isLoading: isSaving),
+              ),
+
+              SizedBox(
+                height: 20.0,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -574,8 +576,6 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
   _imgFromCamera(BuildContext context) async {
     final pickedFile = await picker.getImage(
         source: ImageSource.camera,
-        maxHeight: 400,
-        maxWidth: 400,
         imageQuality: 50,
         preferredCameraDevice: CameraDevice.front);
 
@@ -639,6 +639,8 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
   }
 
   _saveBtn(BuildContext context) {
+    if (!_formKey.currentState.validate()) return;
+
     final event = new SaveAccountInfoEvent(model);
     final bloc = BlocProvider.of<AccountInfoBloc>(context);
     bloc.add(event);
