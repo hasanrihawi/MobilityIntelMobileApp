@@ -6,3 +6,9 @@ abstract class PostEvent extends Equatable {
   @override
   List<Object> get props => [];
 }
+
+class StartMention extends PostEvent {
+  final String name;
+
+  StartMention(this.name) : super();
+}
