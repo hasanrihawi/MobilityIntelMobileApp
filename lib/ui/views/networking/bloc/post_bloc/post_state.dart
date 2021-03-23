@@ -8,10 +8,3 @@ abstract class PostBlocState extends Equatable {
 }
 
 class PostInitial extends PostBlocState {}
-
-class MentionListLoading extends PostBlocState {}
-
-class UpdatedMentionList extends PostBlocState {
-  final List<Map<String, String>> data;
-  UpdatedMentionList(this.data);
-}
