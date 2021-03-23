@@ -12,9 +12,5 @@ class PostBloc extends Bloc<PostEvent, PostBlocState> {
   @override
   Stream<PostBlocState> mapEventToState(
     PostEvent event,
-  ) async* {
-    if (event is StartMention) {
-      print("here's the data : ${event.name}");
-    }
-  }
+  ) async* {}
 }
