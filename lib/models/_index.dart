@@ -9,3 +9,4 @@ export 'InitialProfile.dart';
 export 'Profile.dart';
 export 'post.dart';
 export 'searchCriteria.dart';
+export 'attachment.dart';

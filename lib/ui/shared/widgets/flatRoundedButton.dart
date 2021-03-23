@@ -19,18 +19,23 @@ ButtonTheme flatRoundedButton(
         onPressed: onCustomButtonPressed,
         color: backGroundcolor,
         textColor: Colors.white,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(title, style: TextStyle(fontSize: fontSize, color: textColor)),
-            SizedBox(width: 10),
-            Visibility(
-                visible: isLoading,
-                child: SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: new CircularProgressIndicator()))
-          ],
+        child: Container(
+          width: width,
+          height: height,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(title,
+                  style: TextStyle(fontSize: fontSize, color: textColor)),
+              Visibility(visible: isLoading, child: SizedBox(width: 10)),
+              Visibility(
+                  visible: isLoading,
+                  child: SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: new CircularProgressIndicator()))
+            ],
+          ),
         ),
       ));
 }

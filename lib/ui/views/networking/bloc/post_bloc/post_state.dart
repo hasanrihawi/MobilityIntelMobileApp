@@ -8,3 +8,11 @@ abstract class PostBlocState extends Equatable {
 }
 
 class PostInitial extends PostBlocState {}
+
+class AttachmentLoading extends PostBlocState {}
+
+class AttachmentLoaded extends PostBlocState {
+  final Attachment attachment;
+
+  AttachmentLoaded(this.attachment);
+}

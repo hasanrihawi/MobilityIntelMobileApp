@@ -1,5 +1,8 @@
 import 'dart:developer';
+import 'dart:io';
 
+import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
+import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_bloc/post_bloc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -82,184 +85,275 @@ class PostState extends State<Post> {
           elevation: 0.0,
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         ),
-        body: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(left: 15),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    padding: EdgeInsets.only(top: 10),
-                    child: Image.asset('assets/images/userPhoto.png'),
-                  ),
-                  Container(
-                    child: FlutterMentions(
-                      key: key,
-                      suggestionPosition: SuggestionPosition.Bottom,
-                      maxLines: 5,
-                      onSearchChanged: (
-                        trigger,
-                        value,
-                      ) {
-                        setState(() {
-                          this.data2 = [
-                            {
-                              'id': '61as61fsa',
-                              'display': 'Safwat_Ghannoum',
-                              'full_name': 'Safwat Ghannoum',
-                              'photo':
-                                  'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940'
-                            },
-                            {
-                              'id': '61as613fsa',
-                              'display': 'hRihawi',
-                              'full_name': 'Hasan Rihawi',
-                              'photo':
-                                  'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940'
-                            },
-                            {
-                              'id': '61as613fsaa4',
-                              'display': 'mDraow',
-                              'full_name': 'Mohammad Draow',
-                              'photo':
-                                  'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940'
-                            }
-                          ];
-                        });
-                        print('again | $trigger | $value ');
-                      },
-                      minLines: 1,
-                      decoration:
-                          InputDecoration(hintText: 'What\'s on your mind?'),
-                      mentions: [
-                        Mention(
-                            trigger: '@',
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 15),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Container(
+                          padding: EdgeInsets.only(top: 10),
+                          child: Image.asset('assets/images/userPhoto.png'),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 10),
+                          child: Row(
+                            children: [
+                              Text(
+                                "Hasan Rihawi",
+                                style: TextStyle(fontWeight: FontWeight.w900),
+                              ),
+                              SizedBox(
+                                width: 5,
+                              ),
+                              Text(
+                                '@' + "Mobility",
+                                style: TextStyle(fontSize: 11),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    Container(
+                      child: FlutterMentions(
+                        key: key,
+                        suggestionPosition: SuggestionPosition.Bottom,
+                        maxLines: 5,
+                        onSearchChanged: (
+                          trigger,
+                          value,
+                        ) {
+                          setState(() {
+                            this.data2 = [
+                              {
+                                'id': '61as61fsa',
+                                'display': 'Safwat_Ghannoum',
+                                'full_name': 'Safwat Ghannoum',
+                                'photo':
+                                    'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940'
+                              },
+                              {
+                                'id': '61as613fsa',
+                                'display': 'hRihawi',
+                                'full_name': 'Hasan Rihawi',
+                                'photo':
+                                    'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940'
+                              },
+                              {
+                                'id': '61as613fsaa4',
+                                'display': 'mDraow',
+                                'full_name': 'Mohammad Draow',
+                                'photo':
+                                    'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940'
+                              }
+                            ];
+                          });
+                          print('again | $trigger | $value ');
+                        },
+                        minLines: 5,
+                        decoration:
+                            InputDecoration(hintText: 'What\'s on your mind?'),
+                        mentions: [
+                          Mention(
+                              trigger: '@',
+                              style: TextStyle(
+                                color: Colors.blue,
+                              ),
+                              data: data2,
+                              matchAll: false,
+                              suggestionBuilder: (data) {
+                                return Column(
+                                  children: [
+                                    Divider(
+                                      color: Colors.black,
+                                    ),
+                                    Container(
+                                      padding: EdgeInsets.all(10.0),
+                                      // decoration: BoxDecoration(
+                                      //     color: Theme.of(context).secondaryHeaderColor),
+                                      child: Row(
+                                        children: <Widget>[
+                                          CircleAvatar(
+                                            backgroundImage: NetworkImage(
+                                              data['photo'],
+                                            ),
+                                          ),
+                                          SizedBox(
+                                            width: 20.0,
+                                          ),
+                                          Column(
+                                            children: <Widget>[
+                                              Text(data['full_name'],
+                                                  style: TextStyle(
+                                                    color: Colors.black,
+                                                  )),
+                                              Text('@${data['display']}',
+                                                  style: TextStyle(
+                                                    color: Colors.blue,
+                                                  )),
+                                            ],
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              }),
+                          Mention(
+                            trigger: '#',
+                            disableMarkup: true,
                             style: TextStyle(
                               color: Colors.blue,
                             ),
-                            data: data2,
-                            matchAll: false,
-                            suggestionBuilder: (data) {
-                              return Column(
-                                children: [
-                                  Divider(
-                                    color: Colors.black,
-                                  ),
-                                  Container(
-                                    padding: EdgeInsets.all(10.0),
-                                    // decoration: BoxDecoration(
-                                    //     color: Theme.of(context).secondaryHeaderColor),
-                                    child: Row(
-                                      children: <Widget>[
-                                        CircleAvatar(
-                                          backgroundImage: NetworkImage(
-                                            data['photo'],
-                                          ),
-                                        ),
-                                        SizedBox(
-                                          width: 20.0,
-                                        ),
-                                        Column(
-                                          children: <Widget>[
-                                            Text(data['full_name'],
-                                                style: TextStyle(
-                                                  color: Colors.black,
-                                                )),
-                                            Text('@${data['display']}',
-                                                style: TextStyle(
-                                                  color: Colors.blue,
-                                                )),
-                                          ],
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              );
-                            }),
-                        Mention(
-                          trigger: '#',
-                          disableMarkup: true,
-                          style: TextStyle(
-                            color: Colors.blue,
+                            data: [
+                              {'id': 'reactjs', 'display': 'reactjs'},
+                              {'id': 'javascript', 'display': 'javascript'},
+                            ],
+                            matchAll: true,
+                          )
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (state is AttachmentLoaded)
+                Container(
+                    padding: EdgeInsets.fromLTRB(15, 10, 15, 10),
+                    width: 300,
+                    child: Image.file(File(state.attachment.url))),
+              Padding(
+                padding: const EdgeInsets.only(left: 5, top: 10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: () {
+                            _showPicker(context, FileType.image);
+                          },
+                          icon: Icon(
+                            CupertinoIcons.photo,
+                            color: Theme.of(context).accentColor,
                           ),
-                          data: [
-                            {'id': 'reactjs', 'display': 'reactjs'},
-                            {'id': 'javascript', 'display': 'javascript'},
-                          ],
-                          matchAll: true,
-                        )
+                          iconSize: 20.0,
+                        ),
+                        IconButton(
+                          onPressed: () {
+                            _showPicker(context, FileType.video);
+                          },
+                          icon: Icon(
+                            CupertinoIcons.video_camera,
+                            color: Theme.of(context).accentColor,
+                          ),
+                          iconSize: 32.0,
+                        ),
+                        IconButton(
+                          onPressed: () {},
+                          icon: Icon(
+                            CupertinoIcons.smiley,
+                            color: Theme.of(context).accentColor,
+                          ),
+                          iconSize: 20.0,
+                        ),
                       ],
                     ),
-                  ),
-                ],
+                    Padding(
+                      padding: const EdgeInsets.only(right: 20),
+                      child: ElevatedButton.icon(
+                        onPressed: () async {},
+                        icon: Icon(CupertinoIcons.paperplane_fill, size: 15),
+                        style: ButtonStyle(
+                          backgroundColor:
+                              MaterialStateProperty.resolveWith<Color>(
+                            (Set<MaterialState> states) {
+                              if (states.contains(MaterialState.pressed))
+                                return Theme.of(context).accentColor;
+                              return Theme.of(context)
+                                  .accentColor; // Use the component's default.
+                            },
+                          ),
+                        ),
+                        label: Text("Post"),
+                      ),
+                    )
+                  ],
+                ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(left: 5),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () {},
-                        icon: Icon(
-                          CupertinoIcons.photo,
-                          color: Theme.of(context).accentColor,
-                        ),
-                        iconSize: 20.0,
-                      ),
-                      IconButton(
-                        onPressed: () {},
-                        icon: Icon(
-                          CupertinoIcons.video_camera,
-                          color: Theme.of(context).accentColor,
-                        ),
-                        iconSize: 32.0,
-                      ),
-                      IconButton(
-                        onPressed: () {},
-                        icon: Icon(
-                          CupertinoIcons.smiley,
-                          color: Theme.of(context).accentColor,
-                        ),
-                        iconSize: 20.0,
-                      ),
-                    ],
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(right: 20),
-                    child: ElevatedButton.icon(
-                      onPressed: () async {
-                        final pickedFile = await ImagePicker()
-                            .getImage(source: ImageSource.gallery);
-                      },
-                      icon: Icon(CupertinoIcons.paperplane_fill, size: 15),
-                      style: ButtonStyle(
-                        backgroundColor:
-                            MaterialStateProperty.resolveWith<Color>(
-                          (Set<MaterialState> states) {
-                            if (states.contains(MaterialState.pressed))
-                              return Theme.of(context).accentColor;
-                            return Theme.of(context)
-                                .accentColor; // Use the component's default.
-                          },
-                        ),
-                      ),
-                      label: Text("Post"),
-                    ),
-                  )
-                ],
-              ),
-            ),
-            SizedBox(
-              height: 5,
-            )
-          ],
+              SizedBox(
+                height: 20,
+              )
+            ],
+          ),
         ));
   }
+}
+
+void _showPicker(context, FileType fileType) {
+  showModalBottomSheet(
+      context: context,
+      builder: (BuildContext bc) {
+        return SafeArea(
+          child: Container(
+            child: new Wrap(
+              children: <Widget>[
+                new ListTile(
+                    leading: new Icon(
+                      Icons.photo_library,
+                      color: Theme.of(context).accentColor,
+                    ),
+                    title: new Text('Gallery'),
+                    onTap: () async {
+                      if (fileType == FileType.image) {
+                        final pickedFile = await ImagePicker()
+                            .getImage(source: ImageSource.gallery);
+                        attachFileEvent(context, pickedFile.path, fileType);
+                      } else if (fileType == FileType.video) {
+                        final pickedFile = await ImagePicker()
+                            .getVideo(source: ImageSource.gallery);
+                        attachFileEvent(context, pickedFile.path, fileType);
+                      }
+                      // _imgFromGallery();
+                      Navigator.of(context).pop();
+                    }),
+                new ListTile(
+                  leading: new Icon(
+                    Icons.photo_camera,
+                    color: Theme.of(context).accentColor,
+                  ),
+                  title: new Text('Camera'),
+                  onTap: () async {
+                    if (fileType == FileType.image) {
+                      final pickedFile = await ImagePicker()
+                          .getImage(source: ImageSource.camera);
+                      attachFileEvent(context, pickedFile.path, fileType);
+                    } else if (fileType == FileType.video) {
+                      final pickedFile = await ImagePicker()
+                          .getVideo(source: ImageSource.camera);
+                      attachFileEvent(context, pickedFile.path, fileType);
+                    }
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      });
+}
+
+void attachFileEvent(context, String url, FileType type) {
+  final event = new AttachmentAddedEvent(Attachment(url: url, type: type));
+  final bloc = BlocProvider.of<PostBloc>(context);
+  bloc.add(event);
 }
