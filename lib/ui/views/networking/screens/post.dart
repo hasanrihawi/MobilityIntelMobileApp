@@ -1,7 +1,9 @@
 import 'dart:developer';
 
+import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_bloc/post_bloc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_mentions/flutter_mentions.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -57,6 +59,16 @@ class PostState extends State<Post> {
 
   @override
   Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => PostBloc(),
+      child: BlocConsumer<PostBloc, PostBlocState>(
+        listener: (context, state) {},
+        builder: (context, state) => _buildPage(context, state),
+      ),
+    );
+  }
+
+  _buildPage(BuildContext context, PostBlocState state) {
     return Scaffold(
         appBar: AppBar(
           leading: BackButton(),

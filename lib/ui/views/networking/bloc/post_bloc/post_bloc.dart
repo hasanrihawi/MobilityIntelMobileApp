@@ -6,13 +6,11 @@ import 'package:equatable/equatable.dart';
 part 'post_event.dart';
 part 'post_state.dart';
 
-class PostBloc extends Bloc<PostEvent, PostState> {
+class PostBloc extends Bloc<PostEvent, PostBlocState> {
   PostBloc() : super(PostInitial());
 
   @override
-  Stream<PostState> mapEventToState(
+  Stream<PostBlocState> mapEventToState(
     PostEvent event,
-  ) async* {
-    // TODO: implement mapEventToState
-  }
+  ) async* {}
 }
