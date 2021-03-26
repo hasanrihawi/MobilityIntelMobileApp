@@ -8,6 +8,11 @@ abstract class PostEvent extends Equatable {
 }
 
 class AttachmentAddedEvent extends PostEvent {
-  final Attachment attachment;
+  final AttachmentForAdd attachment;
   AttachmentAddedEvent(this.attachment);
+}
+
+class SaveNewPostEvent extends PostEvent {
+  final PostForAdd postForAdd;
+  SaveNewPostEvent(this.postForAdd);
 }

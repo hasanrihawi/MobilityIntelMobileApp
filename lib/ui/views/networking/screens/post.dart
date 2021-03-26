@@ -1,7 +1,4 @@
-import 'dart:developer';
 import 'dart:io';
-
-import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_bloc/post_bloc.dart';
 import 'package:flutter/cupertino.dart';
@@ -9,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_mentions/flutter_mentions.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:video_thumbnail/video_thumbnail.dart';
 
 class Post extends StatefulWidget {
   @override
@@ -126,7 +125,7 @@ class PostState extends State<Post> {
                       child: FlutterMentions(
                         key: key,
                         suggestionPosition: SuggestionPosition.Bottom,
-                        maxLines: 5,
+                        maxLines: 8,
                         onSearchChanged: (
                           trigger,
                           value,
@@ -158,7 +157,7 @@ class PostState extends State<Post> {
                           });
                           print('again | $trigger | $value ');
                         },
-                        minLines: 5,
+                        minLines: 2,
                         decoration:
                             InputDecoration(hintText: 'What\'s on your mind?'),
                         mentions: [
@@ -227,9 +226,27 @@ class PostState extends State<Post> {
               ),
               if (state is AttachmentLoaded)
                 Container(
-                    padding: EdgeInsets.fromLTRB(15, 10, 15, 10),
-                    width: 300,
-                    child: Image.file(File(state.attachment.url))),
+                  padding: EdgeInsets.fromLTRB(15, 10, 15, 10),
+                  width: 300,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Image.file(File(state.attachment.thumbUrl)),
+                      Visibility(
+                        visible: state.attachment.type == FileType.video,
+                        child: IconButton(
+                          icon: Icon(
+                            CupertinoIcons.play_circle,
+                            color: Theme.of(context).textSelectionColor,
+                            size: 60,
+                          ),
+                          tooltip: 'Play',
+                          onPressed: () {},
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               Padding(
                 padding: const EdgeInsets.only(left: 5, top: 10),
                 child: Row(
@@ -271,7 +288,15 @@ class PostState extends State<Post> {
                     Padding(
                       padding: const EdgeInsets.only(right: 20),
                       child: ElevatedButton.icon(
-                        onPressed: () async {},
+                        onPressed: () async {
+                          // ignore: deprecated_member_use
+                          final postBloc = BlocProvider.of<PostBloc>(context);
+                          PostForAdd postForAdd = PostForAdd(
+                              description: key.currentState.controller.text,
+                              attachments: [postBloc.attachment],
+                              topics: [TopicForAdd(name: "samsung")]);
+                          postBloc.add(SaveNewPostEvent(postForAdd));
+                        },
                         icon: Icon(CupertinoIcons.paperplane_fill, size: 15),
                         style: ButtonStyle(
                           backgroundColor:
@@ -352,8 +377,22 @@ void _showPicker(context, FileType fileType) {
       });
 }
 
-void attachFileEvent(context, String url, FileType type) {
-  final event = new AttachmentAddedEvent(Attachment(url: url, type: type));
+Future<void> attachFileEvent(context, String url, FileType type) async {
+  AttachmentForAdd attachment;
+  if (type == FileType.video) {
+    final videoThumbnailPath = await VideoThumbnail.thumbnailFile(
+      video: url,
+      thumbnailPath: (await getTemporaryDirectory()).path,
+      imageFormat: ImageFormat.JPEG,
+      maxWidth:
+          250, // specify the height of the thumbnail, let the width auto-scaled to keep the source aspect ratio
+      quality: 75,
+    );
+    attachment =
+        AttachmentForAdd(url: url, type: type, thumbUrl: videoThumbnailPath);
+  } else
+    attachment = AttachmentForAdd(url: url, type: type, thumbUrl: url);
+  final event = new AttachmentAddedEvent(attachment);
   final bloc = BlocProvider.of<PostBloc>(context);
   bloc.add(event);
 }
