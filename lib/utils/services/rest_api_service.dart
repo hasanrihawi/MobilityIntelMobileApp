@@ -2,8 +2,6 @@
 // for that we need to write the rest API call at a single place and need to return the data
 
 import 'dart:io';
-import 'dart:ui';
-
 import 'package:MobilityIntelMobileApp/constants/api_path.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
@@ -82,6 +80,34 @@ class RestApiService {
 
     if (response.statusCode == HttpStatus.ok) {
       result = User.fromMap(response.data);
+    }
+
+    return result;
+  }
+
+  Future<Post> addPost(PostForAdd postForAdd) async {
+    final response = await _dio.put(ApiPath.posts, data: postForAdd.toJson());
+    Post result;
+
+    if (response.statusCode == HttpStatus.ok) {
+      result = Post.fromMap(response.data);
+    }
+
+    return result;
+  }
+
+  Future<AttachmentForAdd> addAttachment(AttachmentForAdd attachment) async {
+    FormData formData = FormData.fromMap({
+      "File": await MultipartFile.fromFile(attachment.url, filename: "File"),
+      "Thumb":
+          await MultipartFile.fromFile(attachment.thumbUrl, filename: "Thumb"),
+    });
+
+    final response = await _dio.put(ApiPath.posts, data: formData);
+    AttachmentForAdd result;
+
+    if (response.statusCode == HttpStatus.ok) {
+      result = Post.fromMap(response.data);
     }
 
     return result;

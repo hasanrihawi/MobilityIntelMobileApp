@@ -6,3 +6,13 @@ abstract class PostEvent extends Equatable {
   @override
   List<Object> get props => [];
 }
+
+class AttachmentAddedEvent extends PostEvent {
+  final AttachmentForAdd attachment;
+  AttachmentAddedEvent(this.attachment);
+}
+
+class SaveNewPostEvent extends PostEvent {
+  final PostForAdd postForAdd;
+  SaveNewPostEvent(this.postForAdd);
+}

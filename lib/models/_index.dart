@@ -8,4 +8,8 @@ export 'userForUpdate.dart';
 export 'InitialProfile.dart';
 export 'Profile.dart';
 export 'post.dart';
+export 'topic.dart';
+export 'topicForAdd.dart';
+export 'postForAdd.dart';
 export 'searchCriteria.dart';
+export 'attachmentForAdd.dart';

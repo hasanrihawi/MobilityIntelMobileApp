@@ -14,6 +14,7 @@ class Routes {
   static String completeRegistration = "/auth/completeRegistration";
   static String initialTags = "/auth/initialTags";
   static String accountInfo = "/accountInfo";
+  static String post = "/post";
   static String businessProfile = "/businessProfile/:name";
 
   static void configureRoutes(FluroRouter router) {
@@ -35,6 +36,7 @@ class Routes {
     router.define(verifyPhone, handler: verifyPhoneHandler);
     router.define(initialTags, handler: initialTagsHandler);
     router.define(accountInfo, handler: accountInfoHandler);
+    router.define(post, handler: postHandler);
     router.define(businessProfile, handler: businessProfileHandler);
   }
 }
