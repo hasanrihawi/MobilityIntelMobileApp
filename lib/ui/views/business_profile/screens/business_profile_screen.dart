@@ -43,8 +43,6 @@ class _BusinessProfileScreenState extends State<BusinessProfileScreen> {
   }
 
   _buildBody(BuildContext context, BusinessProfileState state) {
-    return BusinessProfileLoadingPage();
-
     if (state is BusinessProfileLoading)
       return BusinessProfileLoadingPage();
     else if (state is BusinessProfileLoaded)
