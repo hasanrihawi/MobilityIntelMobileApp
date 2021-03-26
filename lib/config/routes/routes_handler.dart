@@ -7,6 +7,7 @@ import 'package:MobilityIntelMobileApp/ui/core/auth/signup.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/verify_phone/screens/verify_phone_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/main_shell/main_shell.dart';
 import 'package:MobilityIntelMobileApp/ui/core/splash_screen/splashScreen.dart';
+import 'package:MobilityIntelMobileApp/ui/views/business_profile/screens/business_profile_screen.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
 
@@ -53,4 +54,10 @@ var initialTagsHandler = Handler(
 var accountInfoHandler = Handler(
     handlerFunc: (BuildContext context, Map<String, List<String>> params) {
   return AccountInfoScreen();
+});
+
+var businessProfileHandler = Handler(
+    handlerFunc: (BuildContext context, Map<String, List<String>> params) {
+  final name = params["name"][0];
+  return BusinessProfileScreen(businessName: name);
 });
