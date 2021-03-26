@@ -8,6 +8,7 @@ import 'package:MobilityIntelMobileApp/ui/core/auth/verify_phone/screens/verify_
 import 'package:MobilityIntelMobileApp/ui/core/main_shell/main_shell.dart';
 import 'package:MobilityIntelMobileApp/ui/core/splash_screen/splashScreen.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/post.dart';
+import 'package:MobilityIntelMobileApp/ui/views/business_profile/screens/business_profile_screen.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
 
@@ -59,4 +60,10 @@ var accountInfoHandler = Handler(
 var postHandler = Handler(
     handlerFunc: (BuildContext context, Map<String, List<String>> params) {
   return Post();
+});
+
+var businessProfileHandler = Handler(
+    handlerFunc: (BuildContext context, Map<String, List<String>> params) {
+  final name = params["name"][0];
+  return BusinessProfileScreen(businessName: name);
 });

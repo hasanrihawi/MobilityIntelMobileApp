@@ -42,6 +42,25 @@ class RestApiService {
     return result;
   }
 
+  Future<Business> getBusinessByName(String name) async {
+    try {
+      final response = await _dio.get(ApiPath.businessByName + name);
+
+      if (response.statusCode == HttpStatus.ok) {
+        return Business.fromMap(response.data);
+      } else if (response.statusCode == HttpStatus.badRequest)
+        throw new Exception("BadRequest");
+      else if (response.statusCode == HttpStatus.notFound)
+        return null;
+      else
+        throw new Exception();
+    } on DioError catch (e) {
+      if (e.response.statusCode == HttpStatus.notFound) return null;
+    } on Exception catch (e) {
+      throw e;
+    }
+  }
+
   Future addBusiness(Business model) async {
     return await _dio.post(ApiPath.business, data: model.toJson());
   }

@@ -3,8 +3,10 @@
 class ApiPath {
   static const String base_Url = "https://dev-superapi.mobilityintel.com/api";
   static const String brands = "/brands";
+  static const String usersAsMention = "/tags";
   static const String categories = "/categories";
   static const String business = "/business";
+  static const String businessByName = "/business/name/";
   static const String users = "/users";
   static const String userTopics = "/UserTopics";
   static const String profile = "/users/profile";

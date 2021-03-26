@@ -15,6 +15,7 @@ class Routes {
   static String initialTags = "/auth/initialTags";
   static String accountInfo = "/accountInfo";
   static String post = "/post";
+  static String businessProfile = "/businessProfile/:name";
 
   static void configureRoutes(FluroRouter router) {
     router.notFoundHandler = Handler(
@@ -36,5 +37,6 @@ class Routes {
     router.define(initialTags, handler: initialTagsHandler);
     router.define(accountInfo, handler: accountInfoHandler);
     router.define(post, handler: postHandler);
+    router.define(businessProfile, handler: businessProfileHandler);
   }
 }

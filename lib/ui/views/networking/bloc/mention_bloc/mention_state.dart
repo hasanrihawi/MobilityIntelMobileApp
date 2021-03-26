@@ -15,3 +15,8 @@ class UpdatedMentionList extends MentionState {
   final List<Map<String, String>> data;
   UpdatedMentionList(this.data);
 }
+
+class UpdatedHashtagList extends MentionState {
+  final List<Map<String, String>> data;
+  UpdatedHashtagList(this.data);
+}

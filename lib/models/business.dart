@@ -12,6 +12,7 @@ class Business {
   final String zip;
   final String address;
   final String subscriptionExpire;
+
   Business(
       {this.website,
       this.yearEstablish,
@@ -61,5 +62,12 @@ class Business {
   @override
   String toString() {
     return this.name;
+  }
+
+  String get frindlyOwnershipType {
+    if (this.ownershipType == "SoleProprietorship")
+      return "Sole Proprietorship";
+    else
+      return this.ownershipType;
   }
 }

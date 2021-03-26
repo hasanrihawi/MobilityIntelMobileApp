@@ -15,7 +15,7 @@ class LoginState extends State<Login> with TickerProviderStateMixin {
 
   @override
   void dispose() {
-     _introShow = false;
+    _introShow = false;
     super.dispose();
   }
 
