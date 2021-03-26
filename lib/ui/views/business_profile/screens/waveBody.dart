@@ -9,10 +9,12 @@ class waveBody extends StatefulWidget {
   final int yOffset;
   final Color color;
   final String title;
+  final String subTitle;
 
   waveBody(
       {Key key,
       @required this.title,
+      @required this.subTitle,
       @required this.size,
       this.xOffset,
       this.yOffset,
@@ -122,8 +124,14 @@ class _waveBodyState extends State<waveBody> with TickerProviderStateMixin {
               widget.title,
               style: TextStyle(
                   fontWeight: FontWeight.w700,
-                  fontFamily: "Popins",
                   fontSize: 30.0,
+                  color: Colors.white),
+            ),
+            Text(
+              widget.subTitle,
+              style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 15.0,
                   color: Colors.white),
             ),
           ]),

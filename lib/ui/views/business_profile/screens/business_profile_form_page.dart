@@ -77,10 +77,7 @@ class BusinessProfileFormPage extends StatelessWidget {
 
     return Container(
       child: Column(
-        children: [
-          _header(context),
-          Expanded(child: ListView(children: widgets)),
-        ],
+        children: widgets,
       ),
     );
   }

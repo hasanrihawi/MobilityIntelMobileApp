@@ -12,9 +12,11 @@ class Business {
   final String zip;
   final String address;
   final String subscriptionExpire;
+  final DateTime createdDate;
 
   Business(
-      {this.website,
+      {this.createdDate,
+      this.website,
       this.yearEstablish,
       this.einOrVatNumber,
       this.businessField,
@@ -41,6 +43,7 @@ class Business {
       city: map['city'],
       zip: map['zip'],
       address: map['address'],
+      createdDate: DateTime.parse(map['createdDate']),
       subscriptionExpire: map['subscriptionExpire']);
 
   Map<String, dynamic> toJson() => {
