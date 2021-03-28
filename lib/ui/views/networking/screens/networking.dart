@@ -162,14 +162,6 @@ newPostWidget(BuildContext context, NetworkingState state) {
                           ),
                           iconSize: 32.0,
                         ),
-                        IconButton(
-                          onPressed: () {},
-                          icon: Icon(
-                            CupertinoIcons.smiley,
-                            color: Theme.of(context).accentColor,
-                          ),
-                          iconSize: 20.0,
-                        ),
                       ],
                     ),
                     Padding(

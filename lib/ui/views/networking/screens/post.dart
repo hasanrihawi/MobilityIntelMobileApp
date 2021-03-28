@@ -1,10 +1,7 @@
-import 'dart:developer';
 import 'dart:io';
-
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/mention_bloc/mention_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_bloc/post_bloc.dart';
-import 'package:equatable/equatable.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,9 +24,9 @@ class PostState extends State<Post> {
     super.initState();
   }
 
-  var mentionData = new List<Map<String, String>>();
-  var selectedMentionData = new List<Map<String, String>>();
-  var hashtagData = new List<Map<String, String>>();
+  var mentionData = <Map<String, String>>[];
+  var selectedMentionData = <Map<String, String>>[];
+  var hashtagData = <Map<String, String>>[];
   @override
   void dispose() {
     super.dispose();
@@ -176,14 +173,6 @@ class PostState extends State<Post> {
                                 color: Theme.of(context).accentColor,
                               ),
                               iconSize: 32.0,
-                            ),
-                            IconButton(
-                              onPressed: () {},
-                              icon: Icon(
-                                CupertinoIcons.smiley,
-                                color: Theme.of(context).accentColor,
-                              ),
-                              iconSize: 20.0,
                             ),
                           ],
                         ),
