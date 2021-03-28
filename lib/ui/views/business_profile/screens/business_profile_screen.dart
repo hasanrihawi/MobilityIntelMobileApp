@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
+import 'waveBody.dart';
+
 class BusinessProfileScreen extends StatefulWidget {
   final String businessName;
 
@@ -16,6 +18,8 @@ class BusinessProfileScreen extends StatefulWidget {
 }
 
 class _BusinessProfileScreenState extends State<BusinessProfileScreen> {
+  String title = "Loading...";
+  String subTitle = "please wait a second";
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -23,8 +27,16 @@ class _BusinessProfileScreenState extends State<BusinessProfileScreen> {
       child: BlocConsumer<BusinessProfileBloc, BusinessProfileState>(
         listener: (context, state) {
           EasyLoading.dismiss();
-
-          if (state is BusinessProfileError) {
+          if (state is BusinessProfileLoaded) {
+            title = state.model.name;
+            var date = state.model.createdDate;
+            subTitle =
+                "Member Sinse ${date.month.toString()} ${date.year.toString()} ";
+          } else if (state is BusinessProfileNotFound) {
+            title = "Not Found";
+          } else if (state is BusinessProfileLoaded) {
+            title = state.model.name;
+          } else if (state is BusinessProfileError) {
             EasyLoading.showError(state.errorMessage,
                 duration: Duration(seconds: 5));
           }
@@ -43,15 +55,53 @@ class _BusinessProfileScreenState extends State<BusinessProfileScreen> {
   }
 
   _buildBody(BuildContext context, BusinessProfileState state) {
-    return BusinessProfileLoadingPage();
+    Widget page = BusinessProfileNotFoundPage();
 
     if (state is BusinessProfileLoading)
-      return BusinessProfileLoadingPage();
+      page = BusinessProfileLoadingPage();
     else if (state is BusinessProfileLoaded)
-      return BusinessProfileFormPage(state.model);
+      page = BusinessProfileFormPage(state.model);
     else if (state is BusinessProfileNotFound)
-      return BusinessProfileNotFoundPage();
+      page = BusinessProfileNotFoundPage();
     else
-      return BusinessProfileNotFoundPage();
+      page = BusinessProfileNotFoundPage();
+
+    return Container(
+      child: ListView(
+        children: [_header(context), page],
+      ),
+    );
+  }
+
+  _header(BuildContext context) {
+    Size size = Size(MediaQuery.of(context).size.width, 200.0);
+    return Column(
+      children: <Widget>[
+        Stack(
+          children: <Widget>[
+            ///
+            /// Create wave header
+            ///
+            waveBody(
+                title: title,
+                subTitle: subTitle,
+                size: size,
+                xOffset: 0,
+                yOffset: 0,
+                color: Colors.red),
+            Opacity(
+              opacity: 0.9,
+              child: waveBody(
+                title: title,
+                subTitle: subTitle,
+                size: size,
+                xOffset: 60,
+                yOffset: 10,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
   }
 }
