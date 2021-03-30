@@ -63,6 +63,8 @@ class PostState extends State<Post> {
             EasyLoading.show(
                 status: "Loading...", maskType: EasyLoadingMaskType.black);
           } else if (state is PostAdded) {
+            attachment = null;
+            key.currentState.controller.text = "";
             EasyLoading.showSuccess(
                 "Your Post has been submitted successfully!",
                 duration: Duration(seconds: 5));
