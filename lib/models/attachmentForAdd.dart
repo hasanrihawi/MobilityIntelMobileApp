@@ -20,6 +20,9 @@ class AttachmentForAdd {
 
   static dynamic listToJson(List<AttachmentForAdd> str) =>
       List<dynamic>.from(str.map((x) => x.toJson()));
+
+  static List<AttachmentForAdd> listFromJson(dynamic str) =>
+      List<AttachmentForAdd>.from(str.map((x) => fromMap(x)));
 }
 
 enum FileType {

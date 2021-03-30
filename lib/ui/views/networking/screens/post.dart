@@ -203,9 +203,8 @@ class PostState extends State<Post> {
                               final postBloc =
                                   BlocProvider.of<PostBloc>(context);
                               PostForAdd postForAdd = PostForAdd(
-                                  description: key.currentState.controller.text,
-                                  attachments: [postBloc.attachment],
-                                  topics: [TopicForAdd(name: "samsung")]);
+                                description: key.currentState.controller.text,
+                              );
                               postBloc.add(SaveNewPostEvent(postForAdd));
                             },
                             icon:

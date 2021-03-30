@@ -247,12 +247,12 @@ class PostCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: Column(
           children: [
-            VideoItems(
-              videoPlayerController: VideoPlayerController.network(
-                  'https://assets.mixkit.co/videos/preview/mixkit-a-girl-blowing-a-bubble-gum-at-an-amusement-park-1226-large.mp4'),
-              looping: false,
-              autoplay: false,
-            ),
+            // VideoItems(
+            //   videoPlayerController: VideoPlayerController.network(
+            //       'https://assets.mixkit.co/videos/preview/mixkit-a-girl-blowing-a-bubble-gum-at-an-amusement-park-1226-large.mp4'),
+            //   looping: false,
+            //   autoplay: false,
+            // ),
             ListTile(
               leading: Container(
                 width: 50,
@@ -326,15 +326,22 @@ class PostCard extends StatelessWidget {
                     child: Hero(
                       tag: item.referenceId,
                       child: Image.network(
-                        "https://imgscf.slidemembers.com/docs/1/1/294/business_proposal_powerpoint_presentation_examples_293341.jpg",
+                        item.attachments == null || item.attachments.length == 0
+                            ? ""
+                            : item.attachments[0].thumbUrl,
                         fit: BoxFit.cover,
                       ),
                     ),
                     onTap: () async {
                       await Navigator.of(context).push(
                         MaterialPageRoute(
-                            builder: (context) => ImgPreview(item.referenceId,
-                                "https://imgscf.slidemembers.com/docs/1/1/294/business_proposal_powerpoint_presentation_examples_293341.jpg")),
+                            builder: (context) => ImgPreview(
+                                  item.referenceId,
+                                  item.attachments == null ||
+                                          item.attachments.length == 0
+                                      ? ""
+                                      : item.attachments[0].url,
+                                )),
                       );
                     })),
             Padding(

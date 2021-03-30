@@ -24,12 +24,21 @@ class PostBloc extends Bloc<PostEvent, PostBlocState> {
       yield PostAdding();
 
       try {
-        var attachment = await new RestApiService()
-            .addAttachment(event.postForAdd.attachments[0]);
-        var post = PostForAdd(
-            description: event.postForAdd.description,
-            topics: event.postForAdd.topics,
-            attachments: [attachment]);
+        AttachmentForAdd addedattachment;
+        if (attachment != null) {
+          addedattachment =
+              await new RestApiService().addAttachment(attachment);
+        }
+        PostForAdd post;
+        if (addedattachment != null)
+          post = PostForAdd(
+              description: event.postForAdd.description,
+              topics: event.postForAdd.topics,
+              attachments: [attachment]);
+        else
+          post = PostForAdd(
+              description: event.postForAdd.description,
+              topics: event.postForAdd.topics);
         await new RestApiService().addPost(post);
         yield PostAdded();
       } on Exception catch (ex) {
