@@ -1,8 +1,11 @@
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
+import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
+import 'package:MobilityIntelMobileApp/ui/shared/widgets/img-preview.dart';
+import 'package:MobilityIntelMobileApp/ui/shared/widgets/video-preview.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/networking_bloc.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/searchBar/search_bar.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -11,7 +14,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sparkline/flutter_sparkline.dart';
 import 'package:shimmer/shimmer.dart';
-
+import 'package:video_player/video_player.dart';
+// import 'package:flutter/scheduler.dart' show timeDilation;
 import 'package:timeago/timeago.dart' as timeago;
 
 class Networking extends StatefulWidget {
@@ -42,6 +46,7 @@ class NetworkingWidgetState extends State<Networking> {
   }
 
   Widget build(BuildContext context) {
+    // timeDilation = 2.0;
     return BlocProvider(
       create: (context) => networkingBloc,
       child: BlocConsumer<NetworkingBloc, NetworkingState>(
@@ -250,6 +255,12 @@ class PostCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: Column(
           children: [
+            VideoItems(
+              videoPlayerController: VideoPlayerController.network(
+                  'https://assets.mixkit.co/videos/preview/mixkit-a-girl-blowing-a-bubble-gum-at-an-amusement-park-1226-large.mp4'),
+              looping: false,
+              autoplay: false,
+            ),
             ListTile(
               leading: Container(
                 width: 50,
@@ -317,9 +328,23 @@ class PostCard extends StatelessWidget {
                         TextStyle(fontSize: 14, fontWeight: FontWeight.w100)),
               ),
             ),
-            // Container(
-            //     padding: EdgeInsets.fromLTRB(15, 5, 15, 5),
-            //     child: Image.asset(AssetPath.banner1)),
+            Container(
+                padding: EdgeInsets.fromLTRB(15, 5, 15, 5),
+                child: GestureDetector(
+                    child: Hero(
+                      tag: item.referenceId,
+                      child: Image.network(
+                        "https://imgscf.slidemembers.com/docs/1/1/294/business_proposal_powerpoint_presentation_examples_293341.jpg",
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    onTap: () async {
+                      await Navigator.of(context).push(
+                        MaterialPageRoute(
+                            builder: (context) => ImgPreview(item.referenceId,
+                                "https://imgscf.slidemembers.com/docs/1/1/294/business_proposal_powerpoint_presentation_examples_293341.jpg")),
+                      );
+                    })),
             Padding(
               padding: const EdgeInsets.only(left: 5),
               child: Row(
