@@ -24,14 +24,17 @@ class PostBloc extends Bloc<PostEvent, PostBlocState> {
       yield PostAdding();
 
       try {
-        await new RestApiService()
+        var attachment = await new RestApiService()
             .addAttachment(event.postForAdd.attachments[0]);
-        await new RestApiService().addPost(event.postForAdd);
+        var post = PostForAdd(
+            description: event.postForAdd.description,
+            topics: event.postForAdd.topics,
+            attachments: [attachment]);
+        await new RestApiService().addPost(post);
         yield PostAdded();
       } on Exception catch (ex) {
-        var x = 1;
-        // yield AccountInfoError(
-        //     "An error has been occurred, please try again", model);
+        yield PostAddingError(
+            "An error has been occurred, please try again later!");
       }
     }
   }

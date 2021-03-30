@@ -10,6 +10,6 @@ class PostForAdd {
   Map<String, dynamic> toJson() => {
         'description': description,
         'topics': TopicForAdd.listToJson(topics),
-        'attachments': attachments,
+        'attachments': AttachmentForAdd.listToJson(attachments),
       };
 }

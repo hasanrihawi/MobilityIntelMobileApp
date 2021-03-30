@@ -253,8 +253,8 @@ class CircularInfoCardLoading extends StatelessWidget {
       padding: EdgeInsets.only(top: 5),
       width: 100,
       child: Shimmer.fromColors(
-        baseColor: Theme.of(context).hintColor,
-        highlightColor: Theme.of(context).highlightColor,
+        baseColor: Color(0xFF3B4659),
+        highlightColor: Color(0xFF606B78),
         child: Column(
           children: [
             Container(

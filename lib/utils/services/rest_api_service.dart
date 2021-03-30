@@ -6,6 +6,7 @@ import 'package:MobilityIntelMobileApp/constants/api_path.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
 import 'package:MobilityIntelMobileApp/models/userTopics.dart';
+import 'package:dio/adapter.dart';
 
 import 'package:dio/dio.dart';
 
@@ -98,16 +99,15 @@ class RestApiService {
 
   Future<AttachmentForAdd> addAttachment(AttachmentForAdd attachment) async {
     FormData formData = FormData.fromMap({
-      "File": await MultipartFile.fromFile(attachment.url, filename: "File"),
-      "Thumb":
-          await MultipartFile.fromFile(attachment.thumbUrl, filename: "Thumb"),
+      "File": await MultipartFile.fromFile(attachment.url),
+      "Thumb": await MultipartFile.fromFile(attachment.thumbUrl),
     });
 
-    final response = await _dio.put(ApiPath.posts, data: formData);
+    final response = await _dio.post(ApiPath.resources, data: formData);
     AttachmentForAdd result;
 
     if (response.statusCode == HttpStatus.ok) {
-      result = Post.fromMap(response.data);
+      result = AttachmentForAdd.fromMap(response.data);
     }
 
     return result;
