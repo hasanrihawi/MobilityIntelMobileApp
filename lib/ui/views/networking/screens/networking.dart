@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sparkline/flutter_sparkline.dart';
 import 'package:shimmer/shimmer.dart';
+// import 'package:flutter/scheduler.dart' show timeDilation;
 import 'package:timeago/timeago.dart' as timeago;
 
 class Networking extends StatefulWidget {
