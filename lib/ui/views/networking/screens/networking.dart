@@ -232,7 +232,7 @@ Widget postsWidget(BuildContext context, NetworkingState state) {
 }
 
 class PostCard extends StatelessWidget {
-  final Post item;
+  final PostForReturn item;
 
   const PostCard(this.item);
 
@@ -311,56 +311,60 @@ class PostCard extends StatelessWidget {
                         TextStyle(fontSize: 14, fontWeight: FontWeight.w100)),
               ),
             ),
-            Container(
-                padding: EdgeInsets.fromLTRB(15, 5, 15, 5),
-                child: GestureDetector(
-                    child: Hero(
-                      tag: item.referenceId,
-                      child: Image.network(
-                        item.attachments == null || item.attachments.length == 0
-                            ? ""
-                            : item.attachments[0].thumbUrl,
-                        fit: BoxFit.fitHeight,
+            if (item.attachments.length > 0 &&
+                item.attachments[0].type == FileType.image)
+              Container(
+                  padding: EdgeInsets.fromLTRB(15, 5, 15, 5),
+                  child: GestureDetector(
+                      child: Hero(
+                        tag: item.referenceId,
+                        child: Image.network(
+                          item.attachments == null ||
+                                  item.attachments.length == 0
+                              ? ""
+                              : item.attachments[0].thumbUrl,
+                          fit: BoxFit.fitHeight,
+                        ),
                       ),
+                      onTap: () async {
+                        await Application.router.navigateTo(
+                          context,
+                          Routes.imagePreview,
+                          routeSettings: RouteSettings(
+                            arguments: item,
+                          ),
+                        );
+                      })),
+            if (item.attachments.length > 0 &&
+                item.attachments[0].type == FileType.video)
+              Container(
+                padding: EdgeInsets.fromLTRB(15, 10, 15, 10),
+                width: 300,
+                child: GestureDetector(
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Image.network(item.attachments == null ||
+                                item.attachments.length == 0
+                            ? ""
+                            : item.attachments[0].thumbUrl),
+                        Icon(
+                          CupertinoIcons.play_circle,
+                          color: Theme.of(context).textSelectionColor,
+                          size: 60,
+                        ),
+                      ],
                     ),
                     onTap: () async {
-                      await Navigator.of(context).push(
-                        MaterialPageRoute(
-                            builder: (context) => ImgPreview(
-                                  item.referenceId,
-                                  item.attachments == null ||
-                                          item.attachments.length == 0
-                                      ? ""
-                                      : item.attachments[0].url,
-                                )),
+                      await Application.router.navigateTo(
+                        context,
+                        Routes.videoPreview,
+                        routeSettings: RouteSettings(
+                          arguments: item,
+                        ),
                       );
-                    })),
-            // if (item.attachments[0].type == FileType.video)
-            //   Container(
-            //     padding: EdgeInsets.fromLTRB(15, 10, 15, 10),
-            //     width: 300,
-            //     child: Stack(
-            //       alignment: Alignment.center,
-            //       children: [
-            //         Image.network(
-            //             item.attachments == null || item.attachments.length == 0
-            //                 ? ""
-            //                 : item.attachments[0].thumbUrl),
-            //         Visibility(
-            //           visible: attachment.type == FileType.video,
-            //           child: IconButton(
-            //             icon: Icon(
-            //               CupertinoIcons.play_circle,
-            //               color: Theme.of(context).textSelectionColor,
-            //               size: 60,
-            //             ),
-            //             tooltip: 'Play',
-            //             onPressed: () {},
-            //           ),
-            //         ),
-            //       ],
-            //     ),
-            //   ),
+                    }),
+              ),
             Padding(
               padding: const EdgeInsets.only(left: 5),
               child: Row(

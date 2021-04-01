@@ -3,7 +3,7 @@ import 'package:MobilityIntelMobileApp/models/comment.dart';
 import 'package:MobilityIntelMobileApp/models/topic.dart';
 import 'package:MobilityIntelMobileApp/models/user.dart';
 
-class Post {
+class PostForReturn {
   final String referenceId;
   final DateTime createdDate;
   final User user;
@@ -12,7 +12,7 @@ class Post {
   final List<Comment> comments;
   final List<Topic> topics;
   final List<AttachmentForAdd> attachments;
-  Post(
+  PostForReturn(
       {this.referenceId,
       this.createdDate,
       this.user,
@@ -22,7 +22,7 @@ class Post {
       this.topics,
       this.attachments});
 
-  static fromMap(Map<String, dynamic> map) => Post(
+  static fromMap(Map<String, dynamic> map) => PostForReturn(
       referenceId: map['referenceId'],
       createdDate: DateTime.parse(map['createdDate'] + 'Z'),
       user: map['user'] == null ? null : User.fromMap(map['user']),

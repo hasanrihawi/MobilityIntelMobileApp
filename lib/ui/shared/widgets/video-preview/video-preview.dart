@@ -16,14 +16,20 @@ class VideoPreview extends StatefulWidget {
 class VideoPreviewState extends State<VideoPreview> {
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        VideoItems(
-          videoPlayerController: VideoPlayerController.network(widget.videoId),
-          looping: false,
-          autoplay: false,
-        )
-      ],
+    return Scaffold(
+      appBar: AppBar(
+        leading: BackButton(),
+        brightness: Brightness.dark,
+        centerTitle: true,
+        iconTheme: IconThemeData(color: Theme.of(context).textSelectionColor),
+        elevation: 0.0,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      ),
+      body: VideoItems(
+        videoPlayerController: VideoPlayerController.network(widget.videoId),
+        looping: false,
+        autoplay: false,
+      ),
     );
   }
 }

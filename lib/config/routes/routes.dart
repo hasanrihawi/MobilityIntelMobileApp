@@ -16,6 +16,8 @@ class Routes {
   static String accountInfo = "/accountInfo";
   static String post = "/post";
   static String businessProfile = "/businessProfile/:name";
+  static String imagePreview = "/imagePreview";
+  static String videoPreview = "/videoPreview";
 
   static void configureRoutes(FluroRouter router) {
     router.notFoundHandler = Handler(
@@ -38,5 +40,6 @@ class Routes {
     router.define(accountInfo, handler: accountInfoHandler);
     router.define(post, handler: postHandler);
     router.define(businessProfile, handler: businessProfileHandler);
+    router.define(videoPreview, handler: videoPreviewHandler);
   }
 }

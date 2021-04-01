@@ -86,12 +86,12 @@ class RestApiService {
     return result;
   }
 
-  Future<Post> addPost(PostForAdd postForAdd) async {
+  Future<PostForReturn> addPost(PostForAdd postForAdd) async {
     final response = await _dio.put(ApiPath.posts, data: postForAdd.toJson());
-    Post result;
+    PostForReturn result;
 
     if (response.statusCode == HttpStatus.ok) {
-      result = Post.fromMap(response.data);
+      result = PostForReturn.fromMap(response.data);
     }
 
     return result;
@@ -178,12 +178,12 @@ class RestApiService {
     return result;
   }
 
-  Future<ResponseResult<Post>> getGlobalPosts(
+  Future<ResponseResult<PostForReturn>> getGlobalPosts(
       SearchCriteria searchCriteria) async {
     final response =
         await _dio.post(ApiPath.posts, data: searchCriteria.toJson());
 
-    return _convertToModel<Post>(response, Post.fromMap);
+    return _convertToModel<PostForReturn>(response, PostForReturn.fromMap);
   }
 
   Future<List<UserTopics>> getUserTopics() async {
