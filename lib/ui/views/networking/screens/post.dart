@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
-import 'package:MobilityIntelMobileApp/ui/shared/widgets/video-preview.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/mention_bloc/mention_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_bloc/post_bloc.dart';
 import 'package:flutter/cupertino.dart';
@@ -10,7 +9,6 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_mentions/flutter_mentions.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:video_player/video_player.dart';
 import 'package:video_thumbnail/video_thumbnail.dart';
 
 class Post extends StatefulWidget {
@@ -39,26 +37,16 @@ class PostState extends State<Post> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        VideoItems(
-          videoPlayerController: VideoPlayerController.network(
-              'https://assets.mixkit.co/videos/preview/mixkit-a-girl-blowing-a-bubble-gum-at-an-amusement-park-1226-large.mp4'),
-          looping: false,
-          autoplay: false,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<MentionBloc>(
+          create: (context) => MentionBloc(),
         ),
-        MultiBlocProvider(
-          providers: [
-            BlocProvider<MentionBloc>(
-              create: (context) => MentionBloc(),
-            ),
-            BlocProvider<PostBloc>(
-              create: (context) => PostBloc(),
-            ),
-          ],
-          child: _buildPage(context),
+        BlocProvider<PostBloc>(
+          create: (context) => PostBloc(),
         ),
       ],
+      child: _buildPage(context),
     );
   }
 
