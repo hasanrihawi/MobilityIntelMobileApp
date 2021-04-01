@@ -243,12 +243,6 @@ class PostCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: Column(
           children: [
-            // VideoItems(
-            //   videoPlayerController: VideoPlayerController.network(
-            //       'https://assets.mixkit.co/videos/preview/mixkit-a-girl-blowing-a-bubble-gum-at-an-amusement-park-1226-large.mp4'),
-            //   looping: false,
-            //   autoplay: false,
-            // ),
             ListTile(
               leading: Container(
                 width: 50,
@@ -325,7 +319,7 @@ class PostCard extends StatelessWidget {
                         item.attachments == null || item.attachments.length == 0
                             ? ""
                             : item.attachments[0].thumbUrl,
-                        fit: BoxFit.cover,
+                        fit: BoxFit.fitHeight,
                       ),
                     ),
                     onTap: () async {
@@ -340,6 +334,32 @@ class PostCard extends StatelessWidget {
                                 )),
                       );
                     })),
+            // if (item.attachments[0].type == FileType.video)
+            //   Container(
+            //     padding: EdgeInsets.fromLTRB(15, 10, 15, 10),
+            //     width: 300,
+            //     child: Stack(
+            //       alignment: Alignment.center,
+            //       children: [
+            //         Image.network(
+            //             item.attachments == null || item.attachments.length == 0
+            //                 ? ""
+            //                 : item.attachments[0].thumbUrl),
+            //         Visibility(
+            //           visible: attachment.type == FileType.video,
+            //           child: IconButton(
+            //             icon: Icon(
+            //               CupertinoIcons.play_circle,
+            //               color: Theme.of(context).textSelectionColor,
+            //               size: 60,
+            //             ),
+            //             tooltip: 'Play',
+            //             onPressed: () {},
+            //           ),
+            //         ),
+            //       ],
+            //     ),
+            //   ),
             Padding(
               padding: const EdgeInsets.only(left: 5),
               child: Row(
