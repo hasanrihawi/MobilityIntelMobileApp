@@ -24,7 +24,7 @@ class Post {
 
   static fromMap(Map<String, dynamic> map) => Post(
       referenceId: map['referenceId'],
-      createdDate: DateTime.parse(map['createdDate']),
+      createdDate: DateTime.parse(map['createdDate'] + 'Z'),
       user: map['user'] == null ? null : User.fromMap(map['user']),
       title: map['title'],
       description: map['description'],
