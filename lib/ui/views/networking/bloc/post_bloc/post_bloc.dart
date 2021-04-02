@@ -34,7 +34,7 @@ class PostBloc extends Bloc<PostEvent, PostBlocState> {
           post = PostForAdd(
               description: event.postForAdd.description,
               topics: event.postForAdd.topics,
-              attachments: [attachment]);
+              attachments: [addedattachment]);
         else
           post = PostForAdd(
               description: event.postForAdd.description,

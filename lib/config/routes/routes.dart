@@ -40,6 +40,7 @@ class Routes {
     router.define(accountInfo, handler: accountInfoHandler);
     router.define(post, handler: postHandler);
     router.define(businessProfile, handler: businessProfileHandler);
+    router.define(imagePreview, handler: imagePreviewHandler);
     router.define(videoPreview, handler: videoPreviewHandler);
   }
 }
