@@ -36,6 +36,7 @@ class _VideoItemsState extends State<VideoItems> {
   void dispose() {
     super.dispose();
     _chewieController.dispose();
+    widget.videoPlayerController.dispose();
   }
 
   @override

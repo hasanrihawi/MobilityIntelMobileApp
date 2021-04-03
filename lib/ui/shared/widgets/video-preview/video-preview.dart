@@ -18,6 +18,10 @@ class VideoPreviewState extends State<VideoPreview> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        title: Text(
+          "Attachment",
+          style: TextStyle(color: Theme.of(context).textSelectionColor),
+        ),
         leading: BackButton(),
         brightness: Brightness.dark,
         centerTitle: true,

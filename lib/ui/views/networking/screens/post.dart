@@ -29,6 +29,7 @@ class PostState extends State<Post> {
   var selectedMentionData = <Map<String, String>>[];
   var hashtagData = <Map<String, String>>[];
   AttachmentForAdd attachment;
+  bool postButtonActive = false;
 
   @override
   void dispose() {
@@ -199,14 +200,17 @@ class PostState extends State<Post> {
                         Padding(
                           padding: const EdgeInsets.only(right: 20),
                           child: ElevatedButton.icon(
-                            onPressed: () async {
-                              final postBloc =
-                                  BlocProvider.of<PostBloc>(context);
-                              PostForAdd postForAdd = PostForAdd(
-                                description: key.currentState.controller.text,
-                              );
-                              postBloc.add(SaveNewPostEvent(postForAdd));
-                            },
+                            onPressed: postButtonActive
+                                ? () async {
+                                    final postBloc =
+                                        BlocProvider.of<PostBloc>(context);
+                                    PostForAdd postForAdd = PostForAdd(
+                                      description:
+                                          key.currentState.controller.text,
+                                    );
+                                    postBloc.add(SaveNewPostEvent(postForAdd));
+                                  }
+                                : null,
                             icon:
                                 Icon(CupertinoIcons.paperplane_fill, size: 15),
                             style: ButtonStyle(
@@ -246,8 +250,6 @@ class PostState extends State<Post> {
     if (!list.contains(item)) selectedMentionData.add(item);
   }
 
-  _postBox(BuildContext context) {}
-
   _buildPostBox(BuildContext context, MentionState state) {
     return Container(
       child: FlutterMentions(
@@ -265,6 +267,17 @@ class PostState extends State<Post> {
           }
         },
         onMentionAdd: (data) => {addIfNotExist(selectedMentionData, data)},
+        onChanged: (text) {
+          if (text.length > 0) {
+            setState(() {
+              postButtonActive = true;
+            });
+          } else {
+            setState(() {
+              postButtonActive = false;
+            });
+          }
+        },
         minLines: 1,
         decoration: InputDecoration(hintText: 'What\'s on your mind?'),
         mentions: [

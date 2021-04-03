@@ -16,6 +16,10 @@ class _ImgPreviewState extends State<ImgPreview> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        title: Text(
+          "Attachment",
+          style: TextStyle(color: Theme.of(context).textSelectionColor),
+        ),
         leading: BackButton(),
         brightness: Brightness.dark,
         centerTitle: true,
@@ -27,6 +31,13 @@ class _ImgPreviewState extends State<ImgPreview> {
         child: Container(
             child: PhotoView(
           heroAttributes: PhotoViewHeroAttributes(tag: widget.heroTag),
+          loadingBuilder: (context, event) => Center(
+            child: Container(
+              width: 40.0,
+              height: 40.0,
+              child: CircularProgressIndicator(),
+            ),
+          ),
           imageProvider: NetworkImage(widget.imageUrl),
         )),
       ),

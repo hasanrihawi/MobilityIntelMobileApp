@@ -269,17 +269,30 @@ class PostCard extends StatelessWidget {
                 ),
               ),
               title: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Text(
-                    item.user.fullName,
-                    style: TextStyle(fontWeight: FontWeight.w900),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: 140),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        item.user.fullName,
+                        style: TextStyle(fontWeight: FontWeight.w900),
+                      ),
+                    ),
                   ),
                   SizedBox(
-                    width: 5,
+                    width: 2,
                   ),
-                  Text(
-                    '@' + item.user?.businessName ?? "",
-                    style: TextStyle(fontSize: 11),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: 80),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        '@' + item.user?.businessName ?? "",
+                        style: TextStyle(fontSize: 11),
+                      ),
+                    ),
                   ),
                 ],
               ),
