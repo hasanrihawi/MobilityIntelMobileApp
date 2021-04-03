@@ -1,5 +1,5 @@
-import 'package:MobilityIntelMobileApp/ui/views/networking/screens/chat/favorite_contacts.dart';
-import 'package:MobilityIntelMobileApp/ui/views/networking/screens/chat/recent_chats.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/favorite_contacts.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/recent_chats.dart';
 import 'package:flutter/material.dart';
 
 class MainChats extends StatefulWidget {

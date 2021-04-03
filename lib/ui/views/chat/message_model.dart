@@ -1,4 +1,4 @@
-import 'package:MobilityIntelMobileApp/ui/views/networking/screens/chat/user_model.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/user_model.dart';
 
 class Message {
   final User sender;

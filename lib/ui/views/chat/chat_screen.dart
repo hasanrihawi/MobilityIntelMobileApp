@@ -1,6 +1,7 @@
-import 'package:MobilityIntelMobileApp/ui/views/networking/screens/chat/message_model.dart';
-import 'package:MobilityIntelMobileApp/ui/views/networking/screens/chat/user_model.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/user_model.dart';
 import 'package:flutter/material.dart';
+
+import 'message_model.dart';
 
 class ChatScreen extends StatefulWidget {
   final User user;

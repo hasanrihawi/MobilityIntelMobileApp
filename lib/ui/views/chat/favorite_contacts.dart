@@ -1,4 +1,4 @@
-import 'package:MobilityIntelMobileApp/ui/views/networking/screens/chat/chat_screen.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/chat_screen.dart';
 import 'package:flutter/material.dart';
 
 import 'message_model.dart';

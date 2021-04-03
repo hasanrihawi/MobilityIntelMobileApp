@@ -238,15 +238,7 @@ class PostState extends State<Post> {
             )));
   }
 
-  List<Map<String, dynamic>> addIfNotExist(
-      List<Map<String, String>> list, Map<String, String> item) {
-    // for (var i = 0; i < list.length; i++) {
-
-    // }
-    print(item.toString());
-    print(selectedMentionData.join('|').toString());
-
-    print(item.values.toString());
+  void addIfNotExist(List<Map<String, String>> list, Map<String, String> item) {
     if (!list.contains(item)) selectedMentionData.add(item);
   }
 

@@ -1,5 +1,5 @@
-import 'package:MobilityIntelMobileApp/ui/views/networking/screens/chat/chat_screen.dart';
-import 'package:MobilityIntelMobileApp/ui/views/networking/screens/chat/message_model.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/chat_screen.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/message_model.dart';
 import 'package:flutter/material.dart';
 
 class RecentChats extends StatelessWidget {

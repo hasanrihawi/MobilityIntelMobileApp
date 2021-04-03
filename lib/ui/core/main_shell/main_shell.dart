@@ -1,6 +1,6 @@
 import 'package:MobilityIntelMobileApp/ui/core/drawer/drawer_layout.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/main_chats.dart';
 import 'package:MobilityIntelMobileApp/ui/views/dashboard/screens/dashBoard.dart';
-import 'package:MobilityIntelMobileApp/ui/views/networking/screens/chat/main_chats.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/networking.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/post.dart';
 import 'package:MobilityIntelMobileApp/utils/icons/app_custom_icons.dart';
