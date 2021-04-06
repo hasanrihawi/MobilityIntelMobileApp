@@ -1,0 +1,33 @@
+import 'dart:async';
+
+import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
+import 'package:MobilityIntelMobileApp/models/_index.dart';
+import 'package:MobilityIntelMobileApp/models/post.dart';
+import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
+import 'package:bloc/bloc.dart';
+import 'package:equatable/equatable.dart';
+
+part 'profile_event.dart';
+part 'profile_state.dart';
+
+class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
+  ProfileBloc() : super(ProfileInitial());
+
+  @override
+  Stream<ProfileState> mapEventToState(
+    ProfileEvent event,
+  ) async* {
+    if (event is LoadScreenDataEvent) {
+      yield ProfileLoading();
+
+      try {
+        var globalPosts = await new RestApiService()
+            .getGlobalPosts(SearchCriteria(take: 100, skip: 0));
+        yield ProfileLoadingFinished(globalPosts);
+      } on Exception catch (ex) {
+        yield Error(ErrorConstants.defaultError);
+        return;
+      }
+    }
+  }
+}

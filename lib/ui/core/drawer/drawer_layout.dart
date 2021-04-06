@@ -6,6 +6,7 @@ import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
 import 'package:MobilityIntelMobileApp/utils/icons/app_custom_icons.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -95,17 +96,20 @@ class _DrawerLayoutState extends State<DrawerLayout> {
                 ),
                 InkWell(
                     onTap: () {
-                      // Navigator.of(context).push(PageRouteBuilder(
-                      //     pageBuilder: (_, __, ___) => new T2_Search()));
                       Application.router
-                          .navigateTo(context, Routes.accountInfo);
+                          .navigateTo(context, Routes.networkingProfile);
                     },
                     child: itemDrawer(
                         AppCustomIcons.profile, 25.0, "Profile", context)),
                 InkWell(
                     onTap: () {
-                      // Navigator.of(context).push(PageRouteBuilder(
-                      //     pageBuilder: (_, __, ___) => new T2_Investment()));
+                      Application.router
+                          .navigateTo(context, Routes.accountInfo);
+                    },
+                    child: itemDrawer(CupertinoIcons.info_circle_fill, 25.0,
+                        "Account Info", context)),
+                InkWell(
+                    onTap: () {
                       Application.router.navigateTo(
                           context,
                           Routes.businessProfile
@@ -114,23 +118,15 @@ class _DrawerLayoutState extends State<DrawerLayout> {
                     child: itemDrawer(
                         AppCustomIcons.contactus, 25.0, "Contact Us", context)),
                 InkWell(
-                    onTap: () {
-                      // Navigator.of(context).push(PageRouteBuilder(
-                      //     pageBuilder: (_, __, ___) => new T2_Amount()));
-                    },
+                    onTap: () {},
                     child: itemDrawer(
                         AppCustomIcons.rateus, 15.0, "Rate Us", context)),
                 InkWell(
-                    onTap: () {
-                      // Navigator.of(context).push(PageRouteBuilder(
-                      //     pageBuilder: (_, __, ___) => new T2_Amount()));
-                    },
+                    onTap: () {},
                     child: itemDrawer(AppCustomIcons.changepassword, 25.0,
                         "Change Password", context)),
                 InkWell(
                     onTap: () {
-                      // Navigator.of(context).push(PageRouteBuilder(
-                      //     pageBuilder: (_, __, ___) => new T2_Amount()));
                       BlocProvider.of<AuthenticationBloc>(context)
                           .add(LoggedOut());
                     },
@@ -174,7 +170,7 @@ class _DrawerLayoutState extends State<DrawerLayout> {
 Widget itemDrawer(
     IconData icon, double iconSize, String txt, BuildContext context) {
   return Padding(
-    padding: const EdgeInsets.only(top: 30.0, left: 20.0),
+    padding: const EdgeInsets.only(top: 20.0, left: 20.0),
     child: Row(
       children: <Widget>[
         Container(

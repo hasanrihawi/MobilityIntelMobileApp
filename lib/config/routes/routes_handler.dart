@@ -12,6 +12,7 @@ import 'package:MobilityIntelMobileApp/ui/shared/widgets/img-preview.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/video-preview/video-preview.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/post.dart';
 import 'package:MobilityIntelMobileApp/ui/views/business_profile/screens/business_profile_screen.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/screens/profile.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
 
@@ -93,3 +94,8 @@ var videoPreviewHandler = Handler(
     );
   },
 );
+
+var networkingProfileHandler = Handler(
+    handlerFunc: (BuildContext context, Map<String, List<String>> params) {
+  return NetworkProfile();
+});
