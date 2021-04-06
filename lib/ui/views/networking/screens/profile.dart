@@ -1,5 +1,7 @@
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
+import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
+import 'package:MobilityIntelMobileApp/models/userTopics.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/profile_bloc/profile_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postCard.dart';
 import 'package:flutter/cupertino.dart';
@@ -91,12 +93,12 @@ class _ProfileState extends State<NetworkProfile> {
                   360.0,
                 ),
 
-                buildActionBox(context),
+                buildActionBox(context, state),
 
                 profile(context),
               ],
             ),
-            //newPostWidget(context, state),
+            newPostWidget(context, state),
             postsWidget(context, state)
           ],
         ),
@@ -104,7 +106,7 @@ class _ProfileState extends State<NetworkProfile> {
     );
   }
 
-  Padding buildActionBox(BuildContext context) {
+  Padding buildActionBox(BuildContext context, ProfileState state) {
     return Padding(
       padding: const EdgeInsets.only(
           left: 25.0, right: 25.0, top: 130.0, bottom: 0.0),
@@ -123,81 +125,18 @@ class _ProfileState extends State<NetworkProfile> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: <Widget>[
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                Container(
-                  height: 47.0,
-                  width: 47.0,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(50.0)),
-                      color: Color(0xFFFAF9FC)),
-                  child: Center(
-                    child: Icon(
-                      Icons.message,
-                      color: Theme.of(context).accentColor,
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  height: 7.0,
-                ),
-                Text("Messages",
-                    style: TextStyle(
-                        color: Colors.black87, fontWeight: FontWeight.w600))
-              ],
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                Container(
-                  height: 47.0,
-                  width: 47.0,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(50.0)),
-                      color: Color(0xFFFAF9FC)),
-                  child: Center(
-                    child: Icon(
-                      Icons.mobile_screen_share,
-                      color: Theme.of(context).accentColor,
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  height: 7.0,
-                ),
-                Text("Following",
-                    style: TextStyle(
-                        color: Colors.black87, fontWeight: FontWeight.w600))
-              ],
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                Container(
-                  height: 47.0,
-                  width: 47.0,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(50.0)),
-                      color: Color(0xFFFAF9FC)),
-                  child: Center(
-                    child: Icon(
-                      Icons.attach_money,
-                      color: Theme.of(context).accentColor,
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  height: 7.0,
-                ),
-                Text("Followers",
-                    style: TextStyle(
-                        color: Colors.black87, fontWeight: FontWeight.w600))
-              ],
-            ),
+            if (state is ProfileLoadingFinished)
+              MessagesCountWidget()
+            else
+              CircularInfoCardLoading(),
+            if (state is ProfileLoadingFinished)
+              CircularInfoCard("Following", 428)
+            else
+              CircularInfoCardLoading(),
+            if (state is ProfileLoadingFinished)
+              CircularInfoCard("Followers", 784)
+            else
+              CircularInfoCardLoading(),
           ],
         ),
       ),
@@ -205,9 +144,45 @@ class _ProfileState extends State<NetworkProfile> {
   }
 }
 
+class MessagesCountWidget extends StatelessWidget {
+  const MessagesCountWidget({
+    Key key,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: <Widget>[
+        Container(
+          height: 47.0,
+          width: 47.0,
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(50.0)),
+              color: Color(0xFFFAF9FC)),
+          child: Center(
+            child: Icon(
+              Icons.message,
+              color: Theme.of(context).accentColor,
+            ),
+          ),
+        ),
+        SizedBox(
+          height: 7.0,
+        ),
+        Text("Messages",
+            style:
+                TextStyle(color: Colors.black87, fontWeight: FontWeight.w600))
+      ],
+    );
+  }
+}
+
 Widget postsWidget(BuildContext context, ProfileState state) {
   if (state is ProfileLoadingFinished)
     return ListView.builder(
+      padding: EdgeInsets.zero,
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),
       itemCount: state.globalPosts.result.length,
@@ -217,6 +192,7 @@ Widget postsWidget(BuildContext context, ProfileState state) {
     );
   else
     return ListView.builder(
+      padding: EdgeInsets.zero,
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),
       itemCount: 3,
@@ -346,7 +322,7 @@ newPostWidget(BuildContext context, ProfileState state) {
   return Stack(
     children: [
       Container(
-        padding: EdgeInsets.fromLTRB(5, 5, 5, 0),
+        padding: EdgeInsets.fromLTRB(5, 10, 5, 0),
         child: Card(
           clipBehavior: Clip.antiAlias,
           child: Column(
@@ -558,4 +534,78 @@ class TriangleClipper extends CustomClipper<Path> {
 
   @override
   bool shouldReclip(TriangleClipper oldClipper) => false;
+}
+
+class CircularInfoCardLoading extends StatelessWidget {
+  CircularInfoCardLoading();
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Shimmer.fromColors(
+          baseColor: Color(0xFF3B4659),
+          highlightColor: Color(0xFF606B78),
+          child: Container(
+            padding: EdgeInsets.only(left: 12.0),
+            width: 47,
+            height: 47,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Theme.of(context).hintColor,
+            ),
+          ),
+        ),
+        SizedBox(
+          height: 7,
+        ),
+        Shimmer.fromColors(
+          baseColor: Color(0xFF3B4659),
+          highlightColor: Color(0xFF606B78),
+          child: Container(
+            color: Theme.of(context).hintColor,
+            height: 10.0,
+            width: 60.0,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class CircularInfoCard extends StatelessWidget {
+  final String title;
+  final int count;
+  CircularInfoCard(this.title, this.count);
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: <Widget>[
+        Container(
+          height: 47.0,
+          width: 47.0,
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(50.0)),
+              color: Color(0xFFFAF9FC)),
+          child: Center(
+            child: Text(
+              count.toString(),
+              style: TextStyle(
+                  color: Theme.of(context).accentColor,
+                  fontWeight: FontWeight.w600),
+            ),
+          ),
+        ),
+        SizedBox(
+          height: 7.0,
+        ),
+        Text(title,
+            style:
+                TextStyle(color: Colors.black87, fontWeight: FontWeight.w600))
+      ],
+    );
+  }
 }
