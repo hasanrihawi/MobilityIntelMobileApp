@@ -12,7 +12,7 @@ class NetworkingInitial extends NetworkingState {}
 class NetworkingLoading extends NetworkingState {}
 
 class NetworkingLoadingFinished extends NetworkingState {
-  final ResponseResult<Post> globalPosts;
+  final ResponseResult<PostForReturn> globalPosts;
 
   final List<BrandsDaily> brandsDailyList;
   // final List<UserTopics> userTopicsList;

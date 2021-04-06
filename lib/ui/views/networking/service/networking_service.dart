@@ -130,12 +130,12 @@ class NetworkingService {
     return result;
   }
 
-  Future<ResponseResult<Post>> getGlobalPosts(
+  Future<ResponseResult<PostForReturn>> getGlobalPosts(
       SearchCriteria searchCriteria) async {
     final response =
         await _dio.post(ApiPath.posts, data: searchCriteria.toJson());
 
-    return _convertToModel<Post>(response, Post.fromMap);
+    return _convertToModel<PostForReturn>(response, PostForReturn.fromMap);
   }
 
   Future<List<UserTopics>> getUserTopics() async {

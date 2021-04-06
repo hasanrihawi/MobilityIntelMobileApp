@@ -20,3 +20,9 @@ class AttachmentLoaded extends PostBlocState {
 class PostAdding extends PostBlocState {}
 
 class PostAdded extends PostBlocState {}
+
+class PostAddingError extends PostBlocState {
+  final String errorMessage;
+
+  PostAddingError(this.errorMessage) : super();
+}

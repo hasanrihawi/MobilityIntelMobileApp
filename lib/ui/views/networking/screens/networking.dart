@@ -3,7 +3,9 @@ import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
+import 'package:MobilityIntelMobileApp/ui/shared/widgets/img-preview.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/networking_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postCard.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/searchBar/search_bar.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
@@ -11,8 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sparkline/flutter_sparkline.dart';
 import 'package:shimmer/shimmer.dart';
-
-import 'package:timeago/timeago.dart' as timeago;
+// import 'package:flutter/scheduler.dart' show timeDilation;
 
 class Networking extends StatefulWidget {
   NetworkingWidgetState createState() => NetworkingWidgetState();
@@ -42,6 +43,7 @@ class NetworkingWidgetState extends State<Networking> {
   }
 
   Widget build(BuildContext context) {
+    // timeDilation = 2.0;
     return BlocProvider(
       create: (context) => networkingBloc,
       child: BlocConsumer<NetworkingBloc, NetworkingState>(
@@ -162,14 +164,6 @@ newPostWidget(BuildContext context, NetworkingState state) {
                           ),
                           iconSize: 32.0,
                         ),
-                        IconButton(
-                          onPressed: () {},
-                          icon: Icon(
-                            CupertinoIcons.smiley,
-                            color: Theme.of(context).accentColor,
-                          ),
-                          iconSize: 20.0,
-                        ),
                       ],
                     ),
                     Padding(
@@ -235,141 +229,6 @@ Widget postsWidget(BuildContext context, NetworkingState state) {
         return PostCardLoading();
       },
     );
-}
-
-class PostCard extends StatelessWidget {
-  final Post item;
-
-  const PostCard(this.item);
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.fromLTRB(5, 5, 5, 0),
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: Column(
-          children: [
-            ListTile(
-              leading: Container(
-                width: 50,
-                height: 50,
-                child: CachedNetworkImage(
-                  imageUrl: item.user.imageUrl ?? "",
-                  imageBuilder: (context, imageProvider) => Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      image: DecorationImage(
-                        image: imageProvider,
-                        fit: BoxFit.fill,
-                      ),
-                    ),
-                  ),
-                  placeholder: (context, url) => CircularProgressIndicator(),
-                  errorWidget: (context, url, error) => CircleAvatar(
-                    foregroundColor: Theme.of(context).textSelectionColor,
-                    backgroundColor:
-                        Theme.of(context).accentColor.withOpacity(0.4),
-                    child: Text(item.user.fullName[0]),
-                  ),
-                ),
-              ),
-              title: Row(
-                children: [
-                  Text(
-                    item.user.fullName,
-                    style: TextStyle(fontWeight: FontWeight.w900),
-                  ),
-                  SizedBox(
-                    width: 5,
-                  ),
-                  Text(
-                    '@' + item.user?.businessName ?? "",
-                    style: TextStyle(fontSize: 11),
-                  ),
-                ],
-              ),
-              trailing: PopupMenuButton(
-                icon: Icon(
-                  CupertinoIcons.ellipsis,
-                  size: 20,
-                ),
-                itemBuilder: (context) => [
-                  PopupMenuItem(
-                    child: Text("Follow"),
-                  ),
-                  PopupMenuItem(
-                    child: Text("Delete"),
-                  ),
-                ],
-              ),
-              subtitle: Text(
-                timeago.format(item.createdDate.toLocal()),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(15, 5, 15, 5),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(item.description,
-                    textAlign: TextAlign.left,
-                    style:
-                        TextStyle(fontSize: 14, fontWeight: FontWeight.w100)),
-              ),
-            ),
-            // Container(
-            //     padding: EdgeInsets.fromLTRB(15, 5, 15, 5),
-            //     child: Image.asset(AssetPath.banner1)),
-            Padding(
-              padding: const EdgeInsets.only(left: 5),
-              child: Row(
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () {},
-                        icon: Icon(
-                          Icons.comment_rounded,
-                          color: Theme.of(context).textSelectionColor,
-                        ),
-                        iconSize: 20.0,
-                      ),
-                      Text(item.comments.length.toString(),
-                          style: TextStyle(
-                            color: Theme.of(context).textSelectionColor,
-                          )),
-                    ],
-                  ),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () {},
-                        icon: Icon(
-                          CupertinoIcons.heart,
-                          color: Theme.of(context).textSelectionColor,
-                        ),
-                        iconSize: 20.0,
-                      ),
-                      Text('1',
-                          style: TextStyle(
-                            color: Theme.of(context).textSelectionColor,
-                          )),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(
-              height: 5,
-            )
-          ],
-        ),
-      ),
-    );
-  }
 }
 
 class PostCardLoading extends StatelessWidget {

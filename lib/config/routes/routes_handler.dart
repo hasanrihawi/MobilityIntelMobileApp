@@ -1,3 +1,4 @@
+import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/ui/core/account_info/screens/account_info_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/complete_registration/screens/complete_registration_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/forget_password.dart';
@@ -7,6 +8,8 @@ import 'package:MobilityIntelMobileApp/ui/core/auth/signup.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/verify_phone/screens/verify_phone_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/main_shell/main_shell.dart';
 import 'package:MobilityIntelMobileApp/ui/core/splash_screen/splashScreen.dart';
+import 'package:MobilityIntelMobileApp/ui/shared/widgets/img-preview.dart';
+import 'package:MobilityIntelMobileApp/ui/shared/widgets/video-preview/video-preview.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/post.dart';
 import 'package:MobilityIntelMobileApp/ui/views/business_profile/screens/business_profile_screen.dart';
 import 'package:fluro/fluro.dart';
@@ -67,3 +70,26 @@ var businessProfileHandler = Handler(
   final name = params["name"][0];
   return BusinessProfileScreen(businessName: name);
 });
+
+var imagePreviewHandler = Handler(
+  handlerFunc: (context, params) {
+    final post = context.settings.arguments as PostForReturn;
+
+    return ImgPreview(
+      post.referenceId,
+      post.attachments == null || post.attachments.length == 0
+          ? ""
+          : post.attachments[0].url,
+    );
+  },
+);
+
+var videoPreviewHandler = Handler(
+  handlerFunc: (context, params) {
+    final post = context.settings.arguments as PostForReturn;
+
+    return VideoPreview(
+      videoId: post.attachments[0].url,
+    );
+  },
+);

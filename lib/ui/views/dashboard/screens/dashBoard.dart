@@ -147,7 +147,7 @@ class DashBoardState extends State<DashBoard> {
 ///
 ///
 Widget marketRationWidget(BuildContext context, DashboardState state) {
-  if (state is DashboardLoadingFinished)
+  if (state is DashboardLoadingFinished) if (state.brandsDailyList.length > 0)
     return ConstrainedBox(
         constraints: BoxConstraints(maxHeight: 230),
         child: GridView.count(
@@ -163,6 +163,31 @@ Widget marketRationWidget(BuildContext context, DashboardState state) {
               state.brandsDailyList.length,
               (index) => RatioCard(state.brandsDailyList[index]),
             )));
+  else
+    return Stack(
+      children: [
+        GridView.count(
+            shrinkWrap: true,
+            padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 0.0),
+            crossAxisSpacing: 12.0,
+            mainAxisSpacing: 12.0,
+            childAspectRatio: 1.745,
+            crossAxisCount: 2,
+            primary: false,
+            children: List.generate(
+              4,
+              (index) => CardLoading(),
+            )),
+        Positioned.fill(
+          child: Align(
+              alignment: Alignment.center,
+              child: Text(
+                "ops, no data to display currently!",
+                style: TextStyle(fontSize: 18),
+              )),
+        ),
+      ],
+    );
   else
     return GridView.count(
         shrinkWrap: true,
@@ -252,79 +277,27 @@ class CircularInfoCardLoading extends StatelessWidget {
     return Container(
       padding: EdgeInsets.only(top: 5),
       width: 100,
-      child: InkWell(
-        onTap: () {},
+      child: Shimmer.fromColors(
+        baseColor: Color(0xFF3B4659),
+        highlightColor: Color(0xFF606B78),
         child: Column(
           children: [
-            Shimmer.fromColors(
-                baseColor: Theme.of(context).hintColor,
-                highlightColor: Theme.of(context).highlightColor,
-                child: Container(
-                  padding: EdgeInsets.only(top: 5),
-                  width: 100,
-                  child: InkWell(
-                    onTap: () {},
-                    child: Column(
-                      children: [
-                        Center(
-                          child: Container(
-                            height: 85.0,
-                            width: 85.0,
-                            decoration: BoxDecoration(
-                                color:
-                                    Theme.of(context).scaffoldBackgroundColor,
-                                shape: BoxShape.circle,
-                                boxShadow: [
-                                  BoxShadow(
-                                      color: Theme.of(context)
-                                          .scaffoldBackgroundColor
-                                          .withOpacity(0.15),
-                                      blurRadius: 1.0,
-                                      spreadRadius: 1.0,
-                                      offset: Offset(0.1, 1.0))
-                                ]),
-                            child: Column(
-                              children: [
-                                Container(
-                                  child: Text(
-                                    "",
-                                    style: TextStyle(
-                                        color: SharedColors.successColor,
-                                        fontWeight: FontWeight.w900,
-                                        fontSize: 30),
-                                  ),
-                                ),
-                                Container(
-                                  width: 70,
-                                  child: Text(
-                                    "New Discussion",
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                        color: Theme.of(context)
-                                            .textSelectionColor,
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 10),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                      ],
-                    ),
-                  ),
-                )),
-            Shimmer.fromColors(
-              baseColor: Theme.of(context).hintColor,
-              highlightColor: Theme.of(context).highlightColor,
-              child: Container(
+            Container(
+              padding: EdgeInsets.only(left: 12.0),
+              width: 85,
+              height: 85,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
                 color: Theme.of(context).hintColor,
-                height: 20.0,
-                width: 85.0,
               ),
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Container(
+              color: Theme.of(context).hintColor,
+              height: 20.0,
+              width: 85.0,
             ),
           ],
         ),
@@ -440,14 +413,19 @@ class RatioCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: <Widget>[
                   Container(
+                    alignment: Alignment.centerLeft,
+                    width: 120,
                     padding: EdgeInsets.only(left: 15),
-                    child: Text(
-                      item.brandName,
-                      textAlign: TextAlign.start,
-                      style: TextStyle(
-                          color: Theme.of(context).textSelectionColor,
-                          fontWeight: FontWeight.w500,
-                          fontSize: 20),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        item.brandName,
+                        textAlign: TextAlign.start,
+                        style: TextStyle(
+                            color: Theme.of(context).textSelectionColor,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 20),
+                      ),
                     ),
                   ),
                   Container(

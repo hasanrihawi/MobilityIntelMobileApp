@@ -1,13 +1,11 @@
-import 'dart:developer';
 import 'dart:io';
-
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/mention_bloc/mention_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_bloc/post_bloc.dart';
-import 'package:equatable/equatable.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_mentions/flutter_mentions.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
@@ -27,9 +25,12 @@ class PostState extends State<Post> {
     super.initState();
   }
 
-  var mentionData = new List<Map<String, String>>();
-  var selectedMentionData = new List<Map<String, String>>();
-  var hashtagData = new List<Map<String, String>>();
+  var mentionData = <Map<String, String>>[];
+  var selectedMentionData = <Map<String, String>>[];
+  var hashtagData = <Map<String, String>>[];
+  AttachmentForAdd attachment;
+  bool postButtonActive = false;
+
   @override
   void dispose() {
     super.dispose();
@@ -52,7 +53,24 @@ class PostState extends State<Post> {
 
   _buildPage(BuildContext context) {
     return BlocConsumer<PostBloc, PostBlocState>(
-        listener: (context, state) {},
+        listener: (context, state) {
+          EasyLoading.dismiss();
+          if (state is AttachmentLoaded)
+            attachment = state.attachment;
+          else if (state is PostAddingError) {
+            EasyLoading.showError(state.errorMessage,
+                duration: Duration(seconds: 5));
+          } else if (state is PostAdding) {
+            EasyLoading.show(
+                status: "Loading...", maskType: EasyLoadingMaskType.black);
+          } else if (state is PostAdded) {
+            attachment = null;
+            key.currentState.controller.text = "";
+            EasyLoading.showSuccess(
+                "Your Post has been submitted successfully!",
+                duration: Duration(seconds: 5));
+          }
+        },
         builder: (context, state) => Scaffold(
             appBar: AppBar(
               leading: BackButton(),
@@ -126,16 +144,16 @@ class PostState extends State<Post> {
                       ],
                     ),
                   ),
-                  if (state is AttachmentLoaded)
+                  if (attachment != null)
                     Container(
                       padding: EdgeInsets.fromLTRB(15, 10, 15, 10),
                       width: 300,
                       child: Stack(
                         alignment: Alignment.center,
                         children: [
-                          Image.file(File(state.attachment.thumbUrl)),
+                          Image.file(File(attachment.thumbUrl)),
                           Visibility(
-                            visible: state.attachment.type == FileType.video,
+                            visible: attachment.type == FileType.video,
                             child: IconButton(
                               icon: Icon(
                                 CupertinoIcons.play_circle,
@@ -177,29 +195,22 @@ class PostState extends State<Post> {
                               ),
                               iconSize: 32.0,
                             ),
-                            IconButton(
-                              onPressed: () {},
-                              icon: Icon(
-                                CupertinoIcons.smiley,
-                                color: Theme.of(context).accentColor,
-                              ),
-                              iconSize: 20.0,
-                            ),
                           ],
                         ),
                         Padding(
                           padding: const EdgeInsets.only(right: 20),
                           child: ElevatedButton.icon(
-                            onPressed: () async {
-                              // ignore: deprecated_member_use
-                              final postBloc =
-                                  BlocProvider.of<PostBloc>(context);
-                              PostForAdd postForAdd = PostForAdd(
-                                  description: key.currentState.controller.text,
-                                  attachments: [postBloc.attachment],
-                                  topics: [TopicForAdd(name: "samsung")]);
-                              postBloc.add(SaveNewPostEvent(postForAdd));
-                            },
+                            onPressed: postButtonActive
+                                ? () async {
+                                    final postBloc =
+                                        BlocProvider.of<PostBloc>(context);
+                                    PostForAdd postForAdd = PostForAdd(
+                                      description:
+                                          key.currentState.controller.text,
+                                    );
+                                    postBloc.add(SaveNewPostEvent(postForAdd));
+                                  }
+                                : null,
                             icon:
                                 Icon(CupertinoIcons.paperplane_fill, size: 15),
                             style: ButtonStyle(
@@ -227,19 +238,9 @@ class PostState extends State<Post> {
             )));
   }
 
-  List<Map<String, dynamic>> addIfNotExist(
-      List<Map<String, String>> list, Map<String, String> item) {
-    // for (var i = 0; i < list.length; i++) {
-
-    // }
-    print(item.toString());
-    print(selectedMentionData.join('|').toString());
-
-    print(item.values.toString());
+  void addIfNotExist(List<Map<String, String>> list, Map<String, String> item) {
     if (!list.contains(item)) selectedMentionData.add(item);
   }
-
-  _postBox(BuildContext context) {}
 
   _buildPostBox(BuildContext context, MentionState state) {
     return Container(
@@ -258,6 +259,17 @@ class PostState extends State<Post> {
           }
         },
         onMentionAdd: (data) => {addIfNotExist(selectedMentionData, data)},
+        onChanged: (text) {
+          if (text.length > 0) {
+            setState(() {
+              postButtonActive = true;
+            });
+          } else {
+            setState(() {
+              postButtonActive = false;
+            });
+          }
+        },
         minLines: 1,
         decoration: InputDecoration(hintText: 'What\'s on your mind?'),
         mentions: [
