@@ -13,8 +13,8 @@ class BusinessProfileLoadingPage extends StatelessWidget {
 
   _buildShimmer(BuildContext context) {
     return Shimmer.fromColors(
-      baseColor: Color(0xFF3B4659),
-      highlightColor: Color(0xFF606B78),
+      baseColor: Theme.of(context).canvasColor,
+      highlightColor: Theme.of(context).canvasColor.withOpacity(0.3),
       child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,

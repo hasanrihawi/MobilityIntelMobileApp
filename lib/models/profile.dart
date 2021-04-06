@@ -18,6 +18,8 @@ class Profile {
   String zip;
   String address;
 
+  DateTime expireDate;
+
   String get imageUrlFullSize {
     if (imageUrl != null && imageUrl.isNotEmpty) {
       return imageUrl.replaceFirst("profile/thump", "profile");
@@ -39,12 +41,13 @@ class Profile {
       this.fullName,
       this.imageUrl,
       this.email,
-      this.businessName});
+      this.businessName,
+      this.expireDate});
 
   Map<String, dynamic> toJson() => {
         'fullName': fullName,
         'email': email,
-        // 'imageUrl': imageUrl, no need to send ImageUrl
+        'imageUrl': imageUrl, // no need to send ImageUrl
         'businessName': businessName,
         'website': website,
         'yearEstablish': yearEstablish,
@@ -55,6 +58,8 @@ class Profile {
         'city': city,
         'zip': zip,
         'address': address,
+
+        'expireDate': expireDate.toString()
       };
 
   static fromMap(Map<String, dynamic> map) => Profile(
@@ -70,7 +75,19 @@ class Profile {
       state: map['state'],
       city: map['city'],
       zip: map['zip'],
-      address: map['address']);
+      address: map['address'],
+      expireDate: convertToDate(map['expireDate'].toString()));
+
+  bool get isExpired {
+    return this.expireDate.isBefore(DateTime.now());
+  }
+
+  static DateTime convertToDate(String str) {
+    if (str == null || str == "null")
+      return DateTime.now();
+    else
+      return DateTime.parse(str);
+  }
 
   static BusinessFieldEnum findBusinessField(String value) {
     for (var item in BusinessFieldEnum.values) {
