@@ -20,7 +20,7 @@ class BusinessProfileLine extends StatelessWidget {
                 width: double.infinity,
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.all(Radius.circular(70.0)),
-                    color: Color(0xFF202840)),
+                    color: Theme.of(context).canvasColor),
                 child: Padding(
                   padding:
                       const EdgeInsets.only(top: 10.0, left: 50.0, bottom: 15),

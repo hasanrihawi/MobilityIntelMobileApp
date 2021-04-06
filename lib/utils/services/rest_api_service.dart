@@ -211,6 +211,16 @@ class RestApiService {
     return response.data;
   }
 
+  Future likePost(String postId) async {
+    return await _dio
+        .post(ApiPath.LikePost.replaceFirst("{postReferenceId}", postId));
+  }
+
+  Future unlikePost(String postId) async {
+    return await _dio
+        .delete(ApiPath.LikePost.replaceFirst("{postReferenceId}", postId));
+  }
+
   ResponseResult<T> _convertToModel<T>(
       Response<dynamic> response, Function(Map<String, dynamic>) func) {
     ResponseResult<T> finalResult = new ResponseResult<T>();
