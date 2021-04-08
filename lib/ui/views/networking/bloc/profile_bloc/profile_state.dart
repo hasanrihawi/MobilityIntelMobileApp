@@ -13,8 +13,8 @@ class ProfileLoading extends ProfileState {}
 
 class ProfileLoadingFinished extends ProfileState {
   final ResponseResult<PostForReturn> globalPosts;
-
-  ProfileLoadingFinished(this.globalPosts);
+  final Profile userInfo;
+  ProfileLoadingFinished(this.globalPosts, this.userInfo);
 }
 
 class Error extends ProfileState {

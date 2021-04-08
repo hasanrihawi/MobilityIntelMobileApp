@@ -62,9 +62,14 @@ var accountInfoHandler = Handler(
 });
 
 var postHandler = Handler(
-    handlerFunc: (BuildContext context, Map<String, List<String>> params) {
-  return Post();
-});
+  handlerFunc: (context, params) {
+    final userInfo = context.settings.arguments as Profile;
+
+    return Post(
+      userInfo: userInfo,
+    );
+  },
+);
 
 var businessProfileHandler = Handler(
     handlerFunc: (BuildContext context, Map<String, List<String>> params) {

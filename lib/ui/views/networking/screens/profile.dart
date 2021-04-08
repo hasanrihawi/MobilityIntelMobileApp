@@ -1,9 +1,11 @@
-import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
-import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
-import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
-import 'package:MobilityIntelMobileApp/models/userTopics.dart';
+import 'package:MobilityIntelMobileApp/models/_index.dart';
+import 'package:MobilityIntelMobileApp/models/response_result.dart';
+import 'package:MobilityIntelMobileApp/models/post.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/profile_bloc/profile_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/NewPostBox.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postCard.dart';
+import 'package:MobilityIntelMobileApp/utils/ui/ui_utils.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,6 +19,9 @@ class NetworkProfile extends StatefulWidget {
 class _ProfileState extends State<NetworkProfile> {
   ProfileBloc profileBloc;
 
+  Profile userInfo;
+  ResponseResult<PostForReturn> userPosts;
+
   @override
   void initState() {
     profileBloc = ProfileBloc();
@@ -27,6 +32,8 @@ class _ProfileState extends State<NetworkProfile> {
   @override
   void dispose() {
     super.dispose();
+    userInfo = null;
+    userPosts = null;
     profileBloc.close();
   }
 
@@ -36,7 +43,10 @@ class _ProfileState extends State<NetworkProfile> {
       create: (context) => profileBloc,
       child: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
-          if (state != null) {}
+          if (state is ProfileLoadingFinished) {
+            userInfo = state.userInfo;
+            userPosts = state.globalPosts;
+          }
         },
         builder: (context, state) => buildScaffold(context, state),
       ),
@@ -95,11 +105,11 @@ class _ProfileState extends State<NetworkProfile> {
 
                 buildActionBox(context, state),
 
-                profile(context),
+                profile(context, userInfo),
               ],
             ),
-            newPostWidget(context, state),
-            postsWidget(context, state)
+            NewPostBox(userInfo),
+            postsWidget(context, userPosts)
           ],
         ),
       ),
@@ -179,15 +189,16 @@ class MessagesCountWidget extends StatelessWidget {
   }
 }
 
-Widget postsWidget(BuildContext context, ProfileState state) {
-  if (state is ProfileLoadingFinished)
+Widget postsWidget(
+    BuildContext context, ResponseResult<PostForReturn> userPosts) {
+  if (userPosts != null)
     return ListView.builder(
       padding: EdgeInsets.zero,
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),
-      itemCount: state.globalPosts.result.length,
+      itemCount: userPosts.result.length,
       itemBuilder: (context, index) {
-        return PostCard(state.globalPosts.result[index]);
+        return PostCard(userPosts.result[index]);
       },
     );
   else
@@ -318,112 +329,6 @@ class PostCardLoading extends StatelessWidget {
   }
 }
 
-newPostWidget(BuildContext context, ProfileState state) {
-  return Stack(
-    children: [
-      Container(
-        padding: EdgeInsets.fromLTRB(5, 10, 5, 0),
-        child: Card(
-          clipBehavior: Clip.antiAlias,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(left: 15),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      padding: EdgeInsets.only(top: 10),
-                      child: Image.asset('assets/images/userPhoto.png'),
-                    ),
-                    Container(
-                      padding: EdgeInsets.fromLTRB(15, 0, 0, 0),
-                      width: MediaQuery.of(context).size.width / 1.4,
-                      child: TextField(
-                        keyboardType: TextInputType.multiline,
-                        decoration: InputDecoration(
-                          hintText: 'What\'s on your mind?',
-                        ),
-                        minLines: 2,
-                        maxLines: 7,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(left: 5),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          onPressed: () async {
-                            // _showPicker(context, FileType.image);
-                          },
-                          icon: Icon(
-                            CupertinoIcons.photo,
-                            color: Theme.of(context).accentColor,
-                          ),
-                          iconSize: 20.0,
-                        ),
-                        IconButton(
-                          onPressed: () async {
-                            // _showPicker(context, FileType.video);
-                          },
-                          icon: Icon(
-                            CupertinoIcons.video_camera,
-                            color: Theme.of(context).accentColor,
-                          ),
-                          iconSize: 32.0,
-                        ),
-                      ],
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(right: 20),
-                      child: ElevatedButton.icon(
-                        onPressed: () async {},
-                        icon: Icon(CupertinoIcons.paperplane_fill, size: 15),
-                        style: ButtonStyle(
-                          backgroundColor:
-                              MaterialStateProperty.resolveWith<Color>(
-                            (Set<MaterialState> states) {
-                              if (states.contains(MaterialState.pressed))
-                                return Theme.of(context).accentColor;
-                              return Theme.of(context)
-                                  .accentColor; // Use the component's default.
-                            },
-                          ),
-                        ),
-                        label: Text("Post"),
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              SizedBox(
-                height: 5,
-              )
-            ],
-          ),
-        ),
-      ),
-      GestureDetector(
-          onTap: () {
-            Application.router.navigateTo(context, Routes.post);
-          },
-          child: new Container(
-            width: MediaQuery.of(context).size.width,
-            height: 140,
-            color: Colors.transparent,
-          )),
-    ],
-  );
-}
-
 ///
 /// Triangle for appbar wave
 ///
@@ -444,45 +349,64 @@ Widget _triangle(double top, left) {
 ///
 /// Create profile widget
 ///
-Widget profile(BuildContext context) {
+Widget profile(BuildContext context, Profile userInfo) {
   return Padding(
-    padding: EdgeInsets.only(top: 50.0, left: 22.0),
+    padding: EdgeInsets.only(top: 40.0, left: 22.0),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: <Widget>[
-        Container(
-          height: 53.0,
-          width: 53.0,
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(100.0)),
-              border: Border.all(color: Colors.white, width: 2.0),
-              image: DecorationImage(
-                  image: AssetImage("assets/images/userPhoto.png"),
-                  fit: BoxFit.cover)),
-        ),
+        if (userInfo != null)
+          Container(
+            height: 75.0,
+            width: 75.0,
+            child: CachedNetworkImage(
+              imageUrl: userInfo.imageUrl ?? "",
+              imageBuilder: (context, imageProvider) => Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(100.0)),
+                  border: Border.all(color: Colors.white, width: 2.0),
+                  image: DecorationImage(
+                    image: imageProvider,
+                    fit: BoxFit.fill,
+                  ),
+                ),
+              ),
+              placeholder: (context, url) => CircularProgressIndicator(),
+              errorWidget: (context, url, error) => CircleAvatar(
+                foregroundColor: Theme.of(context).textSelectionColor,
+                backgroundColor: Theme.of(context).accentColor.withOpacity(0.4),
+                child: Text(userInfo.fullName),
+              ),
+            ),
+          )
+        else
+          CirculeLoading(75, 75),
         SizedBox(
           width: 15.0,
         ),
-        Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              "Hasan Rihawi",
-              style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 17.0,
-                  color: Theme.of(context).textSelectionColor),
-            ),
-            Text(
-              '@' + "Mobility",
-              style: TextStyle(
-                  fontWeight: FontWeight.w300,
-                  color: Theme.of(context).textSelectionColor),
-            )
-          ],
-        )
+        if (userInfo != null)
+          Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                userInfo.fullName,
+                style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 17.0,
+                    color: Theme.of(context).textSelectionColor),
+              ),
+              Text(
+                '@' + userInfo.businessName,
+                style: TextStyle(
+                    fontWeight: FontWeight.w300,
+                    color: Theme.of(context).textSelectionColor),
+              )
+            ],
+          )
+        else
+          TwoTextLinesLoading(),
       ],
     ),
   );

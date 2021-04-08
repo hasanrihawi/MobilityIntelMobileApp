@@ -6,7 +6,7 @@ export 'user.dart';
 export 'userForAdd.dart';
 export 'userForUpdate.dart';
 export 'InitialProfile.dart';
-export 'Profile.dart';
+export 'profile.dart';
 export 'post.dart';
 export 'topic.dart';
 export 'topicForAdd.dart';
