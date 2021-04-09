@@ -36,13 +36,14 @@ class _PostCardState extends State<PostCard> {
                 referenceId: "");
 
             widget.item.reactionLikeCount += 1;
-          } else if (state is PostCardLiked) {
+          } else if (state is PostCardUnliked) {
             if (state.referenceId != widget.item.referenceId) return;
 
             widget.item.currentUserReaction = null;
             widget.item.reactionLikeCount -= 1;
           } else if (state is PostCardLoading) {
             if (state.referenceId != widget.item.referenceId) return;
+
             loading = true;
           }
         },
