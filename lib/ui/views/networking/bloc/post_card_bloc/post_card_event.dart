@@ -8,11 +8,11 @@ abstract class PostCardEvent extends Equatable {
 }
 
 class LikePostCardEvent extends PostCardEvent {
-  final String postId;
-  LikePostCardEvent(this.postId);
+  final String referenceId;
+  LikePostCardEvent(this.referenceId);
 }
 
 class UnlikePostCardEvent extends PostCardEvent {
-  final String postId;
-  UnlikePostCardEvent(this.postId);
+  final String referenceId;
+  UnlikePostCardEvent(this.referenceId);
 }

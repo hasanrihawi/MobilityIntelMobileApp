@@ -5,6 +5,7 @@ import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/img-preview.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/networking_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postCard.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/searchBar/search_bar.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -22,11 +23,13 @@ class Networking extends StatefulWidget {
 class NetworkingWidgetState extends State<Networking> {
   bool loadCard = true;
   NetworkingBloc networkingBloc;
+  PostCardBloc postCardBloc;
   SearchBar searchBar;
 
   @override
   void initState() {
     networkingBloc = NetworkingBloc();
+    postCardBloc = PostCardBloc();
     networkingBloc.add(LoadScreenDataEvent());
     searchBar = new SearchBar(
         setState: setState,
@@ -44,8 +47,15 @@ class NetworkingWidgetState extends State<Networking> {
 
   Widget build(BuildContext context) {
     // timeDilation = 2.0;
-    return BlocProvider(
-      create: (context) => networkingBloc,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<NetworkingBloc>(
+          create: (context) => networkingBloc,
+        ),
+        BlocProvider<PostCardBloc>(
+          create: (context) => postCardBloc,
+        ),
+      ],
       child: BlocConsumer<NetworkingBloc, NetworkingState>(
         listener: (context, state) {
           if (state != null) {}

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
@@ -13,6 +14,18 @@ class PostCardBloc extends Bloc<PostCardEvent, PostCardState> {
   Stream<PostCardState> mapEventToState(
     PostCardEvent event,
   ) async* {
-    // TODO: implement mapEventToState
+    try {
+      if (event is LikePostCardEvent) {
+        yield PostCardLoading(event.referenceId);
+        RestApiService().likePost(event.referenceId);
+        yield PostCardLiked(event.referenceId);
+      } else if (event is UnlikePostCardEvent) {
+        yield PostCardLoading(event.referenceId);
+        RestApiService().unlikePost(event.referenceId);
+        yield PostCardUnliked(event.referenceId);
+      }
+    } catch (e) {
+      yield PostCardError();
+    }
   }
 }
