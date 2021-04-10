@@ -110,7 +110,7 @@ class _ProfileState extends State<NetworkProfile> {
                   360.0,
                 ),
 
-                buildActionBox(context, state),
+                buildActionBox(context, state, isSelfProfile),
 
                 profile(context, userSocialSummary),
               ],
@@ -123,7 +123,8 @@ class _ProfileState extends State<NetworkProfile> {
     );
   }
 
-  Padding buildActionBox(BuildContext context, ProfileState state) {
+  Padding buildActionBox(
+      BuildContext context, ProfileState state, bool isSelfProfile) {
     return Padding(
       padding: const EdgeInsets.only(
           left: 25.0, right: 25.0, top: 130.0, bottom: 0.0),
@@ -162,7 +163,7 @@ class _ProfileState extends State<NetworkProfile> {
                                       .withOpacity(0.5))))),
                   onPressed: () => null),
             if (state is ProfileLoadingFinished)
-              MessagesCountWidget()
+              if (isSelfProfile) MessagesCountWidget() else SendMessageWidget()
             else
               CircularInfoCardLoading(),
             if (state is ProfileLoadingFinished)
@@ -208,6 +209,41 @@ class MessagesCountWidget extends StatelessWidget {
           height: 7.0,
         ),
         Text("Messages",
+            style:
+                TextStyle(color: Colors.black87, fontWeight: FontWeight.w600))
+      ],
+    );
+  }
+}
+
+class SendMessageWidget extends StatelessWidget {
+  const SendMessageWidget({
+    Key key,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: <Widget>[
+        Container(
+          height: 47.0,
+          width: 47.0,
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(50.0)),
+              color: Color(0xFFFAF9FC)),
+          child: Center(
+            child: Icon(
+              Icons.message,
+              color: Theme.of(context).accentColor,
+            ),
+          ),
+        ),
+        SizedBox(
+          height: 7.0,
+        ),
+        Text("Message",
             style:
                 TextStyle(color: Colors.black87, fontWeight: FontWeight.w600))
       ],
