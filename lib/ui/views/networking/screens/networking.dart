@@ -1,8 +1,8 @@
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
 import 'package:MobilityIntelMobileApp/models/post.dart';
-import 'package:MobilityIntelMobileApp/models/profile.dart';
 import 'package:MobilityIntelMobileApp/models/response_result.dart';
+import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/networking_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/NewPostBox.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postCard.dart';
@@ -21,11 +21,8 @@ class NetworkingWidgetState extends State<Networking> {
   bool loadCard = true;
   NetworkingBloc networkingBloc;
   SearchBar searchBar;
-
-  Profile userInfo;
-
   ResponseResult<PostForReturn> globalPosts;
-
+  UserSocialSummary userInfo;
   @override
   void initState() {
     networkingBloc = NetworkingBloc();
@@ -114,7 +111,7 @@ Widget postsWidget(BuildContext context, NetworkingState state) {
       physics: NeverScrollableScrollPhysics(),
       itemCount: state.globalPosts.result.length,
       itemBuilder: (context, index) {
-        return PostCard(state.globalPosts.result[index]);
+        return PostCard(state.globalPosts.result[index], true);
       },
     );
   else

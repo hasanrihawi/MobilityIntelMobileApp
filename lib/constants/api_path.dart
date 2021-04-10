@@ -18,4 +18,6 @@ class ApiPath {
   static const String resources = "/resources";
   static const String likePost = "/Reactions/post/{postReferenceId}/like";
   static const String socialSummary = "/socialSummary";
+  static const String otherUserSocialSummary =
+      "/SocialSummary/user/{referenceId}";
 }

@@ -157,6 +157,17 @@ class RestApiService {
     return result;
   }
 
+  Future<UserSocialSummary> getOtherUserSocialSummury(
+      String userReferenceId) async {
+    final response = await _dio.get(ApiPath.otherUserSocialSummary
+        .replaceFirst("{referenceId}", userReferenceId));
+    UserSocialSummary result;
+    if (response.statusCode == HttpStatus.ok) {
+      result = UserSocialSummary.fromMap(response.data);
+    }
+    return result;
+  }
+
   Future resendCode() async {
     return await _dio.post(ApiPath.resendCode);
   }

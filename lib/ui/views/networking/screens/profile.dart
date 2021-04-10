@@ -5,6 +5,7 @@ import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/profile_bloc/profile_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/NewPostBox.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postCard.dart';
+import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/ui_utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
@@ -21,15 +22,12 @@ class NetworkProfile extends StatefulWidget {
 
 class _ProfileState extends State<NetworkProfile> {
   ProfileBloc profileBloc;
-  Profile userInfo;
   String userId;
   bool isSelfProfile = true;
   ResponseResult<PostForReturn> userPosts;
   UserSocialSummary userSocialSummary;
 
-  _ProfileState(this.userId) {
-    if (this.userId != null) isSelfProfile = false;
-  }
+  _ProfileState(this.userId);
 
   @override
   void initState() {
@@ -41,7 +39,6 @@ class _ProfileState extends State<NetworkProfile> {
   @override
   void dispose() {
     super.dispose();
-    userInfo = null;
     userPosts = null;
     profileBloc.close();
   }
@@ -53,8 +50,8 @@ class _ProfileState extends State<NetworkProfile> {
       child: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state is ProfileLoadingFinished) {
-            userInfo = state.userInfo;
             userPosts = state.globalPosts;
+            isSelfProfile = state.isSelfProfile;
             userSocialSummary = state.userSocialSummary;
           }
         },
@@ -115,10 +112,10 @@ class _ProfileState extends State<NetworkProfile> {
 
                 buildActionBox(context, state),
 
-                profile(context, userInfo),
+                profile(context, userSocialSummary),
               ],
             ),
-            NewPostBox(userInfo),
+            if (isSelfProfile) NewPostBox(userSocialSummary),
             postsWidget(context, userPosts)
           ],
         ),
@@ -227,7 +224,7 @@ Widget postsWidget(
       physics: NeverScrollableScrollPhysics(),
       itemCount: userPosts.result.length,
       itemBuilder: (context, index) {
-        return PostCard(userPosts.result[index]);
+        return PostCard(userPosts.result[index], false);
       },
     );
   else
@@ -378,7 +375,7 @@ Widget _triangle(double top, left) {
 ///
 /// Create profile widget
 ///
-Widget profile(BuildContext context, Profile userInfo) {
+Widget profile(BuildContext context, UserSocialSummary userInfo) {
   return Padding(
     padding: EdgeInsets.only(top: 40.0, left: 22.0),
     child: Row(
@@ -390,7 +387,7 @@ Widget profile(BuildContext context, Profile userInfo) {
             height: 75.0,
             width: 75.0,
             child: CachedNetworkImage(
-              imageUrl: userInfo.imageUrl ?? "",
+              imageUrl: userInfo.user.imageUrl ?? "",
               imageBuilder: (context, imageProvider) => Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.all(Radius.circular(100.0)),
@@ -405,7 +402,7 @@ Widget profile(BuildContext context, Profile userInfo) {
               errorWidget: (context, url, error) => CircleAvatar(
                 foregroundColor: Theme.of(context).textSelectionColor,
                 backgroundColor: Theme.of(context).accentColor.withOpacity(0.4),
-                child: Text(userInfo.fullName),
+                child: Text(userInfo.user.fullName),
               ),
             ),
           )
@@ -420,14 +417,14 @@ Widget profile(BuildContext context, Profile userInfo) {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(
-                userInfo.fullName,
+                userInfo.user.fullName,
                 style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 17.0,
                     color: Theme.of(context).textSelectionColor),
               ),
               Text(
-                '@' + userInfo.businessName,
+                '@' + userInfo.user.businessName,
                 style: TextStyle(
                     fontWeight: FontWeight.w300,
                     color: Theme.of(context).textSelectionColor),

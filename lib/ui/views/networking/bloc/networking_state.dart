@@ -13,7 +13,7 @@ class NetworkingLoading extends NetworkingState {}
 
 class NetworkingLoadingFinished extends NetworkingState {
   final ResponseResult<PostForReturn> globalPosts;
-  final Profile userInfo;
+  final UserSocialSummary userInfo;
   final List<BrandsDaily> brandsDailyList;
   // final List<UserTopics> userTopicsList;
   NetworkingLoadingFinished(

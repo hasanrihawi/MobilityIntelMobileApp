@@ -1,13 +1,13 @@
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
-import 'package:MobilityIntelMobileApp/models/profile.dart';
+import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/ui_utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class NewPostBox extends StatelessWidget {
-  final Profile userInfo;
+  final UserSocialSummary userInfo;
   NewPostBox(this.userInfo);
   @override
   Widget build(BuildContext context) {
@@ -32,7 +32,7 @@ class NewPostBox extends StatelessWidget {
                             height: 50.0,
                             width: 50.0,
                             child: CachedNetworkImage(
-                              imageUrl: userInfo.imageUrl ?? "",
+                              imageUrl: userInfo.user.imageUrl ?? "",
                               imageBuilder: (context, imageProvider) =>
                                   Container(
                                 decoration: BoxDecoration(
@@ -52,7 +52,7 @@ class NewPostBox extends StatelessWidget {
                                 backgroundColor: Theme.of(context)
                                     .accentColor
                                     .withOpacity(0.4),
-                                child: Text(userInfo.fullName),
+                                child: Text(userInfo.user.fullName),
                               ),
                             ),
                           ),

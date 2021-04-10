@@ -8,8 +8,9 @@ import 'package:timeago/timeago.dart' as timeago;
 
 class PostCard extends StatelessWidget {
   final PostForReturn item;
+  final bool isNavigationEnabled;
 
-  const PostCard(this.item);
+  const PostCard(this.item, this.isNavigationEnabled);
 
   @override
   Widget build(BuildContext context) {
@@ -23,38 +24,62 @@ class PostCard extends StatelessWidget {
               leading: Container(
                 width: 50,
                 height: 50,
-                child: CachedNetworkImage(
-                  imageUrl: item.user.imageUrl ?? "",
-                  imageBuilder: (context, imageProvider) => Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      image: DecorationImage(
-                        image: imageProvider,
-                        fit: BoxFit.fill,
+                child: GestureDetector(
+                  child: CachedNetworkImage(
+                    imageUrl: item.user.imageUrl ?? "",
+                    imageBuilder: (context, imageProvider) => Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        image: DecorationImage(
+                          image: imageProvider,
+                          fit: BoxFit.fill,
+                        ),
                       ),
                     ),
+                    placeholder: (context, url) => CircularProgressIndicator(),
+                    errorWidget: (context, url, error) => CircleAvatar(
+                      foregroundColor: Theme.of(context).textSelectionColor,
+                      backgroundColor:
+                          Theme.of(context).accentColor.withOpacity(0.4),
+                      child: Text(item.user.fullName[0]),
+                    ),
                   ),
-                  placeholder: (context, url) => CircularProgressIndicator(),
-                  errorWidget: (context, url, error) => CircleAvatar(
-                    foregroundColor: Theme.of(context).textSelectionColor,
-                    backgroundColor:
-                        Theme.of(context).accentColor.withOpacity(0.4),
-                    child: Text(item.user.fullName[0]),
-                  ),
+                  onTap: () async {
+                    if (!isNavigationEnabled) return;
+                    await Application.router.navigateTo(
+                      context,
+                      Routes.networkingProfile,
+                      routeSettings: RouteSettings(
+                        arguments: item.user.referenceId,
+                      ),
+                    );
+                  },
                 ),
               ),
               title: Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: 140),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        item.user.fullName,
-                        style: TextStyle(fontWeight: FontWeight.w900),
+                  GestureDetector(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: 140),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          item.user.fullName,
+                          style: TextStyle(fontWeight: FontWeight.w900),
+                        ),
                       ),
                     ),
+                    onTap: () async {
+                      if (!isNavigationEnabled) return;
+                      await Application.router.navigateTo(
+                        context,
+                        Routes.networkingProfile,
+                        routeSettings: RouteSettings(
+                          arguments: item.user.referenceId,
+                        ),
+                      );
+                    },
                   ),
                   SizedBox(
                     width: 2,

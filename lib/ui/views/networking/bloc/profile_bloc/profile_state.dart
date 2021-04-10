@@ -13,10 +13,10 @@ class ProfileLoading extends ProfileState {}
 
 class ProfileLoadingFinished extends ProfileState {
   final ResponseResult<PostForReturn> globalPosts;
-  final Profile userInfo;
   final UserSocialSummary userSocialSummary;
+  final bool isSelfProfile;
   ProfileLoadingFinished(
-      this.globalPosts, this.userInfo, this.userSocialSummary);
+      this.globalPosts, this.userSocialSummary, this.isSelfProfile);
 }
 
 class Error extends ProfileState {

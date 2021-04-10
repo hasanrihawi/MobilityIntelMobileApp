@@ -24,19 +24,23 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
       try {
         if (event.userId == null) {
-          var globalPosts = await new RestApiService()
-              .getGlobalPosts(SearchCriteria(take: 100, skip: 0));
-          var userInfo = await UserService().getUser();
+          var myUserInfo = await UserService().getUser();
+          var globalPosts = await new RestApiService().getGlobalPosts(
+              SearchCriteria(
+                  take: 100, skip: 0, userReferenceId: myUserInfo.referenceId));
           var userSocialSummury = await RestApiService().getUserSocialSummury();
-          yield ProfileLoadingFinished(
-              globalPosts, userInfo, userSocialSummury);
+          yield ProfileLoadingFinished(globalPosts, userSocialSummury, true);
         } else {
-          var globalPosts = await new RestApiService()
-              .getGlobalPosts(SearchCriteria(take: 100, skip: 0));
-          var userInfo = await UserService().getUser();
-          var userSocialSummury = await RestApiService().getUserSocialSummury();
+          var globalPosts = await new RestApiService().getGlobalPosts(
+              SearchCriteria(
+                  take: 100, skip: 0, userReferenceId: event.userId));
+          var userSocialSummury =
+              await RestApiService().getOtherUserSocialSummury(event.userId);
+          var myUserInfo = await UserService().getUser();
+          bool isSelfProfile = true;
+          if (myUserInfo.referenceId != event.userId) isSelfProfile = false;
           yield ProfileLoadingFinished(
-              globalPosts, userInfo, userSocialSummury);
+              globalPosts, userSocialSummury, isSelfProfile);
         }
       } on Exception catch (ex) {
         yield Error(ErrorConstants.defaultError);

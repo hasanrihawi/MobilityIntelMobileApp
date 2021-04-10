@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
+import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/mention_bloc/mention_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_bloc/post_bloc.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/ui_utils.dart';
@@ -14,7 +15,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:video_thumbnail/video_thumbnail.dart';
 
 class Post extends StatefulWidget {
-  final Profile userInfo;
+  final UserSocialSummary userInfo;
 
   const Post({Key key, this.userInfo}) : super(key: key);
 
@@ -26,7 +27,7 @@ class Post extends StatefulWidget {
 
 class PostState extends State<Post> {
   GlobalKey<FlutterMentionsState> key = GlobalKey<FlutterMentionsState>();
-  final Profile userInfo;
+  final UserSocialSummary userInfo;
 
   PostState(this.userInfo);
   @override
@@ -114,7 +115,7 @@ class PostState extends State<Post> {
                                   height: 50.0,
                                   width: 50.0,
                                   child: CachedNetworkImage(
-                                    imageUrl: userInfo.imageUrl ?? "",
+                                    imageUrl: userInfo.user.imageUrl ?? "",
                                     imageBuilder: (context, imageProvider) =>
                                         Container(
                                       decoration: BoxDecoration(
@@ -134,7 +135,7 @@ class PostState extends State<Post> {
                                       backgroundColor: Theme.of(context)
                                           .accentColor
                                           .withOpacity(0.4),
-                                      child: Text(userInfo.fullName),
+                                      child: Text(userInfo.user.fullName),
                                     ),
                                   ),
                                 ),
@@ -149,7 +150,7 @@ class PostState extends State<Post> {
                               child: Row(
                                 children: [
                                   Text(
-                                    userInfo.fullName,
+                                    userInfo.user.fullName,
                                     style:
                                         TextStyle(fontWeight: FontWeight.w900),
                                   ),
@@ -157,7 +158,7 @@ class PostState extends State<Post> {
                                     width: 5,
                                   ),
                                   Text(
-                                    '@' + userInfo.businessName,
+                                    '@' + userInfo.user.businessName,
                                     style: TextStyle(fontSize: 11),
                                   ),
                                 ],

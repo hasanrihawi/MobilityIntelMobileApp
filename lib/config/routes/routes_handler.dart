@@ -1,4 +1,5 @@
 import 'package:MobilityIntelMobileApp/models/_index.dart';
+import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/ui/core/account_info/screens/account_info_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/complete_registration/screens/complete_registration_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/forget_password.dart';
@@ -63,7 +64,7 @@ var accountInfoHandler = Handler(
 
 var postHandler = Handler(
   handlerFunc: (context, params) {
-    final userInfo = context.settings.arguments as Profile;
+    final userInfo = context.settings.arguments as UserSocialSummary;
 
     return Post(
       userInfo: userInfo,
