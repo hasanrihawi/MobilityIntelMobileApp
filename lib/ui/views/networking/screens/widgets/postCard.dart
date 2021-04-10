@@ -1,19 +1,56 @@
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
-class PostCard extends StatelessWidget {
+class PostCard extends StatefulWidget {
   final PostForReturn item;
   final bool isNavigationEnabled;
 
   const PostCard(this.item, this.isNavigationEnabled);
 
   @override
+  _PostCardState createState() => _PostCardState();
+}
+
+class _PostCardState extends State<PostCard> {
+  bool loading = false;
+
+  @override
   Widget build(BuildContext context) {
+    return BlocConsumer<PostCardBloc, PostCardState>(
+        listener: (context, state) {
+          loading = false;
+
+          if (state is PostCardLiked) {
+            if (state.referenceId != widget.item.referenceId) return;
+
+            widget.item.currentUserReaction = CurrentUserReaction(
+                createdDate: DateTime.now(),
+                reactionType: "Like",
+                referenceId: "");
+
+            widget.item.reactionLikeCount += 1;
+          } else if (state is PostCardUnliked) {
+            if (state.referenceId != widget.item.referenceId) return;
+
+            widget.item.currentUserReaction = null;
+            widget.item.reactionLikeCount -= 1;
+          } else if (state is PostCardLoading) {
+            if (state.referenceId != widget.item.referenceId) return;
+
+            loading = true;
+          }
+        },
+        builder: (context, state) => _buildBody(context));
+  }
+
+  Container _buildBody(BuildContext context) {
     return Container(
       padding: EdgeInsets.fromLTRB(5, 5, 5, 0),
       child: Card(
@@ -26,7 +63,7 @@ class PostCard extends StatelessWidget {
                 height: 50,
                 child: GestureDetector(
                   child: CachedNetworkImage(
-                    imageUrl: item.user.imageUrl ?? "",
+                    imageUrl: widget.item.user.imageUrl ?? "",
                     imageBuilder: (context, imageProvider) => Container(
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
@@ -41,16 +78,16 @@ class PostCard extends StatelessWidget {
                       foregroundColor: Theme.of(context).textSelectionColor,
                       backgroundColor:
                           Theme.of(context).accentColor.withOpacity(0.4),
-                      child: Text(item.user.fullName[0]),
+                      child: Text(widget.item.user.fullName[0]),
                     ),
                   ),
                   onTap: () async {
-                    if (!isNavigationEnabled) return;
+                    if (!widget.isNavigationEnabled) return;
                     await Application.router.navigateTo(
                       context,
                       Routes.networkingProfile,
                       routeSettings: RouteSettings(
-                        arguments: item.user.referenceId,
+                        arguments: widget.item.user.referenceId,
                       ),
                     );
                   },
@@ -65,18 +102,18 @@ class PostCard extends StatelessWidget {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          item.user.fullName,
+                          widget.item.user.fullName,
                           style: TextStyle(fontWeight: FontWeight.w900),
                         ),
                       ),
                     ),
                     onTap: () async {
-                      if (!isNavigationEnabled) return;
+                      if (!widget.isNavigationEnabled) return;
                       await Application.router.navigateTo(
                         context,
                         Routes.networkingProfile,
                         routeSettings: RouteSettings(
-                          arguments: item.user.referenceId,
+                          arguments: widget.item.user.referenceId,
                         ),
                       );
                     },
@@ -89,7 +126,7 @@ class PostCard extends StatelessWidget {
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
-                        '@' + item.user?.businessName ?? "",
+                        '@' + widget.item.user?.businessName ?? "",
                         style: TextStyle(fontSize: 11),
                       ),
                     ),
@@ -111,31 +148,31 @@ class PostCard extends StatelessWidget {
                 ],
               ),
               subtitle: Text(
-                timeago.format(item.createdDate.toLocal()),
+                timeago.format(widget.item.createdDate.toLocal()),
               ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(15, 5, 15, 5),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Text(item.description,
+                child: Text(widget.item.description,
                     textAlign: TextAlign.left,
                     style:
                         TextStyle(fontSize: 14, fontWeight: FontWeight.w100)),
               ),
             ),
-            if (item.attachments.length > 0 &&
-                item.attachments[0].type == FileType.image)
+            if (widget.item.attachments.length > 0 &&
+                widget.item.attachments[0].type == FileType.image)
               Container(
                   padding: EdgeInsets.fromLTRB(15, 5, 15, 5),
                   child: GestureDetector(
                       child: Hero(
-                        tag: item.referenceId,
+                        tag: widget.item.referenceId,
                         child: Image.network(
-                          item.attachments == null ||
-                                  item.attachments.length == 0
+                          widget.item.attachments == null ||
+                                  widget.item.attachments.length == 0
                               ? ""
-                              : item.attachments[0].thumbUrl,
+                              : widget.item.attachments[0].thumbUrl,
                           fit: BoxFit.fitHeight,
                         ),
                       ),
@@ -144,12 +181,12 @@ class PostCard extends StatelessWidget {
                           context,
                           Routes.imagePreview,
                           routeSettings: RouteSettings(
-                            arguments: item,
+                            arguments: widget.item,
                           ),
                         );
                       })),
-            if (item.attachments.length > 0 &&
-                item.attachments[0].type == FileType.video)
+            if (widget.item.attachments.length > 0 &&
+                widget.item.attachments[0].type == FileType.video)
               Container(
                 padding: EdgeInsets.fromLTRB(15, 10, 15, 10),
                 width: 300,
@@ -157,10 +194,10 @@ class PostCard extends StatelessWidget {
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
-                        Image.network(item.attachments == null ||
-                                item.attachments.length == 0
+                        Image.network(widget.item.attachments == null ||
+                                widget.item.attachments.length == 0
                             ? ""
-                            : item.attachments[0].thumbUrl),
+                            : widget.item.attachments[0].thumbUrl),
                         Icon(
                           CupertinoIcons.play_circle,
                           color: Theme.of(context).textSelectionColor,
@@ -173,7 +210,7 @@ class PostCard extends StatelessWidget {
                         context,
                         Routes.videoPreview,
                         routeSettings: RouteSettings(
-                          arguments: item,
+                          arguments: widget.item,
                         ),
                       );
                     }),
@@ -192,7 +229,7 @@ class PostCard extends StatelessWidget {
                         ),
                         iconSize: 20.0,
                       ),
-                      Text(item.comments.length.toString(),
+                      Text(widget.item.comments.length.toString(),
                           style: TextStyle(
                             color: Theme.of(context).textSelectionColor,
                           )),
@@ -204,14 +241,16 @@ class PostCard extends StatelessWidget {
                   Row(
                     children: [
                       IconButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          _heartPressed(context);
+                        },
                         icon: Icon(
-                          CupertinoIcons.heart,
+                          _icon(),
                           color: Theme.of(context).textSelectionColor,
                         ),
                         iconSize: 20.0,
                       ),
-                      Text('1',
+                      Text(widget.item.reactionLikeCount.toString(),
                           style: TextStyle(
                             color: Theme.of(context).textSelectionColor,
                           )),
@@ -227,5 +266,27 @@ class PostCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  _heartPressed(BuildContext context) {
+    final bloc = BlocProvider.of<PostCardBloc>(context);
+    PostCardEvent event;
+
+    if (!widget.item.isCurrentUserLike) {
+      event = LikePostCardEvent(widget.item.referenceId);
+    } else {
+      event = UnlikePostCardEvent(widget.item.referenceId);
+    }
+
+    bloc.add(event);
+  }
+
+  IconData _icon() {
+    if (loading) {
+      return CupertinoIcons.smallcircle_circle_fill;
+    } else
+      return widget.item.isCurrentUserLike
+          ? CupertinoIcons.heart_fill
+          : CupertinoIcons.heart;
   }
 }

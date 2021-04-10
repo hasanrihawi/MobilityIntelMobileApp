@@ -5,6 +5,7 @@ import 'package:MobilityIntelMobileApp/models/response_result.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/networking_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/NewPostBox.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postCard.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/searchBar/search_bar.dart';
 import 'package:flutter/cupertino.dart';
@@ -20,12 +21,14 @@ class Networking extends StatefulWidget {
 class NetworkingWidgetState extends State<Networking> {
   bool loadCard = true;
   NetworkingBloc networkingBloc;
+  PostCardBloc postCardBloc;
   SearchBar searchBar;
   ResponseResult<PostForReturn> globalPosts;
   UserSocialSummary userInfo;
   @override
   void initState() {
     networkingBloc = NetworkingBloc();
+    postCardBloc = PostCardBloc();
     networkingBloc.add(LoadScreenDataEvent());
     searchBar = new SearchBar(
         setState: setState,
@@ -43,8 +46,15 @@ class NetworkingWidgetState extends State<Networking> {
 
   Widget build(BuildContext context) {
     // timeDilation = 2.0;
-    return BlocProvider(
-      create: (context) => networkingBloc,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<NetworkingBloc>(
+          create: (context) => networkingBloc,
+        ),
+        BlocProvider<PostCardBloc>(
+          create: (context) => postCardBloc,
+        ),
+      ],
       child: BlocConsumer<NetworkingBloc, NetworkingState>(
         listener: (context, state) {
           if (state is NetworkingLoadingFinished) {

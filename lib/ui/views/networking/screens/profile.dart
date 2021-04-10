@@ -2,10 +2,10 @@ import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/response_result.dart';
 import 'package:MobilityIntelMobileApp/models/post.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/profile_bloc/profile_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/NewPostBox.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postCard.dart';
-import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/ui_utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
@@ -22,6 +22,7 @@ class NetworkProfile extends StatefulWidget {
 
 class _ProfileState extends State<NetworkProfile> {
   ProfileBloc profileBloc;
+  PostCardBloc postCardBloc;
   String userId;
   bool isSelfProfile = true;
   ResponseResult<PostForReturn> userPosts;
@@ -32,6 +33,7 @@ class _ProfileState extends State<NetworkProfile> {
   @override
   void initState() {
     profileBloc = ProfileBloc();
+    postCardBloc = PostCardBloc();
     profileBloc.add(LoadScreenDataEvent(userId));
     super.initState();
   }
@@ -45,8 +47,15 @@ class _ProfileState extends State<NetworkProfile> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => profileBloc,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<ProfileBloc>(
+          create: (context) => profileBloc,
+        ),
+        BlocProvider<PostCardBloc>(
+          create: (context) => postCardBloc,
+        ),
+      ],
       child: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
           if (state is ProfileLoadingFinished) {

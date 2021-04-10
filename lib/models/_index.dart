@@ -13,3 +13,4 @@ export 'topicForAdd.dart';
 export 'postForAdd.dart';
 export 'searchCriteria.dart';
 export 'attachmentForAdd.dart';
+export 'currentUserReaction.dart';
