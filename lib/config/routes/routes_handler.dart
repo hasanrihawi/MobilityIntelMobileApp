@@ -100,7 +100,8 @@ var videoPreviewHandler = Handler(
   },
 );
 
-var networkingProfileHandler = Handler(
-    handlerFunc: (BuildContext context, Map<String, List<String>> params) {
-  return NetworkProfile();
+var networkingProfileHandler = Handler(handlerFunc: (context, params) {
+  final userId = context.settings.arguments as String;
+
+  return NetworkProfile(userId);
 });

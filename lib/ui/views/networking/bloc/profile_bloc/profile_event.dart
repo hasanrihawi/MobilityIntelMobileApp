@@ -8,5 +8,7 @@ abstract class ProfileEvent extends Equatable {
 }
 
 class LoadScreenDataEvent extends ProfileEvent {
-  LoadScreenDataEvent();
+  final String userId;
+
+  LoadScreenDataEvent(this.userId);
 }

@@ -5,11 +5,9 @@ import 'dart:io';
 import 'package:MobilityIntelMobileApp/constants/api_path.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
+import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/models/userTopics.dart';
-import 'package:dio/adapter.dart';
-
 import 'package:dio/dio.dart';
-
 import 'interceptors_wrapper.dart';
 
 class RestApiService {
@@ -150,6 +148,15 @@ class RestApiService {
     return result;
   }
 
+  Future<UserSocialSummary> getUserSocialSummury() async {
+    final response = await _dio.get(ApiPath.socialSummary);
+    UserSocialSummary result;
+    if (response.statusCode == HttpStatus.ok) {
+      result = UserSocialSummary.fromMap(response.data);
+    }
+    return result;
+  }
+
   Future resendCode() async {
     return await _dio.post(ApiPath.resendCode);
   }
@@ -213,12 +220,12 @@ class RestApiService {
 
   Future likePost(String postId) async {
     return await _dio
-        .post(ApiPath.LikePost.replaceFirst("{postReferenceId}", postId));
+        .post(ApiPath.likePost.replaceFirst("{postReferenceId}", postId));
   }
 
   Future unlikePost(String postId) async {
     return await _dio
-        .delete(ApiPath.LikePost.replaceFirst("{postReferenceId}", postId));
+        .delete(ApiPath.likePost.replaceFirst("{postReferenceId}", postId));
   }
 
   ResponseResult<T> _convertToModel<T>(

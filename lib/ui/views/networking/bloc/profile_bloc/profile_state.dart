@@ -14,7 +14,9 @@ class ProfileLoading extends ProfileState {}
 class ProfileLoadingFinished extends ProfileState {
   final ResponseResult<PostForReturn> globalPosts;
   final Profile userInfo;
-  ProfileLoadingFinished(this.globalPosts, this.userInfo);
+  final UserSocialSummary userSocialSummary;
+  ProfileLoadingFinished(
+      this.globalPosts, this.userInfo, this.userSocialSummary);
 }
 
 class Error extends ProfileState {

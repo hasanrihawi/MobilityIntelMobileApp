@@ -1,5 +1,3 @@
-import 'package:MobilityIntelMobileApp/models/business.dart';
-
 class User {
   final int id;
   final String referenceId;

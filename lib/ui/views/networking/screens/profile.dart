@@ -1,6 +1,7 @@
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/response_result.dart';
 import 'package:MobilityIntelMobileApp/models/post.dart';
+import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/profile_bloc/profile_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/NewPostBox.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postCard.dart';
@@ -12,20 +13,28 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shimmer/shimmer.dart';
 
 class NetworkProfile extends StatefulWidget {
+  final String userId;
+  NetworkProfile(this.userId);
   @override
-  _ProfileState createState() => _ProfileState();
+  _ProfileState createState() => _ProfileState(userId);
 }
 
 class _ProfileState extends State<NetworkProfile> {
   ProfileBloc profileBloc;
-
   Profile userInfo;
+  String userId;
+  bool isSelfProfile = true;
   ResponseResult<PostForReturn> userPosts;
+  UserSocialSummary userSocialSummary;
+
+  _ProfileState(this.userId) {
+    if (this.userId != null) isSelfProfile = false;
+  }
 
   @override
   void initState() {
     profileBloc = ProfileBloc();
-    profileBloc.add(LoadScreenDataEvent());
+    profileBloc.add(LoadScreenDataEvent(userId));
     super.initState();
   }
 
@@ -46,6 +55,7 @@ class _ProfileState extends State<NetworkProfile> {
           if (state is ProfileLoadingFinished) {
             userInfo = state.userInfo;
             userPosts = state.globalPosts;
+            userSocialSummary = state.userSocialSummary;
           }
         },
         builder: (context, state) => buildScaffold(context, state),
@@ -135,16 +145,35 @@ class _ProfileState extends State<NetworkProfile> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: <Widget>[
+            if (!isSelfProfile)
+              ElevatedButton(
+                  child: Text("Follow",
+                      style: TextStyle(
+                          fontSize: 14,
+                          color: Theme.of(context).textSelectionHandleColor)),
+                  style: ButtonStyle(
+                      foregroundColor:
+                          MaterialStateProperty.all<Color>(Colors.white),
+                      backgroundColor:
+                          MaterialStateProperty.all<Color>(Color(0xFFFAF9FC)),
+                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                          RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(25),
+                              side: BorderSide(
+                                  color: Theme.of(context)
+                                      .accentColor
+                                      .withOpacity(0.5))))),
+                  onPressed: () => null),
             if (state is ProfileLoadingFinished)
               MessagesCountWidget()
             else
               CircularInfoCardLoading(),
             if (state is ProfileLoadingFinished)
-              CircularInfoCard("Following", 428)
+              CircularInfoCard("Following", userSocialSummary.followingCount)
             else
               CircularInfoCardLoading(),
             if (state is ProfileLoadingFinished)
-              CircularInfoCard("Followers", 784)
+              CircularInfoCard("Followers", userSocialSummary.followersCount)
             else
               CircularInfoCardLoading(),
           ],

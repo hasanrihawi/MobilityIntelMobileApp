@@ -245,7 +245,7 @@ class PostCardLoading extends StatelessWidget {
 }
 
 Widget marketRatioWidget(BuildContext context, NetworkingState state) {
-  if (state is NetworkingLoadingFinished)
+  if (state is NetworkingLoadingFinished) if (state.brandsDailyList.length > 0)
     return ConstrainedBox(
         constraints: BoxConstraints(maxHeight: 80),
         child: GridView.count(
@@ -261,6 +261,35 @@ Widget marketRatioWidget(BuildContext context, NetworkingState state) {
               state.brandsDailyList.length,
               (index) => RatioCard(state.brandsDailyList[index]),
             )));
+  else
+    return Stack(
+      children: [
+        ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: 80),
+          child: GridView.count(
+              shrinkWrap: true,
+              scrollDirection: Axis.horizontal,
+              padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 0.0),
+              crossAxisSpacing: 12.0,
+              mainAxisSpacing: 12.0,
+              childAspectRatio: 0.5,
+              crossAxisCount: 1,
+              primary: false,
+              children: List.generate(
+                4,
+                (index) => CardLoading(),
+              )),
+        ),
+        Positioned.fill(
+          child: Align(
+              alignment: Alignment.center,
+              child: Text(
+                "ops, no data to display currently!",
+                style: TextStyle(fontSize: 18),
+              )),
+        ),
+      ],
+    );
   else
     return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: 80),

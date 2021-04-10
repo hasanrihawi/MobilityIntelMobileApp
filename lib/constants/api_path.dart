@@ -16,5 +16,6 @@ class ApiPath {
   static const String brands_Daily = "/BrandsDaily";
   static const String posts = "/Posts";
   static const String resources = "/resources";
-  static const String LikePost = "/Reactions/post/{postReferenceId}/like";
+  static const String likePost = "/Reactions/post/{postReferenceId}/like";
+  static const String socialSummary = "/socialSummary";
 }

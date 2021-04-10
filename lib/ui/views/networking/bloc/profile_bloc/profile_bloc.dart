@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/post.dart';
+import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
 import 'package:bloc/bloc.dart';
@@ -22,10 +23,21 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       yield ProfileLoading();
 
       try {
-        var globalPosts = await new RestApiService()
-            .getGlobalPosts(SearchCriteria(take: 100, skip: 0));
-        var userInfo = await UserService().getUser();
-        yield ProfileLoadingFinished(globalPosts, userInfo);
+        if (event.userId == null) {
+          var globalPosts = await new RestApiService()
+              .getGlobalPosts(SearchCriteria(take: 100, skip: 0));
+          var userInfo = await UserService().getUser();
+          var userSocialSummury = await RestApiService().getUserSocialSummury();
+          yield ProfileLoadingFinished(
+              globalPosts, userInfo, userSocialSummury);
+        } else {
+          var globalPosts = await new RestApiService()
+              .getGlobalPosts(SearchCriteria(take: 100, skip: 0));
+          var userInfo = await UserService().getUser();
+          var userSocialSummury = await RestApiService().getUserSocialSummury();
+          yield ProfileLoadingFinished(
+              globalPosts, userInfo, userSocialSummury);
+        }
       } on Exception catch (ex) {
         yield Error(ErrorConstants.defaultError);
         return;
