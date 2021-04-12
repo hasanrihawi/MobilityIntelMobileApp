@@ -19,6 +19,8 @@ class ProfileLoadingFinished extends ProfileState {
       this.globalPosts, this.userSocialSummary, this.isSelfProfile);
 }
 
+class FollowingUserFinished extends ProfileState {}
+
 class Error extends ProfileState {
   final String errorMessage;
 

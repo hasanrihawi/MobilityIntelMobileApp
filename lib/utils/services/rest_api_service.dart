@@ -252,4 +252,9 @@ class RestApiService {
     }
     return finalResult;
   }
+
+  Future followUser(String userId) async {
+    return await _dio
+        .post(ApiPath.userFollowing.replaceFirst("{referenceId}", userId));
+  }
 }

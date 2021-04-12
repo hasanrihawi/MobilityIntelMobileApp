@@ -170,7 +170,8 @@ class _ProfileState extends State<NetworkProfile> {
                                   color: Theme.of(context)
                                       .accentColor
                                       .withOpacity(0.5))))),
-                  onPressed: () => null),
+                  onPressed: () =>
+                      {profileBloc.add(FollowUserDataEvent(userId))}),
             if (state is ProfileLoadingFinished)
               if (isSelfProfile) MessagesCountWidget() else SendMessageWidget()
             else

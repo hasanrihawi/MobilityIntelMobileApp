@@ -20,4 +20,6 @@ class ApiPath {
   static const String socialSummary = "/socialSummary";
   static const String otherUserSocialSummary =
       "/SocialSummary/user/{referenceId}";
+  static const String userFollowing =
+      "/userFollowing?referenceId={referenceId}";
 }

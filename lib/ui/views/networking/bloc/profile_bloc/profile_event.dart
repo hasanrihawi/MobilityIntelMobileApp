@@ -12,3 +12,9 @@ class LoadScreenDataEvent extends ProfileEvent {
 
   LoadScreenDataEvent(this.userId);
 }
+
+class FollowUserDataEvent extends ProfileEvent {
+  final String userId;
+
+  FollowUserDataEvent(this.userId);
+}

@@ -46,6 +46,13 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         yield Error(ErrorConstants.defaultError);
         return;
       }
+    } else if (event is FollowUserDataEvent) {
+      try {
+        await RestApiService().followUser(event.userId);
+        // yield FollowingUserFinished();
+      } catch (e) {
+        yield Error(ErrorConstants.defaultError);
+      }
     }
   }
 }
