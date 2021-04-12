@@ -4,6 +4,7 @@ import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:timeago/timeago.dart' as timeago;
@@ -155,10 +156,40 @@ class _PostCardState extends State<PostCard> {
               padding: const EdgeInsets.fromLTRB(15, 5, 15, 5),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Text(widget.item.description,
-                    textAlign: TextAlign.left,
-                    style:
-                        TextStyle(fontSize: 14, fontWeight: FontWeight.w100)),
+                child: Text.rich(
+                  TextSpan(
+                      text: '',
+                      children: widget.item.description.split(' ').map((w) {
+                        return w.startsWith('@') && w.length > 1
+                            ? TextSpan(
+                                text: ' ' + w,
+                                style: TextStyle(
+                                    color: Colors.blue,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w100),
+                                recognizer: new TapGestureRecognizer()
+                                  ..onTap = () async {
+                                    if (!widget.isNavigationEnabled) return;
+                                    await Application.router.navigateTo(
+                                      context,
+                                      Routes.networkingProfile,
+                                      routeSettings: RouteSettings(
+                                        arguments: widget.item.user.referenceId,
+                                      ),
+                                    );
+                                  },
+                              )
+                            : TextSpan(
+                                text: ' ' + w,
+                                style: TextStyle(
+                                    fontSize: 14, fontWeight: FontWeight.w100));
+                      }).toList()),
+                ),
+
+                // Text(widget.item.description,
+                //     textAlign: TextAlign.left,
+                //     style:
+                //         TextStyle(fontSize: 14, fontWeight: FontWeight.w100)),
               ),
             ),
             if (widget.item.attachments.length > 0 &&
@@ -289,4 +320,6 @@ class _PostCardState extends State<PostCard> {
           ? CupertinoIcons.heart_fill
           : CupertinoIcons.heart;
   }
+
+  showProfile(String w) {}
 }

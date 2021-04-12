@@ -20,7 +20,7 @@ class AuthService {
   Future<Map<String, dynamic>> getUserDetails(String accessToken) async {
     final url = AuthConstants.userInfoUrl;
     final response = await http.get(
-      url,
+      Uri.parse(url),
       headers: {'Authorization': 'Bearer $accessToken'},
     );
 
