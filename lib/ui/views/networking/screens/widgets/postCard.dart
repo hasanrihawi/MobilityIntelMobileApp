@@ -160,36 +160,51 @@ class _PostCardState extends State<PostCard> {
                   TextSpan(
                       text: '',
                       children: widget.item.description.split(' ').map((w) {
-                        return w.startsWith('@') && w.length > 1
-                            ? TextSpan(
-                                text: ' ' + w,
-                                style: TextStyle(
-                                    color: Colors.blue,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w100),
-                                recognizer: new TapGestureRecognizer()
-                                  ..onTap = () async {
-                                    if (!widget.isNavigationEnabled) return;
-                                    await Application.router.navigateTo(
-                                      context,
-                                      Routes.networkingProfile,
-                                      routeSettings: RouteSettings(
-                                        arguments: widget.item.user.referenceId,
-                                      ),
-                                    );
-                                  },
-                              )
-                            : TextSpan(
-                                text: ' ' + w,
-                                style: TextStyle(
-                                    fontSize: 14, fontWeight: FontWeight.w100));
+                        if (w.trim().startsWith('@') && w.length > 1) {
+                          return TextSpan(
+                            text: ' ' + w,
+                            style: TextStyle(
+                                color: Colors.blue,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w100),
+                            recognizer: new TapGestureRecognizer()
+                              ..onTap = () async {
+                                if (!widget.isNavigationEnabled) return;
+                                await Application.router.navigateTo(
+                                  context,
+                                  Routes.networkingProfile,
+                                  routeSettings: RouteSettings(
+                                    arguments: widget.item.user.referenceId,
+                                  ),
+                                );
+                              },
+                          );
+                        } else if (w.trim().startsWith('#') && w.length > 1) {
+                          return TextSpan(
+                            text: ' ' + w,
+                            style: TextStyle(
+                                color: Colors.blue,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w100),
+                            recognizer: new TapGestureRecognizer()
+                              ..onTap = () async {
+                                if (!widget.isNavigationEnabled) return;
+                                // await Application.router.navigateTo(
+                                //   context,
+                                //   Routes.networkingProfile,
+                                //   routeSettings: RouteSettings(
+                                //     arguments: widget.item.user.referenceId,
+                                //   ),
+                                // );
+                              },
+                          );
+                        } else
+                          return TextSpan(
+                              text: ' ' + w,
+                              style: TextStyle(
+                                  fontSize: 14, fontWeight: FontWeight.w100));
                       }).toList()),
                 ),
-
-                // Text(widget.item.description,
-                //     textAlign: TextAlign.left,
-                //     style:
-                //         TextStyle(fontSize: 14, fontWeight: FontWeight.w100)),
               ),
             ),
             if (widget.item.attachments.length > 0 &&
