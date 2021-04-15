@@ -1,4 +1,5 @@
 import 'package:MobilityIntelMobileApp/models/_index.dart';
+import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/ui/core/account_info/screens/account_info_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/complete_registration/screens/complete_registration_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/forget_password.dart';
@@ -12,6 +13,7 @@ import 'package:MobilityIntelMobileApp/ui/shared/widgets/img-preview.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/video-preview/video-preview.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/post.dart';
 import 'package:MobilityIntelMobileApp/ui/views/business_profile/screens/business_profile_screen.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/screens/profile.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
 
@@ -61,9 +63,14 @@ var accountInfoHandler = Handler(
 });
 
 var postHandler = Handler(
-    handlerFunc: (BuildContext context, Map<String, List<String>> params) {
-  return Post();
-});
+  handlerFunc: (context, params) {
+    final userInfo = context.settings.arguments as UserSocialSummary;
+
+    return Post(
+      userInfo: userInfo,
+    );
+  },
+);
 
 var businessProfileHandler = Handler(
     handlerFunc: (BuildContext context, Map<String, List<String>> params) {
@@ -93,3 +100,9 @@ var videoPreviewHandler = Handler(
     );
   },
 );
+
+var networkingProfileHandler = Handler(handlerFunc: (context, params) {
+  final userId = context.settings.arguments as String;
+
+  return NetworkProfile(userId);
+});

@@ -12,6 +12,8 @@ class PostForReturn {
   final List<Comment> comments;
   final List<Topic> topics;
   final List<AttachmentForAdd> attachments;
+  CurrentUserReaction currentUserReaction;
+  int reactionLikeCount;
   PostForReturn(
       {this.referenceId,
       this.createdDate,
@@ -20,7 +22,9 @@ class PostForReturn {
       this.description,
       this.comments,
       this.topics,
-      this.attachments});
+      this.attachments,
+      this.currentUserReaction,
+      this.reactionLikeCount});
 
   static fromMap(Map<String, dynamic> map) => PostForReturn(
       referenceId: map['referenceId'],
@@ -30,5 +34,17 @@ class PostForReturn {
       description: map['description'],
       comments: Comment.listFromJson(map['comments']),
       topics: Topic.listFromJson(map['topics']),
+      currentUserReaction: map['currentUserReaction'] == null
+          ? null
+          : CurrentUserReaction.fromMap(map['currentUserReaction']),
+      reactionLikeCount: map['reactionLikeCount'],
       attachments: AttachmentForAdd.listFromJson(map['attachments']));
+
+  bool get isCurrentUserLike {
+    if (currentUserReaction != null &&
+        currentUserReaction.reactionType == "Like")
+      return true;
+    else
+      return false;
+  }
 }

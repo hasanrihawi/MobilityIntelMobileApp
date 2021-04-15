@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
+import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
@@ -55,7 +56,7 @@ class AccountInfoBloc extends Bloc<AccountInfoEvent, AccountInfoState> {
       yield AccountInfoLoading(model);
 
       try {
-        var profile = await new RestApiService().getProfile();
+        var profile = await UserService().getUser(force: true);
         model = profile;
 
         yield AccountInfoLoaded(model);

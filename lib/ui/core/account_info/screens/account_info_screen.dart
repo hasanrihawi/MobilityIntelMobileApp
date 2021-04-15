@@ -96,8 +96,8 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
 
   _buildShimmerBody(BuildContext context) {
     return Shimmer.fromColors(
-      baseColor: Color(0xFF3B4659),
-      highlightColor: Color(0xFF606B78),
+      baseColor: Theme.of(context).canvasColor,
+      highlightColor: Theme.of(context).canvasColor.withOpacity(0.3),
       child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -116,7 +116,7 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
                     height: 200,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Theme.of(context).hintColor,
+                      color: Theme.of(context).canvasColor,
                     ),
                   ),
                 ],
@@ -580,9 +580,7 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
         preferredCameraDevice: CameraDevice.front);
 
     if (pickedFile != null) {
-      setState(() {
-        _image = File(pickedFile.path);
-      });
+      _image = File(pickedFile.path);
       _uploadImage(context);
     }
   }
@@ -591,9 +589,7 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
     final pickedFile = await picker.getImage(source: ImageSource.gallery);
 
     if (pickedFile != null) {
-      setState(() {
-        _image = File(pickedFile.path);
-      });
+      _image = File(pickedFile.path);
       _uploadImage(context);
     }
   }

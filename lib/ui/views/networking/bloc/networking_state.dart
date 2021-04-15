@@ -13,10 +13,11 @@ class NetworkingLoading extends NetworkingState {}
 
 class NetworkingLoadingFinished extends NetworkingState {
   final ResponseResult<PostForReturn> globalPosts;
-
+  final UserSocialSummary userInfo;
   final List<BrandsDaily> brandsDailyList;
   // final List<UserTopics> userTopicsList;
-  NetworkingLoadingFinished(this.brandsDailyList, this.globalPosts);
+  NetworkingLoadingFinished(
+      this.brandsDailyList, this.globalPosts, this.userInfo);
 }
 
 class Error extends NetworkingState {
