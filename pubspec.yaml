@@ -53,7 +53,8 @@ dependencies:
   image_picker: 
   path_provider: 
   video_thumbnail: ^0.3.1
-
+  flutter_svg: ^0.19.3
+  pubnub: ^3.2.0  
 dev_dependencies:
   flutter_native_splash: ^0.3.0
   flutter_test:

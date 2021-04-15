@@ -1,4 +1,5 @@
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/core/chat/register.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -55,7 +56,7 @@ class _MyAppState extends State<MyApp> {
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
     ]);
-
+    ChatRegistration();
     //force logout
     // BlocProvider.of<AuthenticationBloc>(context).add(LoggedOut());
 
