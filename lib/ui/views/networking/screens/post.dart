@@ -35,8 +35,10 @@ class PostState extends State<Post> {
     super.initState();
   }
 
+  var lastTypedvlaue = "";
   var mentionData = <Map<String, String>>[];
   var selectedMentionData = <Map<String, String>>[];
+  var selectedHashtags = <Map<String, String>>[];
   var hashtagData = <Map<String, String>>[];
   AttachmentForAdd attachment;
   bool postButtonActive = false;
@@ -171,15 +173,13 @@ class PostState extends State<Post> {
                               if (state is MentionListLoading) {}
                               if (state is UpdatedMentionList) {
                                 this.mentionData = state.data;
-                                this
-                                    .mentionData
-                                    .addAll(this.selectedMentionData);
+                                addIfNotExistList(
+                                    this.mentionData, selectedMentionData);
                               }
                               if (state is UpdatedHashtagList) {
                                 this.hashtagData = state.data;
-                                this
-                                    .hashtagData
-                                    .addAll(this.selectedMentionData);
+                                addIfNotExistList(
+                                    this.hashtagData, selectedHashtags);
                               }
                             },
                             builder: (context, state) =>
@@ -281,8 +281,33 @@ class PostState extends State<Post> {
             )));
   }
 
-  void addIfNotExist(List<Map<String, String>> list, Map<String, String> item) {
-    if (!list.contains(item)) selectedMentionData.add(item);
+  void addselectedItems(Map<String, String> item) {
+    // Distinguish between selected mentions and hashtag
+    if (item["type"] == "mention") {
+      addIfNotExist(selectedMentionData, item);
+      // if (!selectedMentionData.map((r) => r["id"]).contains(item["id"])) {
+      //   selectedMentionData.add(item);
+      // }
+    } else {
+      addIfNotExist(selectedHashtags, item);
+      // if (!selectedHashtags.contains(item)) selectedHashtags.add(item);
+    }
+  }
+
+  List<Map<String, String>> addIfNotExist(
+      List<Map<String, String>> store, Map<String, String> item) {
+    if (!store.map((r) => r["id"]).contains(item["id"])) {
+      store.add(item);
+    }
+    return store;
+  }
+
+  List<Map<String, String>> addIfNotExistList(
+      List<Map<String, String>> store, List<Map<String, String>> item) {
+    for (var i = 0; i < item.length; i++) {
+      addIfNotExist(store, item[i]);
+    }
+    return store;
   }
 
   _buildPostBox(BuildContext context, MentionState state) {
@@ -291,17 +316,23 @@ class PostState extends State<Post> {
         key: key,
         suggestionPosition: SuggestionPosition.Bottom,
         maxLines: 5,
+        onEditingComplete: () {
+          print('eee');
+        },
         onSearchChanged: (
           trigger,
           value,
         ) {
-          if (trigger == '@')
-            BlocProvider.of<MentionBloc>(context).add(StartMention(value));
-          else if (trigger == '#') {
-            BlocProvider.of<MentionBloc>(context).add(StartHashtag(value));
+          if (value.length > lastTypedvlaue.length) {
+            if (trigger == '@')
+              BlocProvider.of<MentionBloc>(context).add(StartMention(value));
+            else if (trigger == '#') {
+              BlocProvider.of<MentionBloc>(context).add(StartHashtag(value));
+            }
           }
+          lastTypedvlaue = value;
         },
-        onMentionAdd: (data) => {addIfNotExist(selectedMentionData, data)},
+        onMentionAdd: (data) => {addselectedItems(data)},
         onChanged: (text) {
           if (text.length > 0) {
             setState(() {
