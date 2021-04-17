@@ -1,5 +1,6 @@
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
+import 'package:easy_mask/easy_mask.dart';
 
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
@@ -8,7 +9,6 @@ import 'package:MobilityIntelMobileApp/utils/ui/app_dialogs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 class CompleteRegistrationScreen extends StatefulWidget {
   @override
@@ -231,7 +231,7 @@ class _CompleteRegistrationScreenState extends State<CompleteRegistrationScreen>
                                         child: TextFormField(
                                           validator: (input) {
                                             if (input.isEmpty) {
-                                              return 'Please typle full name';
+                                              return 'Please type full name';
                                             }
                                           },
                                           onSaved: (input) => _fullName = input,
@@ -294,7 +294,7 @@ class _CompleteRegistrationScreenState extends State<CompleteRegistrationScreen>
                                         child: TextFormField(
                                           validator: (input) {
                                             if (input.isEmpty) {
-                                              return 'Please typle business name';
+                                              return 'Please type business name';
                                             }
                                           },
                                           onSaved: (input) =>
@@ -369,9 +369,8 @@ class _CompleteRegistrationScreenState extends State<CompleteRegistrationScreen>
                                           controller: _phoneNumberController,
                                           keyboardType: TextInputType.phone,
                                           inputFormatters: <TextInputFormatter>[
-                                            new MaskTextInputFormatter(
-                                                mask: '+###############',
-                                                filter: {"#": RegExp(r'[0-9]')})
+                                            TextInputMask(
+                                                mask: '\\+99999999999999999')
                                           ],
                                           autocorrect: false,
                                           autofocus: false,
