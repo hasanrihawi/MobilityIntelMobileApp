@@ -16,3 +16,8 @@ class UnlikePostCardEvent extends PostCardEvent {
   final String referenceId;
   UnlikePostCardEvent(this.referenceId);
 }
+
+class DeletePostCardEvent extends PostCardEvent {
+  final String referenceId;
+  DeletePostCardEvent(this.referenceId);
+}

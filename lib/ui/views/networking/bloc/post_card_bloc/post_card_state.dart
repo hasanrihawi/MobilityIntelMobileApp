@@ -28,3 +28,15 @@ class PostCardUnliked extends PostCardState {
 
   PostCardUnliked(this.referenceId);
 }
+
+class PostCardDeleting extends PostCardState {
+  final String referenceId;
+
+  PostCardDeleting(this.referenceId);
+}
+
+class PostCardDeleted extends PostCardState {
+  final String referenceId;
+
+  PostCardDeleted(this.referenceId);
+}

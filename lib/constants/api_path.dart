@@ -23,4 +23,5 @@ class ApiPath {
       "/SocialSummary/user/{referenceId}";
   static const String userFollowing =
       "/userFollowing?referenceId={referenceId}";
+  static const String post_delete = "/Posts/{referenceId}";
 }
