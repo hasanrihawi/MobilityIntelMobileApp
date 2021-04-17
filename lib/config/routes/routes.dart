@@ -15,6 +15,7 @@ class Routes {
   static String initialTags = "/auth/initialTags";
   static String accountInfo = "/accountInfo";
   static String post = "/post";
+  static String postDetails = "/postDetails";
   static String businessProfile = "/businessProfile/:name";
   static String imagePreview = "/imagePreview";
   static String videoPreview = "/videoPreview";
@@ -40,6 +41,7 @@ class Routes {
     router.define(initialTags, handler: initialTagsHandler);
     router.define(accountInfo, handler: accountInfoHandler);
     router.define(post, handler: postHandler);
+    router.define(postDetails, handler: postDetailsHandler);
     router.define(businessProfile, handler: businessProfileHandler);
     router.define(imagePreview, handler: imagePreviewHandler);
     router.define(videoPreview, handler: videoPreviewHandler);

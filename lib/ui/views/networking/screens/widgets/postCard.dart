@@ -268,7 +268,9 @@ class _PostCardState extends State<PostCard> {
                   Row(
                     children: [
                       IconButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          _displayCommentsPressed(context, widget.item);
+                        },
                         icon: Icon(
                           Icons.comment_rounded,
                           color: Theme.of(context).textSelectionColor,
@@ -337,4 +339,15 @@ class _PostCardState extends State<PostCard> {
   }
 
   showProfile(String w) {}
+
+  Future<void> _displayCommentsPressed(
+      BuildContext context, PostForReturn postForReturn) async {
+    await Application.router.navigateTo(
+      context,
+      Routes.postDetails,
+      routeSettings: RouteSettings(
+        arguments: postForReturn,
+      ),
+    );
+  }
 }
