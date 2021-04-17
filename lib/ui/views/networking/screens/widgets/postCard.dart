@@ -122,15 +122,27 @@ class _PostCardState extends State<PostCard> {
                   SizedBox(
                     width: 2,
                   ),
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: 80),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        '@' + widget.item.user?.businessName ?? "",
-                        style: TextStyle(fontSize: 11),
+                  GestureDetector(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: 80),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          '@' + widget.item.user?.businessName ?? "",
+                          style: TextStyle(fontSize: 11),
+                        ),
                       ),
                     ),
+                    onTap: () async {
+                      if (!widget.isNavigationEnabled) return;
+                      var businessName = widget.item.user?.businessName ?? "";
+                      if (businessName == null || businessName.isEmpty) return;
+
+                      Application.router.navigateTo(
+                          context,
+                          Routes.businessProfile
+                              .replaceFirst(":name", businessName));
+                    },
                   ),
                 ],
               ),
