@@ -4,6 +4,7 @@ import 'package:MobilityIntelMobileApp/models/post.dart';
 import 'package:MobilityIntelMobileApp/models/response_result.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/networking_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/profile_bloc/profile_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/NewPostBox.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postCard.dart';
@@ -83,7 +84,7 @@ class NetworkingWidgetState extends State<Networking> {
               background: Column(
                 children: [
                   marketRatioWidget(context, state),
-                  NewPostBox(userInfo),
+                  NewPostBox(userInfo, networkingBloc, ProfileBloc()),
                 ],
               ),
             ),
