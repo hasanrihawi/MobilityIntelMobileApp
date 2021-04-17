@@ -170,13 +170,18 @@ class _PostCardState extends State<PostCard> {
                             recognizer: new TapGestureRecognizer()
                               ..onTap = () async {
                                 if (!widget.isNavigationEnabled) return;
-                                await Application.router.navigateTo(
-                                  context,
-                                  Routes.networkingProfile,
-                                  routeSettings: RouteSettings(
-                                    arguments: widget.item.user.referenceId,
-                                  ),
-                                );
+                                var mention =
+                                    w.replaceAll("@", "").replaceAll("_", " ");
+                                var userReferneceId =
+                                    widget.item.getRefrenceIdByName(mention);
+                                if (userReferneceId.isNotEmpty)
+                                  await Application.router.navigateTo(
+                                    context,
+                                    Routes.networkingProfile,
+                                    routeSettings: RouteSettings(
+                                      arguments: userReferneceId,
+                                    ),
+                                  );
                               },
                           );
                         } else if (w.trim().startsWith('#') && w.length > 1) {
