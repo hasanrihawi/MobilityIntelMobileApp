@@ -7,10 +7,10 @@ abstract class ProfileEvent extends Equatable {
   List<Object> get props => [];
 }
 
-class LoadScreenDataEvent extends ProfileEvent {
+class ProfileLoadScreenDataEvent extends ProfileEvent {
   final String userId;
 
-  LoadScreenDataEvent(this.userId);
+  ProfileLoadScreenDataEvent(this.userId);
 }
 
 class FollowUserDataEvent extends ProfileEvent {

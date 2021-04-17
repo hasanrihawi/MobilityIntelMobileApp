@@ -1,6 +1,9 @@
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/networking_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/profile_bloc/profile_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/screens/post.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/ui_utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
@@ -8,7 +11,9 @@ import 'package:flutter/material.dart';
 
 class NewPostBox extends StatelessWidget {
   final UserSocialSummary userInfo;
-  NewPostBox(this.userInfo);
+  final NetworkingBloc networkingBloc;
+  final ProfileBloc profileBloc;
+  NewPostBox(this.userInfo, this.networkingBloc, this.profileBloc);
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -138,13 +143,24 @@ class NewPostBox extends StatelessWidget {
         ),
         GestureDetector(
             onTap: () async {
-              await Application.router.navigateTo(
-                context,
-                Routes.post,
-                routeSettings: RouteSettings(
-                  arguments: userInfo,
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) {
+                    return Post(
+                      userInfo: userInfo,
+                      networkingBloc: networkingBloc,
+                      profileBloc: profileBloc,
+                    );
+                  },
                 ),
               );
+              // await Application.router.navigateTo(
+              //   context,
+              //   Routes.post,
+              //   routeSettings: RouteSettings(
+              //     arguments: userInfo,
+              //   ),
+              // );
             },
             child: new Container(
               width: MediaQuery.of(context).size.width,

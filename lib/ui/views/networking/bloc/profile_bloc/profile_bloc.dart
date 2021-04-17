@@ -19,7 +19,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   Stream<ProfileState> mapEventToState(
     ProfileEvent event,
   ) async* {
-    if (event is LoadScreenDataEvent) {
+    if (event is ProfileLoadScreenDataEvent) {
       yield ProfileLoading();
 
       try {
