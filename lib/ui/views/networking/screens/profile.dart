@@ -1,42 +1,68 @@
-import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
-import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
-import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
-import 'package:MobilityIntelMobileApp/models/userTopics.dart';
+import 'package:MobilityIntelMobileApp/models/_index.dart';
+import 'package:MobilityIntelMobileApp/models/response_result.dart';
+import 'package:MobilityIntelMobileApp/models/post.dart';
+import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/profile_bloc/profile_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/NewPostBox.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postCard.dart';
+import 'package:MobilityIntelMobileApp/utils/ui/ui_utils.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shimmer/shimmer.dart';
 
 class NetworkProfile extends StatefulWidget {
+  final String userId;
+  NetworkProfile(this.userId);
   @override
-  _ProfileState createState() => _ProfileState();
+  _ProfileState createState() => _ProfileState(userId);
 }
 
 class _ProfileState extends State<NetworkProfile> {
   ProfileBloc profileBloc;
+  PostCardBloc postCardBloc;
+  String userId;
+  bool isSelfProfile = true;
+  ResponseResult<PostForReturn> userPosts;
+  UserSocialSummary userSocialSummary;
+
+  _ProfileState(this.userId);
 
   @override
   void initState() {
     profileBloc = ProfileBloc();
-    profileBloc.add(LoadScreenDataEvent());
+    postCardBloc = PostCardBloc();
+    profileBloc.add(LoadScreenDataEvent(userId));
     super.initState();
   }
 
   @override
   void dispose() {
     super.dispose();
+    userPosts = null;
     profileBloc.close();
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => profileBloc,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<ProfileBloc>(
+          create: (context) => profileBloc,
+        ),
+        BlocProvider<PostCardBloc>(
+          create: (context) => postCardBloc,
+        ),
+      ],
       child: BlocConsumer<ProfileBloc, ProfileState>(
         listener: (context, state) {
-          if (state != null) {}
+          if (state is ProfileLoadingFinished) {
+            userPosts = state.globalPosts;
+            isSelfProfile = state.isSelfProfile;
+            userSocialSummary = state.userSocialSummary;
+          }
         },
         builder: (context, state) => buildScaffold(context, state),
       ),
@@ -93,20 +119,21 @@ class _ProfileState extends State<NetworkProfile> {
                   360.0,
                 ),
 
-                buildActionBox(context, state),
+                buildActionBox(context, state, isSelfProfile),
 
-                profile(context),
+                profile(context, userSocialSummary),
               ],
             ),
-            newPostWidget(context, state),
-            postsWidget(context, state)
+            if (isSelfProfile) NewPostBox(userSocialSummary),
+            postsWidget(context, userPosts)
           ],
         ),
       ),
     );
   }
 
-  Padding buildActionBox(BuildContext context, ProfileState state) {
+  Padding buildActionBox(
+      BuildContext context, ProfileState state, bool isSelfProfile) {
     return Padding(
       padding: const EdgeInsets.only(
           left: 25.0, right: 25.0, top: 130.0, bottom: 0.0),
@@ -125,16 +152,36 @@ class _ProfileState extends State<NetworkProfile> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: <Widget>[
+            if (!isSelfProfile)
+              ElevatedButton(
+                  child: Text("Follow",
+                      style: TextStyle(
+                          fontSize: 14,
+                          color: Theme.of(context).textSelectionHandleColor)),
+                  style: ButtonStyle(
+                      foregroundColor:
+                          MaterialStateProperty.all<Color>(Colors.white),
+                      backgroundColor:
+                          MaterialStateProperty.all<Color>(Color(0xFFFAF9FC)),
+                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                          RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(25),
+                              side: BorderSide(
+                                  color: Theme.of(context)
+                                      .accentColor
+                                      .withOpacity(0.5))))),
+                  onPressed: () =>
+                      {profileBloc.add(FollowUserDataEvent(userId))}),
             if (state is ProfileLoadingFinished)
-              MessagesCountWidget()
+              if (isSelfProfile) MessagesCountWidget() else SendMessageWidget()
             else
               CircularInfoCardLoading(),
             if (state is ProfileLoadingFinished)
-              CircularInfoCard("Following", 428)
+              CircularInfoCard("Following", userSocialSummary.followingCount)
             else
               CircularInfoCardLoading(),
             if (state is ProfileLoadingFinished)
-              CircularInfoCard("Followers", 784)
+              CircularInfoCard("Followers", userSocialSummary.followersCount)
             else
               CircularInfoCardLoading(),
           ],
@@ -179,15 +226,51 @@ class MessagesCountWidget extends StatelessWidget {
   }
 }
 
-Widget postsWidget(BuildContext context, ProfileState state) {
-  if (state is ProfileLoadingFinished)
+class SendMessageWidget extends StatelessWidget {
+  const SendMessageWidget({
+    Key key,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: <Widget>[
+        Container(
+          height: 47.0,
+          width: 47.0,
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(50.0)),
+              color: Color(0xFFFAF9FC)),
+          child: Center(
+            child: Icon(
+              Icons.message,
+              color: Theme.of(context).accentColor,
+            ),
+          ),
+        ),
+        SizedBox(
+          height: 7.0,
+        ),
+        Text("Message",
+            style:
+                TextStyle(color: Colors.black87, fontWeight: FontWeight.w600))
+      ],
+    );
+  }
+}
+
+Widget postsWidget(
+    BuildContext context, ResponseResult<PostForReturn> userPosts) {
+  if (userPosts != null)
     return ListView.builder(
       padding: EdgeInsets.zero,
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),
-      itemCount: state.globalPosts.result.length,
+      itemCount: userPosts.result.length,
       itemBuilder: (context, index) {
-        return PostCard(state.globalPosts.result[index]);
+        return PostCard(userPosts.result[index], false);
       },
     );
   else
@@ -318,112 +401,6 @@ class PostCardLoading extends StatelessWidget {
   }
 }
 
-newPostWidget(BuildContext context, ProfileState state) {
-  return Stack(
-    children: [
-      Container(
-        padding: EdgeInsets.fromLTRB(5, 10, 5, 0),
-        child: Card(
-          clipBehavior: Clip.antiAlias,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(left: 15),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      padding: EdgeInsets.only(top: 10),
-                      child: Image.asset('assets/images/userPhoto.png'),
-                    ),
-                    Container(
-                      padding: EdgeInsets.fromLTRB(15, 0, 0, 0),
-                      width: MediaQuery.of(context).size.width / 1.4,
-                      child: TextField(
-                        keyboardType: TextInputType.multiline,
-                        decoration: InputDecoration(
-                          hintText: 'What\'s on your mind?',
-                        ),
-                        minLines: 2,
-                        maxLines: 7,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(left: 5),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          onPressed: () async {
-                            // _showPicker(context, FileType.image);
-                          },
-                          icon: Icon(
-                            CupertinoIcons.photo,
-                            color: Theme.of(context).accentColor,
-                          ),
-                          iconSize: 20.0,
-                        ),
-                        IconButton(
-                          onPressed: () async {
-                            // _showPicker(context, FileType.video);
-                          },
-                          icon: Icon(
-                            CupertinoIcons.video_camera,
-                            color: Theme.of(context).accentColor,
-                          ),
-                          iconSize: 32.0,
-                        ),
-                      ],
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(right: 20),
-                      child: ElevatedButton.icon(
-                        onPressed: () async {},
-                        icon: Icon(CupertinoIcons.paperplane_fill, size: 15),
-                        style: ButtonStyle(
-                          backgroundColor:
-                              MaterialStateProperty.resolveWith<Color>(
-                            (Set<MaterialState> states) {
-                              if (states.contains(MaterialState.pressed))
-                                return Theme.of(context).accentColor;
-                              return Theme.of(context)
-                                  .accentColor; // Use the component's default.
-                            },
-                          ),
-                        ),
-                        label: Text("Post"),
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              SizedBox(
-                height: 5,
-              )
-            ],
-          ),
-        ),
-      ),
-      GestureDetector(
-          onTap: () {
-            Application.router.navigateTo(context, Routes.post);
-          },
-          child: new Container(
-            width: MediaQuery.of(context).size.width,
-            height: 140,
-            color: Colors.transparent,
-          )),
-    ],
-  );
-}
-
 ///
 /// Triangle for appbar wave
 ///
@@ -444,45 +421,64 @@ Widget _triangle(double top, left) {
 ///
 /// Create profile widget
 ///
-Widget profile(BuildContext context) {
+Widget profile(BuildContext context, UserSocialSummary userInfo) {
   return Padding(
-    padding: EdgeInsets.only(top: 50.0, left: 22.0),
+    padding: EdgeInsets.only(top: 40.0, left: 22.0),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: <Widget>[
-        Container(
-          height: 53.0,
-          width: 53.0,
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(100.0)),
-              border: Border.all(color: Colors.white, width: 2.0),
-              image: DecorationImage(
-                  image: AssetImage("assets/images/userPhoto.png"),
-                  fit: BoxFit.cover)),
-        ),
+        if (userInfo != null)
+          Container(
+            height: 75.0,
+            width: 75.0,
+            child: CachedNetworkImage(
+              imageUrl: userInfo.user.imageUrl ?? "",
+              imageBuilder: (context, imageProvider) => Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(100.0)),
+                  border: Border.all(color: Colors.white, width: 2.0),
+                  image: DecorationImage(
+                    image: imageProvider,
+                    fit: BoxFit.fill,
+                  ),
+                ),
+              ),
+              placeholder: (context, url) => CircularProgressIndicator(),
+              errorWidget: (context, url, error) => CircleAvatar(
+                foregroundColor: Theme.of(context).textSelectionColor,
+                backgroundColor: Theme.of(context).accentColor.withOpacity(0.4),
+                child: Text(userInfo.user.fullName),
+              ),
+            ),
+          )
+        else
+          CirculeLoading(75, 75),
         SizedBox(
           width: 15.0,
         ),
-        Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              "Hasan Rihawi",
-              style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 17.0,
-                  color: Theme.of(context).textSelectionColor),
-            ),
-            Text(
-              '@' + "Mobility",
-              style: TextStyle(
-                  fontWeight: FontWeight.w300,
-                  color: Theme.of(context).textSelectionColor),
-            )
-          ],
-        )
+        if (userInfo != null)
+          Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                userInfo.user.fullName,
+                style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 17.0,
+                    color: Theme.of(context).textSelectionColor),
+              ),
+              Text(
+                '@' + userInfo.user.businessName,
+                style: TextStyle(
+                    fontWeight: FontWeight.w300,
+                    color: Theme.of(context).textSelectionColor),
+              )
+            ],
+          )
+        else
+          TwoTextLinesLoading(),
       ],
     ),
   );

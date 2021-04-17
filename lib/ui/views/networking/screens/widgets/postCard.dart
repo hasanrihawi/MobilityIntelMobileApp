@@ -2,17 +2,18 @@ import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
-import 'package:MobilityIntelMobileApp/utils/ui/searchBar/search_bar.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
 class PostCard extends StatefulWidget {
   final PostForReturn item;
+  final bool isNavigationEnabled;
 
-  const PostCard(this.item);
+  const PostCard(this.item, this.isNavigationEnabled);
 
   @override
   _PostCardState createState() => _PostCardState();
@@ -61,38 +62,62 @@ class _PostCardState extends State<PostCard> {
               leading: Container(
                 width: 50,
                 height: 50,
-                child: CachedNetworkImage(
-                  imageUrl: widget.item.user.imageUrl ?? "",
-                  imageBuilder: (context, imageProvider) => Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      image: DecorationImage(
-                        image: imageProvider,
-                        fit: BoxFit.fill,
+                child: GestureDetector(
+                  child: CachedNetworkImage(
+                    imageUrl: widget.item.user.imageUrl ?? "",
+                    imageBuilder: (context, imageProvider) => Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        image: DecorationImage(
+                          image: imageProvider,
+                          fit: BoxFit.fill,
+                        ),
                       ),
                     ),
+                    placeholder: (context, url) => CircularProgressIndicator(),
+                    errorWidget: (context, url, error) => CircleAvatar(
+                      foregroundColor: Theme.of(context).textSelectionColor,
+                      backgroundColor:
+                          Theme.of(context).accentColor.withOpacity(0.4),
+                      child: Text(widget.item.user.fullName[0]),
+                    ),
                   ),
-                  placeholder: (context, url) => CircularProgressIndicator(),
-                  errorWidget: (context, url, error) => CircleAvatar(
-                    foregroundColor: Theme.of(context).textSelectionColor,
-                    backgroundColor:
-                        Theme.of(context).accentColor.withOpacity(0.4),
-                    child: Text(widget.item.user.fullName[0]),
-                  ),
+                  onTap: () async {
+                    if (!widget.isNavigationEnabled) return;
+                    await Application.router.navigateTo(
+                      context,
+                      Routes.networkingProfile,
+                      routeSettings: RouteSettings(
+                        arguments: widget.item.user.referenceId,
+                      ),
+                    );
+                  },
                 ),
               ),
               title: Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: 140),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        widget.item.user.fullName,
-                        style: TextStyle(fontWeight: FontWeight.w900),
+                  GestureDetector(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: 140),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          widget.item.user.fullName,
+                          style: TextStyle(fontWeight: FontWeight.w900),
+                        ),
                       ),
                     ),
+                    onTap: () async {
+                      if (!widget.isNavigationEnabled) return;
+                      await Application.router.navigateTo(
+                        context,
+                        Routes.networkingProfile,
+                        routeSettings: RouteSettings(
+                          arguments: widget.item.user.referenceId,
+                        ),
+                      );
+                    },
                   ),
                   SizedBox(
                     width: 2,
@@ -131,10 +156,55 @@ class _PostCardState extends State<PostCard> {
               padding: const EdgeInsets.fromLTRB(15, 5, 15, 5),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Text(widget.item.description,
-                    textAlign: TextAlign.left,
-                    style:
-                        TextStyle(fontSize: 14, fontWeight: FontWeight.w100)),
+                child: Text.rich(
+                  TextSpan(
+                      text: '',
+                      children: widget.item.description.split(' ').map((w) {
+                        if (w.trim().startsWith('@') && w.length > 1) {
+                          return TextSpan(
+                            text: ' ' + w,
+                            style: TextStyle(
+                                color: Colors.blue,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w100),
+                            recognizer: new TapGestureRecognizer()
+                              ..onTap = () async {
+                                if (!widget.isNavigationEnabled) return;
+                                await Application.router.navigateTo(
+                                  context,
+                                  Routes.networkingProfile,
+                                  routeSettings: RouteSettings(
+                                    arguments: widget.item.user.referenceId,
+                                  ),
+                                );
+                              },
+                          );
+                        } else if (w.trim().startsWith('#') && w.length > 1) {
+                          return TextSpan(
+                            text: ' ' + w,
+                            style: TextStyle(
+                                color: Colors.blue,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w100),
+                            recognizer: new TapGestureRecognizer()
+                              ..onTap = () async {
+                                if (!widget.isNavigationEnabled) return;
+                                // await Application.router.navigateTo(
+                                //   context,
+                                //   Routes.networkingProfile,
+                                //   routeSettings: RouteSettings(
+                                //     arguments: widget.item.user.referenceId,
+                                //   ),
+                                // );
+                              },
+                          );
+                        } else
+                          return TextSpan(
+                              text: ' ' + w,
+                              style: TextStyle(
+                                  fontSize: 14, fontWeight: FontWeight.w100));
+                      }).toList()),
+                ),
               ),
             ),
             if (widget.item.attachments.length > 0 &&
@@ -265,4 +335,6 @@ class _PostCardState extends State<PostCard> {
           ? CupertinoIcons.heart_fill
           : CupertinoIcons.heart;
   }
+
+  showProfile(String w) {}
 }

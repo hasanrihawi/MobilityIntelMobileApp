@@ -1,4 +1,5 @@
 import 'package:MobilityIntelMobileApp/models/_index.dart';
+import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/ui/core/account_info/screens/account_info_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/complete_registration/screens/complete_registration_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/forget_password.dart';
@@ -62,9 +63,14 @@ var accountInfoHandler = Handler(
 });
 
 var postHandler = Handler(
-    handlerFunc: (BuildContext context, Map<String, List<String>> params) {
-  return Post();
-});
+  handlerFunc: (context, params) {
+    final userInfo = context.settings.arguments as UserSocialSummary;
+
+    return Post(
+      userInfo: userInfo,
+    );
+  },
+);
 
 var businessProfileHandler = Handler(
     handlerFunc: (BuildContext context, Map<String, List<String>> params) {
@@ -95,7 +101,8 @@ var videoPreviewHandler = Handler(
   },
 );
 
-var networkingProfileHandler = Handler(
-    handlerFunc: (BuildContext context, Map<String, List<String>> params) {
-  return NetworkProfile();
+var networkingProfileHandler = Handler(handlerFunc: (context, params) {
+  final userId = context.settings.arguments as String;
+
+  return NetworkProfile(userId);
 });

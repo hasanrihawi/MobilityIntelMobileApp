@@ -18,3 +18,9 @@ class StartHashtag extends MentionEvent {
 
   StartHashtag(this.name) : super();
 }
+
+class SelectingMention extends MentionEvent {
+  final Map<String, String> name;
+
+  SelectingMention(this.name) : super();
+}

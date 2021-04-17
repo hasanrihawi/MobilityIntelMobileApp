@@ -1,4 +1,8 @@
 import 'package:MobilityIntelMobileApp/ui/core/drawer/drawer_layout.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/Model/ChatModel.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/Pages/ChatPage.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/Screens/Homescreen.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/Screens/LoginScreen.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/main_chats.dart';
 import 'package:MobilityIntelMobileApp/ui/views/dashboard/screens/dashBoard.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/networking.dart';
@@ -19,6 +23,51 @@ class MainShell extends StatefulWidget {
 
 class BottomNavBarState extends State<MainShell> {
   BottomNavBarState();
+  ChatModel sourceChat;
+  List<ChatModel> chatmodels = [
+    ChatModel(
+      name: "Dev Stack",
+      isGroup: false,
+      currentMessage: "Hi Everyone",
+      time: "4:00",
+      icon: "person.svg",
+      id: 1,
+    ),
+    ChatModel(
+      name: "Kishor",
+      isGroup: false,
+      currentMessage: "Hi Kishor",
+      time: "13:00",
+      icon: "person.svg",
+      id: 2,
+    ),
+
+    ChatModel(
+      name: "Collins",
+      isGroup: false,
+      currentMessage: "Hi Dev Stack",
+      time: "8:00",
+      icon: "person.svg",
+      id: 3,
+    ),
+
+    ChatModel(
+      name: "Balram Rathore",
+      isGroup: false,
+      currentMessage: "Hi Dev Stack",
+      time: "2:00",
+      icon: "person.svg",
+      id: 4,
+    ),
+
+    // ChatModel(
+    //   name: "NodeJs Group",
+    //   isGroup: true,
+    //   currentMessage: "New NodejS Post",
+    //   time: "2:00",
+    //   icon: "group.svg",
+    // ),
+  ];
   int currentIndex = 0;
   bool _color = true;
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
@@ -40,7 +89,11 @@ class BottomNavBarState extends State<MainShell> {
 
         break;
       case 3:
-        return MainChats();
+        // return MainChats();
+        return Homescreen(
+          chatmodels: chatmodels,
+          sourchat: sourceChat,
+        );
         //return new news();
         break;
       case 4:

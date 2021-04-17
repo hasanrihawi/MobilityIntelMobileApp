@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 class Profile {
+  String referenceId;
   String fullName;
   String email;
   String imageUrl;
@@ -39,12 +40,14 @@ class Profile {
       this.zip,
       this.address,
       this.fullName,
+      this.referenceId,
       this.imageUrl,
       this.email,
       this.businessName,
       this.expireDate});
 
   Map<String, dynamic> toJson() => {
+        'referenceId': referenceId,
         'fullName': fullName,
         'email': email,
         'imageUrl': imageUrl, // no need to send ImageUrl
@@ -63,6 +66,7 @@ class Profile {
       };
 
   static fromMap(Map<String, dynamic> map) => Profile(
+      referenceId: map['referenceId'],
       fullName: map['fullName'],
       email: map['email'],
       imageUrl: map['imageUrl'],

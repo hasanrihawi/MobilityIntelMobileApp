@@ -1,8 +1,10 @@
-import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
-import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
+import 'package:MobilityIntelMobileApp/models/post.dart';
+import 'package:MobilityIntelMobileApp/models/response_result.dart';
+import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/networking_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/NewPostBox.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postCard.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/searchBar/search_bar.dart';
@@ -11,7 +13,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sparkline/flutter_sparkline.dart';
 import 'package:shimmer/shimmer.dart';
-// import 'package:flutter/scheduler.dart' show timeDilation;
 
 class Networking extends StatefulWidget {
   NetworkingWidgetState createState() => NetworkingWidgetState();
@@ -22,7 +23,8 @@ class NetworkingWidgetState extends State<Networking> {
   NetworkingBloc networkingBloc;
   PostCardBloc postCardBloc;
   SearchBar searchBar;
-
+  ResponseResult<PostForReturn> globalPosts;
+  UserSocialSummary userInfo;
   @override
   void initState() {
     networkingBloc = NetworkingBloc();
@@ -55,7 +57,10 @@ class NetworkingWidgetState extends State<Networking> {
       ],
       child: BlocConsumer<NetworkingBloc, NetworkingState>(
         listener: (context, state) {
-          if (state != null) {}
+          if (state is NetworkingLoadingFinished) {
+            userInfo = state.userInfo;
+            globalPosts = state.globalPosts;
+          }
         },
         builder: (context, state) => buildScaffold(context, state),
       ),
@@ -78,7 +83,7 @@ class NetworkingWidgetState extends State<Networking> {
               background: Column(
                 children: [
                   marketRatioWidget(context, state),
-                  newPostWidget(context, state),
+                  NewPostBox(userInfo),
                 ],
               ),
             ),
@@ -109,114 +114,6 @@ class NetworkingWidgetState extends State<Networking> {
   }
 }
 
-newPostWidget(BuildContext context, NetworkingState state) {
-  return Stack(
-    children: [
-      Container(
-        padding: EdgeInsets.fromLTRB(5, 5, 5, 0),
-        child: Card(
-          clipBehavior: Clip.antiAlias,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(left: 15),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      padding: EdgeInsets.only(top: 10),
-                      child: Image.asset('assets/images/userPhoto.png'),
-                    ),
-                    Container(
-                      padding: EdgeInsets.fromLTRB(15, 0, 0, 0),
-                      width: MediaQuery.of(context).size.width / 1.4,
-                      child: TextField(
-                        keyboardType: TextInputType.multiline,
-                        decoration: InputDecoration(
-                          hintText: 'What\'s on your mind?',
-                        ),
-                        minLines: 2,
-                        maxLines: 7,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(left: 5),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          onPressed: () async {
-                            // _showPicker(context, FileType.image);
-                          },
-                          icon: Icon(
-                            CupertinoIcons.photo,
-                            color: Theme.of(context).accentColor,
-                          ),
-                          iconSize: 20.0,
-                        ),
-                        IconButton(
-                          onPressed: () async {
-                            // _showPicker(context, FileType.video);
-                          },
-                          icon: Icon(
-                            CupertinoIcons.video_camera,
-                            color: Theme.of(context).accentColor,
-                          ),
-                          iconSize: 32.0,
-                        ),
-                      ],
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(right: 20),
-                      child: ElevatedButton.icon(
-                        onPressed: () async {},
-                        icon: Icon(CupertinoIcons.paperplane_fill, size: 15),
-                        style: ButtonStyle(
-                          backgroundColor:
-                              MaterialStateProperty.resolveWith<Color>(
-                            (Set<MaterialState> states) {
-                              if (states.contains(MaterialState.pressed))
-                                return Theme.of(context).accentColor;
-                              return Theme.of(context)
-                                  .accentColor; // Use the component's default.
-                            },
-                          ),
-                        ),
-                        label: Text("Post"),
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              SizedBox(
-                height: 5,
-              )
-            ],
-          ),
-        ),
-      ),
-      GestureDetector(
-          onTap: () {
-            Application.router.navigateTo(context, Routes.post);
-          },
-          child: new Container(
-            width: MediaQuery.of(context).size.width,
-            height: 140,
-            color: Colors.transparent,
-          )),
-    ],
-  );
-}
-
-// enum FileType { image, video }
-
 Widget postsWidget(BuildContext context, NetworkingState state) {
   if (state is NetworkingLoadingFinished)
     return ListView.builder(
@@ -224,7 +121,7 @@ Widget postsWidget(BuildContext context, NetworkingState state) {
       physics: NeverScrollableScrollPhysics(),
       itemCount: state.globalPosts.result.length,
       itemBuilder: (context, index) {
-        return PostCard(state.globalPosts.result[index]);
+        return PostCard(state.globalPosts.result[index], true);
       },
     );
   else
@@ -355,7 +252,7 @@ class PostCardLoading extends StatelessWidget {
 }
 
 Widget marketRatioWidget(BuildContext context, NetworkingState state) {
-  if (state is NetworkingLoadingFinished)
+  if (state is NetworkingLoadingFinished) if (state.brandsDailyList.length > 0)
     return ConstrainedBox(
         constraints: BoxConstraints(maxHeight: 80),
         child: GridView.count(
@@ -371,6 +268,35 @@ Widget marketRatioWidget(BuildContext context, NetworkingState state) {
               state.brandsDailyList.length,
               (index) => RatioCard(state.brandsDailyList[index]),
             )));
+  else
+    return Stack(
+      children: [
+        ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: 80),
+          child: GridView.count(
+              shrinkWrap: true,
+              scrollDirection: Axis.horizontal,
+              padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 0.0),
+              crossAxisSpacing: 12.0,
+              mainAxisSpacing: 12.0,
+              childAspectRatio: 0.5,
+              crossAxisCount: 1,
+              primary: false,
+              children: List.generate(
+                4,
+                (index) => CardLoading(),
+              )),
+        ),
+        Positioned.fill(
+          child: Align(
+              alignment: Alignment.center,
+              child: Text(
+                "ops, no data to display currently!",
+                style: TextStyle(fontSize: 18),
+              )),
+        ),
+      ],
+    );
   else
     return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: 80),

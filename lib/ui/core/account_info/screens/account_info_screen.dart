@@ -580,9 +580,7 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
         preferredCameraDevice: CameraDevice.front);
 
     if (pickedFile != null) {
-      setState(() {
-        _image = File(pickedFile.path);
-      });
+      _image = File(pickedFile.path);
       _uploadImage(context);
     }
   }
@@ -591,9 +589,7 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
     final pickedFile = await picker.getImage(source: ImageSource.gallery);
 
     if (pickedFile != null) {
-      setState(() {
-        _image = File(pickedFile.path);
-      });
+      _image = File(pickedFile.path);
       _uploadImage(context);
     }
   }
