@@ -1,7 +1,9 @@
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/postDetails/postdetails_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/commentCard.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postCard.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -52,28 +54,86 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
           //   attachment = state.attachment;
         },
         builder: (context, state) => Scaffold(
-            appBar: AppBar(
-              leading: BackButton(),
-              brightness: Brightness.dark,
-              centerTitle: true,
-              title: Text(
-                "Post Details",
-                style: TextStyle(color: Theme.of(context).textSelectionColor),
+              resizeToAvoidBottomInset: false,
+              appBar: AppBar(
+                leading: BackButton(),
+                brightness: Brightness.dark,
+                centerTitle: true,
+                title: Text(
+                  "Post",
+                  style: TextStyle(color: Theme.of(context).textSelectionColor),
+                ),
+                iconTheme:
+                    IconThemeData(color: Theme.of(context).textSelectionColor),
+                elevation: 0.0,
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               ),
-              iconTheme:
-                  IconThemeData(color: Theme.of(context).textSelectionColor),
-              elevation: 0.0,
-              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-            ),
-            body: SingleChildScrollView(
-              child: Column(
-                children: [
-                  PostCard(widget.postForReturn, true),
-                  SizedBox(
-                    height: 5,
-                  )
-                ],
+              body: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    PostCard(widget.postForReturn, true, false),
+                    ListView.builder(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: widget.postForReturn.comments.length,
+                      itemBuilder: (context, index) {
+                        return CommentCard(
+                            widget.postForReturn.comments[index]);
+                      },
+                    ),
+                    SizedBox(
+                      height: 5,
+                    ),
+                  ],
+                ),
               ),
-            )));
+              bottomNavigationBar: Card(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: 60),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: EdgeInsets.fromLTRB(15, 0, 0, 0),
+                        width: MediaQuery.of(context).size.width / 1.3,
+                        child: TextField(
+                          keyboardType: TextInputType.multiline,
+                          decoration: InputDecoration(
+                            border: InputBorder.none,
+                            focusedBorder: InputBorder.none,
+                            enabledBorder: InputBorder.none,
+                            errorBorder: InputBorder.none,
+                            disabledBorder: InputBorder.none,
+                            contentPadding: EdgeInsets.only(
+                                left: 15, bottom: 11, top: 11, right: 15),
+                            hintText: 'Write a comment..',
+                          ),
+                          minLines: 1,
+                          maxLines: 2,
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.only(right: 5),
+                        child: ElevatedButton.icon(
+                          onPressed: () async {},
+                          icon: Icon(CupertinoIcons.paperplane_fill, size: 15),
+                          style: ButtonStyle(
+                            backgroundColor:
+                                MaterialStateProperty.resolveWith<Color>(
+                              (Set<MaterialState> states) {
+                                if (states.contains(MaterialState.pressed))
+                                  return Theme.of(context).accentColor;
+                                return Theme.of(context)
+                                    .accentColor; // Use the component's default.
+                              },
+                            ),
+                          ),
+                          label: Text("Post"),
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+              ),
+            ));
   }
 }

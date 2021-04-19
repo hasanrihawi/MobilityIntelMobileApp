@@ -12,8 +12,10 @@ import 'package:timeago/timeago.dart' as timeago;
 class PostCard extends StatefulWidget {
   final PostForReturn item;
   final bool isNavigationEnabled;
+  final bool isCommentsNavigationEnabled;
 
-  const PostCard(this.item, this.isNavigationEnabled);
+  const PostCard(
+      this.item, this.isNavigationEnabled, this.isCommentsNavigationEnabled);
 
   @override
   _PostCardState createState() => _PostCardState();
@@ -342,6 +344,7 @@ class _PostCardState extends State<PostCard> {
 
   Future<void> _displayCommentsPressed(
       BuildContext context, PostForReturn postForReturn) async {
+    if (!widget.isCommentsNavigationEnabled) return;
     await Application.router.navigateTo(
       context,
       Routes.postDetails,

@@ -272,7 +272,7 @@ Widget postsWidget(
       physics: NeverScrollableScrollPhysics(),
       itemCount: userPosts.result.length,
       itemBuilder: (context, index) {
-        return PostCard(userPosts.result[index], false);
+        return PostCard(userPosts.result[index], false, true);
       },
     );
   else
