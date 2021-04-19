@@ -25,7 +25,7 @@ class PostCardBloc extends Bloc<PostCardEvent, PostCardState> {
         yield PostCardUnliked(event.referenceId);
       } else if (event is DeletePostCardEvent) {
         yield PostCardDeleting(event.referenceId);
-        RestApiService().deletePost(event.referenceId);
+        await RestApiService().deletePost(event.referenceId);
         yield PostCardDeleted(event.referenceId);
       }
     } catch (e) {
