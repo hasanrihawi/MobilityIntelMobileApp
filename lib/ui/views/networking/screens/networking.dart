@@ -122,7 +122,8 @@ Widget postsWidget(BuildContext context, NetworkingState state) {
       physics: NeverScrollableScrollPhysics(),
       itemCount: state.globalPosts.result.length,
       itemBuilder: (context, index) {
-        return PostCard(state.globalPosts.result[index], true, true);
+        return PostCard(state.globalPosts.result[index], true, true,
+            state.userInfo.user.referenceId);
       },
     );
   else

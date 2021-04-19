@@ -13,6 +13,14 @@ class PostDetailsBloc extends Bloc<PostdetailsEvent, PostDetailsState> {
   Stream<PostDetailsState> mapEventToState(
     PostdetailsEvent event,
   ) async* {
-    // TODO: implement mapEventToState
+    // if (event is ProfileLoadScreenDataEvent) {
+    //   try {
+    //     var myUserInfo = await UserService().getUser();
+    //     bool isSelfProfile = true;
+    //   } on Exception catch (ex) {
+    //     yield Error(ErrorConstants.defaultError);
+    //     return;
+    //   }
+    // }
   }
 }

@@ -127,7 +127,7 @@ class _ProfileState extends State<NetworkProfile> {
             ),
             if (isSelfProfile)
               NewPostBox(userSocialSummary, NetworkingBloc(), profileBloc),
-            postsWidget(context, userPosts)
+            postsWidget(context, userPosts, userSocialSummary)
           ],
         ),
       ),
@@ -264,7 +264,9 @@ class SendMessageWidget extends StatelessWidget {
 }
 
 Widget postsWidget(
-    BuildContext context, ResponseResult<PostForReturn> userPosts) {
+    BuildContext context,
+    ResponseResult<PostForReturn> userPosts,
+    UserSocialSummary userSocialSummary) {
   if (userPosts != null)
     return ListView.builder(
       padding: EdgeInsets.zero,
@@ -272,7 +274,8 @@ Widget postsWidget(
       physics: NeverScrollableScrollPhysics(),
       itemCount: userPosts.result.length,
       itemBuilder: (context, index) {
-        return PostCard(userPosts.result[index], false, true);
+        return PostCard(userPosts.result[index], false, true,
+            userSocialSummary.user.referenceId);
       },
     );
   else

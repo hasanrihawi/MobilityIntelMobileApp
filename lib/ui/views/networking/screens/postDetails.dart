@@ -71,7 +71,7 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
               body: SingleChildScrollView(
                 child: Column(
                   children: [
-                    PostCard(widget.postForReturn, true, false),
+                    PostCard(widget.postForReturn, true, false, "user"),
                     ListView.builder(
                       shrinkWrap: true,
                       physics: NeverScrollableScrollPhysics(),

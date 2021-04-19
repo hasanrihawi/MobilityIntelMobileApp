@@ -2,6 +2,7 @@ import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/comment.dart';
 import 'package:MobilityIntelMobileApp/models/topic.dart';
 import 'package:MobilityIntelMobileApp/models/user.dart';
+import 'package:flutter_mentions/flutter_mentions.dart';
 
 class PostForReturn {
   final String referenceId;
@@ -12,6 +13,7 @@ class PostForReturn {
   final List<Comment> comments;
   final List<Topic> topics;
   final List<AttachmentForAdd> attachments;
+  final List<PostMentionForReturn> mentions;
   CurrentUserReaction currentUserReaction;
   int reactionLikeCount;
   PostForReturn(
@@ -22,6 +24,7 @@ class PostForReturn {
       this.description,
       this.comments,
       this.topics,
+      this.mentions,
       this.attachments,
       this.currentUserReaction,
       this.reactionLikeCount});
@@ -34,6 +37,7 @@ class PostForReturn {
       description: map['description'],
       comments: Comment.listFromJson(map['comments']),
       topics: Topic.listFromJson(map['topics']),
+      mentions: PostMentionForReturn.listFromJson(map['mentions']),
       currentUserReaction: map['currentUserReaction'] == null
           ? null
           : CurrentUserReaction.fromMap(map['currentUserReaction']),
@@ -46,5 +50,16 @@ class PostForReturn {
       return true;
     else
       return false;
+  }
+
+  String getRefrenceIdByName(String mentionName) {
+    if (mentions.isEmpty ||
+        mentions.where((e) => e.name == mentionName).isEmpty) return "";
+
+    var user = mentions.firstWhere((e) => e.name == mentionName);
+    if (user != null)
+      return user.referenceId;
+    else
+      return "";
   }
 }
