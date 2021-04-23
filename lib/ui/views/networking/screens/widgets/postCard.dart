@@ -354,7 +354,7 @@ class _PostCardState extends State<PostCard> {
   }
 
   _trailingBuild(BuildContext context) {
-    if (isDeleted) {
+    if (isDeleting) {
       return SizedBox(
           width: 20, height: 20, child: new CircularProgressIndicator());
     } else
@@ -392,6 +392,8 @@ class _PostCardState extends State<PostCard> {
           value: 1,
         ),
       ];
+    else
+      return List<PopupMenuEntry<int>>.empty();
   }
 
   showProfile(String w) {}
