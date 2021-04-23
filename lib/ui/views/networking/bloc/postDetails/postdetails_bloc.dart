@@ -1,5 +1,9 @@
 import 'dart:async';
 
+import 'package:MobilityIntelMobileApp/models/_index.dart';
+import 'package:MobilityIntelMobileApp/models/comment.dart';
+import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
+import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
@@ -13,14 +17,22 @@ class PostDetailsBloc extends Bloc<PostdetailsEvent, PostDetailsState> {
   Stream<PostDetailsState> mapEventToState(
     PostdetailsEvent event,
   ) async* {
-    // if (event is ProfileLoadScreenDataEvent) {
-    //   try {
-    //     var myUserInfo = await UserService().getUser();
-    //     bool isSelfProfile = true;
-    //   } on Exception catch (ex) {
-    //     yield Error(ErrorConstants.defaultError);
-    //     return;
-    //   }
-    // }
+    if (event is SaveNewCommentEvent) {
+      yield CommentAdding();
+
+      try {
+        var currentProfile = await UserService().getUser();
+        var comment =
+            await new RestApiService().addComment(event.commentForAdd);
+        Comment commentForReturn = Comment(
+            referenceId: comment.referenceId,
+            createdDate: comment.createdDate,
+            description: comment.description,
+            user: User.fromProfile(currentProfile));
+        yield CommentAdded(commentForReturn);
+      } on Exception catch (ex) {
+        yield Error("An error has been occurred, please try again later!");
+      }
+    }
   }
 }

@@ -1,3 +1,5 @@
+import 'package:MobilityIntelMobileApp/models/profile.dart';
+
 class User {
   final int id;
   final String referenceId;
@@ -50,5 +52,14 @@ class User {
   @override
   String toString() {
     return this.fullName;
+  }
+
+  static fromProfile(Profile currentProfile) {
+    return User(
+      businessName: currentProfile.businessName,
+      fullName: currentProfile.fullName,
+      imageUrl: currentProfile.imageUrl,
+      referenceId: currentProfile.referenceId,
+    );
   }
 }

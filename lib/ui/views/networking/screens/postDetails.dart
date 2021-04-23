@@ -6,6 +6,7 @@ import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postC
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class PostDetailsScreen extends StatefulWidget {
   final PostForReturn postForReturn;
@@ -18,6 +19,10 @@ class PostDetailsScreen extends StatefulWidget {
 class _PostDetailsScreenState extends State<PostDetailsScreen> {
   PostDetailsBloc postDetailsBloc;
   PostCardBloc postCardBloc;
+  bool postButtonActive = false;
+
+  ScrollController scrollController = ScrollController();
+  TextEditingController _commentController = TextEditingController();
 
   @override
   void initState() {
@@ -50,90 +55,147 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
   _buildPage(BuildContext context) {
     return BlocConsumer<PostDetailsBloc, PostDetailsState>(
         listener: (context, state) {
-          // if (state is AttachmentLoaded)
-          //   attachment = state.attachment;
+          EasyLoading.dismiss();
+          if (state is Error) {
+            EasyLoading.showError(state.errorMessage,
+                duration: Duration(seconds: 5));
+          } else if (state is CommentAdding) {
+            EasyLoading.show(
+                status: "Loading...", maskType: EasyLoadingMaskType.black);
+          } else if (state is CommentAdded) {
+            _commentController.text = "";
+            setState(() {
+              widget.postForReturn.comments.add(state.comment);
+            });
+            EasyLoading.showSuccess(
+                "Your Comment has been submitted successfully!",
+                duration: Duration(seconds: 3));
+            scrollController.animateTo(
+              0.0,
+              curve: Curves.easeOut,
+              duration: const Duration(milliseconds: 2000),
+            );
+          }
         },
-        builder: (context, state) => Scaffold(
-              resizeToAvoidBottomInset: false,
-              appBar: AppBar(
-                leading: BackButton(),
-                brightness: Brightness.dark,
-                centerTitle: true,
-                title: Text(
-                  "Post",
-                  style: TextStyle(color: Theme.of(context).textSelectionColor),
-                ),
-                iconTheme:
-                    IconThemeData(color: Theme.of(context).textSelectionColor),
-                elevation: 0.0,
-                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-              ),
-              body: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    PostCard(widget.postForReturn, true, false, "user"),
-                    ListView.builder(
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: widget.postForReturn.comments.length,
-                      itemBuilder: (context, index) {
-                        return CommentCard(
-                            widget.postForReturn.comments[index]);
-                      },
+        builder: (context, state) => Stack(
+              children: [
+                Scaffold(
+                  resizeToAvoidBottomInset: false,
+                  appBar: AppBar(
+                    leading: BackButton(),
+                    brightness: Brightness.dark,
+                    centerTitle: true,
+                    title: Text(
+                      "Post",
+                      style: TextStyle(
+                          color: Theme.of(context).textSelectionColor),
                     ),
-                    SizedBox(
-                      height: 5,
+                    iconTheme: IconThemeData(
+                        color: Theme.of(context).textSelectionColor),
+                    elevation: 0.0,
+                    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                  ),
+                  body: SingleChildScrollView(
+                    controller: scrollController,
+                    reverse: true,
+                    child: Column(
+                      children: [
+                        PostCard(widget.postForReturn, true, false, "user"),
+                        ListView.builder(
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemCount: widget.postForReturn.comments.length,
+                          itemBuilder: (context, index) {
+                            return CommentCard(
+                                widget.postForReturn.comments[index]);
+                          },
+                        ),
+                        SizedBox(
+                          height: 60,
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              ),
-              bottomNavigationBar: Card(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(maxHeight: 60),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: EdgeInsets.fromLTRB(15, 0, 0, 0),
-                        width: MediaQuery.of(context).size.width / 1.3,
-                        child: TextField(
-                          keyboardType: TextInputType.multiline,
-                          decoration: InputDecoration(
-                            border: InputBorder.none,
-                            focusedBorder: InputBorder.none,
-                            enabledBorder: InputBorder.none,
-                            errorBorder: InputBorder.none,
-                            disabledBorder: InputBorder.none,
-                            contentPadding: EdgeInsets.only(
-                                left: 15, bottom: 11, top: 11, right: 15),
-                            hintText: 'Write a comment..',
-                          ),
-                          minLines: 1,
-                          maxLines: 2,
-                        ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.only(right: 5),
-                        child: ElevatedButton.icon(
-                          onPressed: () async {},
-                          icon: Icon(CupertinoIcons.paperplane_fill, size: 15),
-                          style: ButtonStyle(
-                            backgroundColor:
-                                MaterialStateProperty.resolveWith<Color>(
-                              (Set<MaterialState> states) {
-                                if (states.contains(MaterialState.pressed))
-                                  return Theme.of(context).accentColor;
-                                return Theme.of(context)
-                                    .accentColor; // Use the component's default.
-                              },
-                            ),
-                          ),
-                          label: Text("Post"),
-                        ),
-                      )
-                    ],
                   ),
                 ),
-              ),
+                Positioned(
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                  left: 0.0,
+                  right: 0.0,
+                  child: Card(
+                    elevation: 5,
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: EdgeInsets.fromLTRB(15, 0, 0, 0),
+                          width: MediaQuery.of(context).size.width / 1.33,
+                          child: TextField(
+                            controller: _commentController,
+                            keyboardType: TextInputType.multiline,
+                            onChanged: (text) {
+                              if (text.length > 0) {
+                                setState(() {
+                                  postButtonActive = true;
+                                });
+                              } else {
+                                setState(() {
+                                  postButtonActive = false;
+                                });
+                              }
+                            },
+                            decoration: InputDecoration(
+                              border: InputBorder.none,
+                              focusedBorder: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              errorBorder: InputBorder.none,
+                              disabledBorder: InputBorder.none,
+                              contentPadding: EdgeInsets.only(
+                                  left: 15, bottom: 11, top: 11, right: 15),
+                              hintText: 'Write a comment..',
+                            ),
+                            minLines: 1,
+                            maxLines: 2,
+                          ),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.only(right: 5),
+                          child: ElevatedButton.icon(
+                            onPressed: postButtonActive
+                                ? () async {
+                                    postButtonActive = false;
+                                    FocusScope.of(context)
+                                        .requestFocus(FocusNode());
+                                    final postDetailsBloc =
+                                        BlocProvider.of<PostDetailsBloc>(
+                                            context);
+                                    CommentForAdd commentForAdd = CommentForAdd(
+                                        description: _commentController.text,
+                                        postReferenceId:
+                                            widget.postForReturn.referenceId);
+                                    postDetailsBloc.add(
+                                        SaveNewCommentEvent(commentForAdd));
+                                  }
+                                : null,
+                            icon:
+                                Icon(CupertinoIcons.paperplane_fill, size: 15),
+                            style: ButtonStyle(
+                              backgroundColor:
+                                  MaterialStateProperty.resolveWith<Color>(
+                                (Set<MaterialState> states) {
+                                  if (states.contains(MaterialState.pressed))
+                                    return Theme.of(context).accentColor;
+                                  return Theme.of(context)
+                                      .accentColor; // Use the component's default.
+                                },
+                              ),
+                            ),
+                            label: Text("Reply"),
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ));
   }
 }

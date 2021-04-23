@@ -15,3 +15,4 @@ export 'searchCriteria.dart';
 export 'attachmentForAdd.dart';
 export 'currentUserReaction.dart';
 export 'postMentionForReturn.dart';
+export 'commentForAdd.dart';
