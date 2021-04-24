@@ -56,7 +56,13 @@ dependencies:
   path_provider: 
   video_thumbnail: ^0.3.1
   flutter_svg: ^0.21.0+1
-  pubnub: ^3.2.0
+  # pubnub: ^3.2.0
+  firebase_core: ^1.0.3  
+  cloud_firestore: ^1.0.5
+  firebase_auth: ^1.1.0
+  firebase_storage: ^8.0.3
+  firebase_messaging: ^9.1.1
+  
 dev_dependencies:
   # flutter_native_splash: ^1.1.7+1
   flutter_test:

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 class OwnMessageCard extends StatelessWidget {
-  const OwnMessageCard({Key key, this.message}) : super(key: key);
+  const OwnMessageCard({Key key, this.message, this.time}) : super(key: key);
   final String message;
+  final String time;
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +16,7 @@ class OwnMessageCard extends StatelessWidget {
         child: Card(
           elevation: 1,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          color: Color(0xffdcf8c6),
+          color: Theme.of(context).accentColor,
           margin: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
           child: Stack(
             children: [
@@ -28,9 +29,7 @@ class OwnMessageCard extends StatelessWidget {
                 ),
                 child: Text(
                   message,
-                  style: TextStyle(
-                    fontSize: 16,
-                  ),
+                  style: TextStyle(fontSize: 16, color: Colors.white),
                 ),
               ),
               Positioned(
@@ -39,19 +38,15 @@ class OwnMessageCard extends StatelessWidget {
                 child: Row(
                   children: [
                     Text(
-                      "20:58",
+                      time,
                       style: TextStyle(
-                        fontSize: 13,
-                        color: Colors.grey[600],
+                        fontSize: 12,
+                        color: Colors.white,
                       ),
                     ),
                     SizedBox(
                       width: 5,
-                    ),
-                    Icon(
-                      Icons.done_all,
-                      size: 20,
-                    ),
+                    )
                   ],
                 ),
               ),

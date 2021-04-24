@@ -1,8 +1,10 @@
 import 'package:MobilityIntelMobileApp/ui/core/chat/register.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Model/ChatModel.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Pages/ChatPage.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:pubnub/pubnub.dart';
+import 'package:firebase_core/firebase_core.dart';
+// import 'package:pubnub/pubnub.dart';
 
 class Homescreen extends StatefulWidget {
   Homescreen({Key key, this.chatmodels, this.sourchat}) : super(key: key);
@@ -16,17 +18,18 @@ class Homescreen extends StatefulWidget {
 class _HomescreenState extends State<Homescreen>
     with SingleTickerProviderStateMixin {
   TabController _controller;
-  Channel myChannel;
-
+  // Channel myChannel;
+  int _limit = 20;
+  int _limitIncrement = 20;
   @override
   void initState() {
     super.initState();
-    var subscriptionPub = ChatRegistration.pubnub;
-    var subscription = subscriptionPub.subscribe(channels: {'test'});
+    // var subscriptionPub = ChatRegistration.pubnub;
+    // var subscription = subscriptionPub.subscribe(channels: {'test'});
 
-    subscription.messages.listen((message) {
-      print(message.originalMessage);
-    });
+    // subscription.messages.listen((message) {
+    // print(message.originalMessage);
+    // });
     _controller = TabController(length: 1, vsync: this, initialIndex: 0);
   }
 
@@ -46,8 +49,8 @@ class _HomescreenState extends State<Homescreen>
           IconButton(
             icon: Icon(Icons.search),
             onPressed: () async {
-              var rr = await ChatRegistration.pubnub
-                  .publish('test', {'message': 'My message!'});
+              // var rr = await ChatRegistration.pubnub
+              //     .publish('test', {'message': 'My message!'});
             },
             color: Theme.of(context).textSelectionColor,
           ),
@@ -104,7 +107,7 @@ class _HomescreenState extends State<Homescreen>
           ChatPage(
             chatmodels: widget.chatmodels,
             sourchat: widget.sourchat,
-          ),
+          )
         ],
       ),
     );
