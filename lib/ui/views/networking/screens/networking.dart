@@ -16,8 +16,11 @@ import 'package:flutter_sparkline/flutter_sparkline.dart';
 import 'package:lazy_load_scrollview/lazy_load_scrollview.dart';
 import 'package:shimmer/shimmer.dart';
 
-// ignore: must_be_immutable
 class Networking extends StatefulWidget {
+  NetworkingWidgetState createState() => NetworkingWidgetState();
+}
+
+class NetworkingWidgetState extends State<Networking> {
   NetworkingBloc networkingBloc;
   int skip;
   int take;
@@ -27,31 +30,28 @@ class Networking extends StatefulWidget {
   UserSocialSummary userInfo;
 
   List<BrandsDaily> brandsDailyList;
-  NetworkingWidgetState createState() => NetworkingWidgetState();
-}
 
-class NetworkingWidgetState extends State<Networking> {
   bool loadCard = true;
   PostCardBloc postCardBloc;
   SearchBar searchBar;
 
   Future loadMore() async {
-    if (widget.skip >= widget.totalItems) return;
+    if (skip >= totalItems) return;
     setState(() {
-      widget._isLazyLoading = true;
+      _isLazyLoading = true;
     });
-    widget.skip += 20;
+    skip += 20;
     // widget.take += 20;
-    widget.networkingBloc.add(LoadMoreDataEvent(widget.skip, widget.take));
+    networkingBloc.add(LoadMoreDataEvent(skip, take));
   }
 
   @override
   void initState() {
-    widget.networkingBloc = NetworkingBloc();
+    networkingBloc = NetworkingBloc();
     postCardBloc = PostCardBloc();
-    widget.skip = 0;
-    widget.take = 20;
-    widget.networkingBloc.add(LoadScreenDataEvent(widget.skip, widget.take));
+    skip = 0;
+    take = 20;
+    networkingBloc.add(LoadScreenDataEvent(skip, take));
     searchBar = new SearchBar(
         setState: setState,
         hintText: 'Find Post ...',
@@ -63,7 +63,7 @@ class NetworkingWidgetState extends State<Networking> {
   @override
   void dispose() {
     super.dispose();
-    widget.networkingBloc.close();
+    networkingBloc.close();
   }
 
   Widget build(BuildContext context) {
@@ -71,7 +71,7 @@ class NetworkingWidgetState extends State<Networking> {
     return MultiBlocProvider(
       providers: [
         BlocProvider<NetworkingBloc>(
-          create: (context) => widget.networkingBloc,
+          create: (context) => networkingBloc,
         ),
         BlocProvider<PostCardBloc>(
           create: (context) => postCardBloc,
@@ -80,21 +80,22 @@ class NetworkingWidgetState extends State<Networking> {
       child: BlocConsumer<NetworkingBloc, NetworkingState>(
         listener: (context, state) {
           if (state is NetworkingLoadingFinished) {
-            widget.userInfo = state.userInfo;
-            widget.globalPosts = state.globalPosts;
-            widget.brandsDailyList = state.brandsDailyList;
-            widget.totalItems = state.globalPosts.totalCount;
+            userInfo = state.userInfo;
+            globalPosts = state.globalPosts;
+            brandsDailyList = state.brandsDailyList;
+            totalItems = state.globalPosts.totalCount;
           } else if (state is LoadMoreDataFinished) {
-            widget.globalPosts.result.addAll(state.globalPosts.result);
-            widget.totalItems = state.globalPosts.totalCount;
+            globalPosts.result.addAll(state.globalPosts.result);
+            totalItems = state.globalPosts.totalCount;
             setState(() {
-              widget._isLazyLoading = false;
+              _isLazyLoading = false;
             });
           }
         },
         builder: (context, state) => Scaffold(
           appBar: searchBar.build(context),
-          body: postsWidget(context, state, widget.userInfo, widget, loadMore),
+          body: postsWidget(context, state, userInfo, widget, loadMore,
+              networkingBloc, globalPosts, _isLazyLoading, brandsDailyList),
         ),
       ),
     );
@@ -118,35 +119,43 @@ class NetworkingWidgetState extends State<Networking> {
   }
 }
 
-Widget postsWidget(BuildContext context, NetworkingState state,
-    UserSocialSummary userInfo, Networking widget, Future Function() loadMore) {
+Widget postsWidget(
+    BuildContext context,
+    NetworkingState state,
+    UserSocialSummary userInfo,
+    Networking widget,
+    Future Function() loadMore,
+    NetworkingBloc networkingBloc,
+    ResponseResult<PostForReturn> globalPosts,
+    bool isLazyLoading,
+    List<BrandsDaily> brandsDailyList) {
   if (state is NetworkingLoadingFinished ||
       state is LoadMoreDataFinished ||
       state is LoadMoreDataLoading)
     return Stack(
       children: [
         LazyLoadScrollView(
-          isLoading: widget._isLazyLoading,
+          isLoading: isLazyLoading,
           onEndOfPage: () => loadMore(),
           child: Scrollbar(
             child: ListView(
               children: [
-                marketRatioWidget(context, state, widget),
-                NewPostBox(userInfo, widget.networkingBloc, ProfileBloc()),
+                marketRatioWidget(context, state, brandsDailyList),
+                NewPostBox(userInfo, networkingBloc, ProfileBloc()),
                 ListView.builder(
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
-                  itemCount: widget.globalPosts?.result?.length,
+                  itemCount: globalPosts?.result?.length,
                   itemBuilder: (context, index) {
-                    return PostCard(widget.globalPosts.result[index], true,
-                        true, widget.userInfo.user.referenceId);
+                    return PostCard(globalPosts.result[index], true, true,
+                        userInfo.user.referenceId);
                   },
                 ),
               ],
             ),
           ),
         ),
-        if (widget._isLazyLoading)
+        if (isLazyLoading)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: Align(
@@ -156,17 +165,21 @@ Widget postsWidget(BuildContext context, NetworkingState state,
       ],
     );
   else
-    return ListView.builder(
-      shrinkWrap: true,
-      itemCount: 5,
-      itemBuilder: (context, index) {
-        if (index == 0)
-          return marketRatioWidget(context, state, widget);
-        else if (index == 1)
-          return NewPostBox(userInfo, widget.networkingBloc, ProfileBloc());
-        else
-          return PostCardLoading();
-      },
+    return Scrollbar(
+      child: ListView(
+        children: [
+          marketRatioWidget(context, state, brandsDailyList),
+          NewPostBox(userInfo, networkingBloc, ProfileBloc()),
+          ListView.builder(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            itemCount: 5,
+            itemBuilder: (context, index) {
+              return PostCardLoading();
+            },
+          ),
+        ],
+      ),
     );
 }
 
@@ -286,13 +299,13 @@ class PostCardLoading extends StatelessWidget {
   }
 }
 
-Widget marketRatioWidget(
-    BuildContext context, NetworkingState state, Networking widget) {
+Widget marketRatioWidget(BuildContext context, NetworkingState state,
+    List<BrandsDaily> brandsDailyList) {
   if (state is NetworkingLoadingFinished ||
       state is LoadMoreDataFinished ||
-      state is LoadMoreDataLoading) if (widget.brandsDailyList !=
+      state is LoadMoreDataLoading) if (brandsDailyList !=
           null &&
-      widget.brandsDailyList.length > 0)
+      brandsDailyList.length > 0)
     return ConstrainedBox(
         constraints: BoxConstraints(maxHeight: 80),
         child: GridView.count(
@@ -305,8 +318,8 @@ Widget marketRatioWidget(
             crossAxisCount: 1,
             primary: false,
             children: List.generate(
-              widget.brandsDailyList?.length,
-              (index) => RatioCard(widget.brandsDailyList[index]),
+              brandsDailyList?.length,
+              (index) => RatioCard(brandsDailyList[index]),
             )));
   else
     return Stack(

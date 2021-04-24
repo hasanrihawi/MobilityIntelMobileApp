@@ -141,6 +141,7 @@ class NewPostBox extends StatelessWidget {
         ),
         GestureDetector(
             onTap: () async {
+              if (userInfo == null) return;
               Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (context) {

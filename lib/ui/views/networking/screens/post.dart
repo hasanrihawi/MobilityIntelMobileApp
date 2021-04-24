@@ -256,6 +256,8 @@ class PostState extends State<Post> {
                           child: ElevatedButton.icon(
                             onPressed: postButtonActive
                                 ? () async {
+                                    FocusScope.of(context)
+                                        .requestFocus(FocusNode());
                                     final postBloc =
                                         BlocProvider.of<PostBloc>(context);
                                     PostForAdd postForAdd = PostForAdd(
