@@ -85,7 +85,7 @@ class PostState extends State<Post> {
                 "Your Post has been submitted successfully!",
                 duration: Duration(seconds: 5));
             Navigator.maybePop(context);
-            widget.networkingBloc.add(LoadScreenDataEvent());
+            widget.networkingBloc.add(LoadScreenDataEvent(0, 100));
             widget.profileBloc.add(
                 ProfileLoadScreenDataEvent(widget.userInfo.user.referenceId));
           }

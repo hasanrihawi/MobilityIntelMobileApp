@@ -13,24 +13,45 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sparkline/flutter_sparkline.dart';
+import 'package:lazy_load_scrollview/lazy_load_scrollview.dart';
 import 'package:shimmer/shimmer.dart';
 
+// ignore: must_be_immutable
 class Networking extends StatefulWidget {
+  NetworkingBloc networkingBloc;
+  int skip;
+  int take;
+  int totalItems;
+  bool _isLazyLoading = false;
+  ResponseResult<PostForReturn> globalPosts = ResponseResult<PostForReturn>();
+  UserSocialSummary userInfo;
+
+  List<BrandsDaily> brandsDailyList;
   NetworkingWidgetState createState() => NetworkingWidgetState();
 }
 
 class NetworkingWidgetState extends State<Networking> {
   bool loadCard = true;
-  NetworkingBloc networkingBloc;
   PostCardBloc postCardBloc;
   SearchBar searchBar;
-  ResponseResult<PostForReturn> globalPosts;
-  UserSocialSummary userInfo;
+
+  Future loadMore() async {
+    if (widget.skip >= widget.totalItems) return;
+    setState(() {
+      widget._isLazyLoading = true;
+    });
+    widget.skip += 20;
+    // widget.take += 20;
+    widget.networkingBloc.add(LoadMoreDataEvent(widget.skip, widget.take));
+  }
+
   @override
   void initState() {
-    networkingBloc = NetworkingBloc();
+    widget.networkingBloc = NetworkingBloc();
     postCardBloc = PostCardBloc();
-    networkingBloc.add(LoadScreenDataEvent());
+    widget.skip = 0;
+    widget.take = 20;
+    widget.networkingBloc.add(LoadScreenDataEvent(widget.skip, widget.take));
     searchBar = new SearchBar(
         setState: setState,
         hintText: 'Find Post ...',
@@ -42,7 +63,7 @@ class NetworkingWidgetState extends State<Networking> {
   @override
   void dispose() {
     super.dispose();
-    networkingBloc.close();
+    widget.networkingBloc.close();
   }
 
   Widget build(BuildContext context) {
@@ -50,7 +71,7 @@ class NetworkingWidgetState extends State<Networking> {
     return MultiBlocProvider(
       providers: [
         BlocProvider<NetworkingBloc>(
-          create: (context) => networkingBloc,
+          create: (context) => widget.networkingBloc,
         ),
         BlocProvider<PostCardBloc>(
           create: (context) => postCardBloc,
@@ -59,40 +80,22 @@ class NetworkingWidgetState extends State<Networking> {
       child: BlocConsumer<NetworkingBloc, NetworkingState>(
         listener: (context, state) {
           if (state is NetworkingLoadingFinished) {
-            userInfo = state.userInfo;
-            globalPosts = state.globalPosts;
+            widget.userInfo = state.userInfo;
+            widget.globalPosts = state.globalPosts;
+            widget.brandsDailyList = state.brandsDailyList;
+            widget.totalItems = state.globalPosts.totalCount;
+          } else if (state is LoadMoreDataFinished) {
+            widget.globalPosts.result.addAll(state.globalPosts.result);
+            widget.totalItems = state.globalPosts.totalCount;
+            setState(() {
+              widget._isLazyLoading = false;
+            });
           }
         },
-        builder: (context, state) => buildScaffold(context, state),
-      ),
-    );
-  }
-
-  Scaffold buildScaffold(BuildContext context, NetworkingState state) {
-    return Scaffold(
-      appBar: searchBar.build(context),
-      body: CustomScrollView(
-        slivers: <Widget>[
-          SliverAppBar(
-            pinned: false,
-            snap: false,
-            floating: false,
-            stretch: true,
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-            expandedHeight: 220.0,
-            flexibleSpace: FlexibleSpaceBar(
-              background: Column(
-                children: [
-                  marketRatioWidget(context, state),
-                  NewPostBox(userInfo, networkingBloc, ProfileBloc()),
-                ],
-              ),
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: postsWidget(context, state),
-          ),
-        ],
+        builder: (context, state) => Scaffold(
+          appBar: searchBar.build(context),
+          body: postsWidget(context, state, widget.userInfo, widget, loadMore),
+        ),
       ),
     );
   }
@@ -115,24 +118,54 @@ class NetworkingWidgetState extends State<Networking> {
   }
 }
 
-Widget postsWidget(BuildContext context, NetworkingState state) {
-  if (state is NetworkingLoadingFinished)
-    return ListView.builder(
-      shrinkWrap: true,
-      physics: NeverScrollableScrollPhysics(),
-      itemCount: state.globalPosts.result.length,
-      itemBuilder: (context, index) {
-        return PostCard(state.globalPosts.result[index], true, true,
-            state.userInfo.user.referenceId);
-      },
+Widget postsWidget(BuildContext context, NetworkingState state,
+    UserSocialSummary userInfo, Networking widget, Future Function() loadMore) {
+  if (state is NetworkingLoadingFinished ||
+      state is LoadMoreDataFinished ||
+      state is LoadMoreDataLoading)
+    return Stack(
+      children: [
+        LazyLoadScrollView(
+          isLoading: widget._isLazyLoading,
+          onEndOfPage: () => loadMore(),
+          child: Scrollbar(
+            child: ListView(
+              children: [
+                marketRatioWidget(context, state, widget),
+                NewPostBox(userInfo, widget.networkingBloc, ProfileBloc()),
+                ListView.builder(
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemCount: widget.globalPosts?.result?.length,
+                  itemBuilder: (context, index) {
+                    return PostCard(widget.globalPosts.result[index], true,
+                        true, widget.userInfo.user.referenceId);
+                  },
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (widget._isLazyLoading)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Align(
+                alignment: Alignment.bottomCenter,
+                child: CircularProgressIndicator()),
+          )
+      ],
     );
   else
     return ListView.builder(
       shrinkWrap: true,
-      physics: NeverScrollableScrollPhysics(),
-      itemCount: 3,
+      itemCount: 5,
       itemBuilder: (context, index) {
-        return PostCardLoading();
+        if (index == 0)
+          return marketRatioWidget(context, state, widget);
+        else if (index == 1)
+          return NewPostBox(userInfo, widget.networkingBloc, ProfileBloc());
+        else
+          return PostCardLoading();
       },
     );
 }
@@ -253,8 +286,13 @@ class PostCardLoading extends StatelessWidget {
   }
 }
 
-Widget marketRatioWidget(BuildContext context, NetworkingState state) {
-  if (state is NetworkingLoadingFinished) if (state.brandsDailyList.length > 0)
+Widget marketRatioWidget(
+    BuildContext context, NetworkingState state, Networking widget) {
+  if (state is NetworkingLoadingFinished ||
+      state is LoadMoreDataFinished ||
+      state is LoadMoreDataLoading) if (widget.brandsDailyList !=
+          null &&
+      widget.brandsDailyList.length > 0)
     return ConstrainedBox(
         constraints: BoxConstraints(maxHeight: 80),
         child: GridView.count(
@@ -267,8 +305,8 @@ Widget marketRatioWidget(BuildContext context, NetworkingState state) {
             crossAxisCount: 1,
             primary: false,
             children: List.generate(
-              state.brandsDailyList.length,
-              (index) => RatioCard(state.brandsDailyList[index]),
+              widget.brandsDailyList?.length,
+              (index) => RatioCard(widget.brandsDailyList[index]),
             )));
   else
     return Stack(
