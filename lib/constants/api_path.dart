@@ -16,6 +16,7 @@ class ApiPath {
   static const String verifyPhoneNumber = "/users/VerifyPhoneNumber";
   static const String brands_Daily = "/BrandsDaily";
   static const String posts = "/Posts";
+  static const String comments = "/Comments";
   static const String resources = "/resources";
   static const String likePost = "/Reactions/post/{postReferenceId}/like";
   static const String socialSummary = "/socialSummary";
@@ -23,4 +24,5 @@ class ApiPath {
       "/SocialSummary/user/{referenceId}";
   static const String userFollowing =
       "/userFollowing?referenceId={referenceId}";
+  static const String post_delete = "/Posts/{referenceId}";
 }

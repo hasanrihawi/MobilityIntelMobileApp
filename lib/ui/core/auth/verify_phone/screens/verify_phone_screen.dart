@@ -5,11 +5,11 @@ import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/verify_phone/bloc/verify_phone_bloc_public.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/flatRoundedButton.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/app_dialogs.dart';
+import 'package:easy_mask/easy_mask.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 class VerifyPhoneScreen extends StatefulWidget {
   @override
@@ -177,9 +177,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                                     controller: _CodeController,
                                     keyboardType: TextInputType.number,
                                     inputFormatters: <TextInputFormatter>[
-                                      new MaskTextInputFormatter(
-                                          mask: '######',
-                                          filter: {"#": RegExp(r'[0-9]')})
+                                      TextInputMask(mask: '999999')
                                     ],
                                     autocorrect: false,
                                     autofocus: true,

@@ -2,6 +2,7 @@ import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/response_result.dart';
 import 'package:MobilityIntelMobileApp/models/post.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/networking_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/profile_bloc/profile_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/NewPostBox.dart';
@@ -34,7 +35,7 @@ class _ProfileState extends State<NetworkProfile> {
   void initState() {
     profileBloc = ProfileBloc();
     postCardBloc = PostCardBloc();
-    profileBloc.add(LoadScreenDataEvent(userId));
+    profileBloc.add(ProfileLoadScreenDataEvent(userId));
     super.initState();
   }
 
@@ -124,8 +125,9 @@ class _ProfileState extends State<NetworkProfile> {
                 profile(context, userSocialSummary),
               ],
             ),
-            if (isSelfProfile) NewPostBox(userSocialSummary),
-            postsWidget(context, userPosts)
+            if (isSelfProfile)
+              NewPostBox(userSocialSummary, NetworkingBloc(), profileBloc),
+            postsWidget(context, userPosts, userSocialSummary)
           ],
         ),
       ),
@@ -262,7 +264,9 @@ class SendMessageWidget extends StatelessWidget {
 }
 
 Widget postsWidget(
-    BuildContext context, ResponseResult<PostForReturn> userPosts) {
+    BuildContext context,
+    ResponseResult<PostForReturn> userPosts,
+    UserSocialSummary userSocialSummary) {
   if (userPosts != null)
     return ListView.builder(
       padding: EdgeInsets.zero,
@@ -270,7 +274,8 @@ Widget postsWidget(
       physics: NeverScrollableScrollPhysics(),
       itemCount: userPosts.result.length,
       itemBuilder: (context, index) {
-        return PostCard(userPosts.result[index], false);
+        return PostCard(userPosts.result[index], false, true,
+            userSocialSummary.user.referenceId);
       },
     );
   else

@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:MobilityIntelMobileApp/constants/api_path.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
+import 'package:MobilityIntelMobileApp/models/comment.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/models/userTopics.dart';
 import 'package:dio/dio.dart';
@@ -90,6 +91,18 @@ class RestApiService {
 
     if (response.statusCode == HttpStatus.ok) {
       result = PostForReturn.fromMap(response.data);
+    }
+
+    return result;
+  }
+
+  Future<Comment> addComment(CommentForAdd commentForAdd) async {
+    final response =
+        await _dio.put(ApiPath.comments, data: commentForAdd.toJson());
+    Comment result;
+
+    if (response.statusCode == HttpStatus.ok) {
+      result = Comment.fromMap(response.data);
     }
 
     return result;
@@ -237,6 +250,11 @@ class RestApiService {
   Future unlikePost(String postId) async {
     return await _dio
         .delete(ApiPath.likePost.replaceFirst("{postReferenceId}", postId));
+  }
+
+  Future deletePost(String postId) async {
+    return await _dio
+        .delete(ApiPath.post_delete.replaceFirst("{referenceId}", postId));
   }
 
   ResponseResult<T> _convertToModel<T>(

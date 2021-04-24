@@ -2,7 +2,9 @@ import 'dart:io';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/mention_bloc/mention_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/networking_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_bloc/post_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/profile_bloc/profile_bloc.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/ui_utils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
@@ -16,20 +18,21 @@ import 'package:video_thumbnail/video_thumbnail.dart';
 
 class Post extends StatefulWidget {
   final UserSocialSummary userInfo;
-
-  const Post({Key key, this.userInfo}) : super(key: key);
+  final NetworkingBloc networkingBloc;
+  final ProfileBloc profileBloc;
+  Post({Key key, this.userInfo, this.networkingBloc, this.profileBloc})
+      : super(key: key);
 
   @override
   State<Post> createState() {
-    return PostState(userInfo);
+    return PostState();
   }
 }
 
 class PostState extends State<Post> {
   GlobalKey<FlutterMentionsState> key = GlobalKey<FlutterMentionsState>();
-  final UserSocialSummary userInfo;
 
-  PostState(this.userInfo);
+  PostState();
   @override
   void initState() {
     super.initState();
@@ -81,6 +84,10 @@ class PostState extends State<Post> {
             EasyLoading.showSuccess(
                 "Your Post has been submitted successfully!",
                 duration: Duration(seconds: 5));
+            Navigator.maybePop(context);
+            widget.networkingBloc.add(LoadScreenDataEvent());
+            widget.profileBloc.add(
+                ProfileLoadScreenDataEvent(widget.userInfo.user.referenceId));
           }
         },
         builder: (context, state) => Scaffold(
@@ -110,14 +117,15 @@ class PostState extends State<Post> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            if (userInfo != null)
+                            if (widget.userInfo != null)
                               Padding(
                                 padding: EdgeInsets.only(top: 10),
                                 child: Container(
                                   height: 50.0,
                                   width: 50.0,
                                   child: CachedNetworkImage(
-                                    imageUrl: userInfo.user.imageUrl ?? "",
+                                    imageUrl:
+                                        widget.userInfo?.user?.imageUrl ?? "",
                                     imageBuilder: (context, imageProvider) =>
                                         Container(
                                       decoration: BoxDecoration(
@@ -137,7 +145,9 @@ class PostState extends State<Post> {
                                       backgroundColor: Theme.of(context)
                                           .accentColor
                                           .withOpacity(0.4),
-                                      child: Text(userInfo.user.fullName),
+                                      child: Text(
+                                          widget.userInfo?.user?.fullName ??
+                                              ""),
                                     ),
                                   ),
                                 ),
@@ -152,7 +162,7 @@ class PostState extends State<Post> {
                               child: Row(
                                 children: [
                                   Text(
-                                    userInfo.user.fullName,
+                                    widget.userInfo?.user?.fullName ?? "",
                                     style:
                                         TextStyle(fontWeight: FontWeight.w900),
                                   ),
@@ -160,7 +170,8 @@ class PostState extends State<Post> {
                                     width: 5,
                                   ),
                                   Text(
-                                    '@' + userInfo.user.businessName,
+                                    '@' + widget.userInfo?.user?.businessName ??
+                                        "",
                                     style: TextStyle(fontSize: 11),
                                   ),
                                 ],

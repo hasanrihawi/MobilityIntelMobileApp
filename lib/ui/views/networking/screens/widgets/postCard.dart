@@ -12,8 +12,11 @@ import 'package:timeago/timeago.dart' as timeago;
 class PostCard extends StatefulWidget {
   final PostForReturn item;
   final bool isNavigationEnabled;
+  final bool isCommentsNavigationEnabled;
 
-  const PostCard(this.item, this.isNavigationEnabled);
+  final String userReferenceId;
+  const PostCard(this.item, this.isNavigationEnabled,
+      this.isCommentsNavigationEnabled, this.userReferenceId);
 
   @override
   _PostCardState createState() => _PostCardState();
@@ -21,6 +24,8 @@ class PostCard extends StatefulWidget {
 
 class _PostCardState extends State<PostCard> {
   bool loading = false;
+  bool isDeleted = false;
+  bool isDeleting = false;
 
   @override
   Widget build(BuildContext context) {
@@ -46,66 +51,51 @@ class _PostCardState extends State<PostCard> {
             if (state.referenceId != widget.item.referenceId) return;
 
             loading = true;
+          } else if (state is PostCardDeleting) {
+            if (state.referenceId != widget.item.referenceId) return;
+
+            isDeleting = true;
+          } else if (state is PostCardDeleted) {
+            if (state.referenceId != widget.item.referenceId) return;
+
+            isDeleted = true;
           }
         },
         builder: (context, state) => _buildBody(context));
   }
 
   Container _buildBody(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.fromLTRB(5, 5, 5, 0),
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: Column(
-          children: [
-            ListTile(
-              leading: Container(
-                width: 50,
-                height: 50,
-                child: GestureDetector(
-                  child: CachedNetworkImage(
-                    imageUrl: widget.item.user.imageUrl ?? "",
-                    imageBuilder: (context, imageProvider) => Container(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        image: DecorationImage(
-                          image: imageProvider,
-                          fit: BoxFit.fill,
+    if (isDeleted) {
+      return Container();
+    } else {
+      return Container(
+          padding: EdgeInsets.fromLTRB(5, 5, 5, 0),
+          child: Card(
+            clipBehavior: Clip.antiAlias,
+            child: Column(children: [
+              ListTile(
+                leading: Container(
+                  width: 50,
+                  height: 50,
+                  child: GestureDetector(
+                    child: CachedNetworkImage(
+                      imageUrl: widget.item.user.imageUrl ?? "",
+                      imageBuilder: (context, imageProvider) => Container(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          image: DecorationImage(
+                            image: imageProvider,
+                            fit: BoxFit.fill,
+                          ),
                         ),
                       ),
-                    ),
-                    placeholder: (context, url) => CircularProgressIndicator(),
-                    errorWidget: (context, url, error) => CircleAvatar(
-                      foregroundColor: Theme.of(context).textSelectionColor,
-                      backgroundColor:
-                          Theme.of(context).accentColor.withOpacity(0.4),
-                      child: Text(widget.item.user.fullName[0]),
-                    ),
-                  ),
-                  onTap: () async {
-                    if (!widget.isNavigationEnabled) return;
-                    await Application.router.navigateTo(
-                      context,
-                      Routes.networkingProfile,
-                      routeSettings: RouteSettings(
-                        arguments: widget.item.user.referenceId,
-                      ),
-                    );
-                  },
-                ),
-              ),
-              title: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  GestureDetector(
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(maxWidth: 140),
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          widget.item.user.fullName,
-                          style: TextStyle(fontWeight: FontWeight.w900),
-                        ),
+                      placeholder: (context, url) =>
+                          CircularProgressIndicator(),
+                      errorWidget: (context, url, error) => CircleAvatar(
+                        foregroundColor: Theme.of(context).textSelectionColor,
+                        backgroundColor:
+                            Theme.of(context).accentColor.withOpacity(0.4),
+                        child: Text(widget.item.user.fullName[0]),
                       ),
                     ),
                     onTap: () async {
@@ -119,199 +109,229 @@ class _PostCardState extends State<PostCard> {
                       );
                     },
                   ),
-                  SizedBox(
-                    width: 2,
-                  ),
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: 80),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        '@' + widget.item.user?.businessName ?? "",
-                        style: TextStyle(fontSize: 11),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              trailing: PopupMenuButton(
-                icon: Icon(
-                  CupertinoIcons.ellipsis,
-                  size: 20,
                 ),
-                itemBuilder: (context) => [
-                  PopupMenuItem(
-                    child: Text("Follow"),
-                  ),
-                  PopupMenuItem(
-                    child: Text("Delete"),
-                  ),
-                ],
+                title: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    GestureDetector(
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: 140),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            widget.item.user.fullName,
+                            style: TextStyle(fontWeight: FontWeight.w900),
+                          ),
+                        ),
+                      ),
+                      onTap: () async {
+                        if (!widget.isNavigationEnabled) return;
+                        await Application.router.navigateTo(
+                          context,
+                          Routes.networkingProfile,
+                          routeSettings: RouteSettings(
+                            arguments: widget.item.user.referenceId,
+                          ),
+                        );
+                      },
+                    ),
+                    SizedBox(
+                      width: 2,
+                    ),
+                    GestureDetector(
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: 80),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            '@' + widget.item.user?.businessName ?? "",
+                            style: TextStyle(fontSize: 11),
+                          ),
+                        ),
+                      ),
+                      onTap: () async {
+                        if (!widget.isNavigationEnabled) return;
+                        var businessName = widget.item.user?.businessName ?? "";
+                        if (businessName == null || businessName.isEmpty)
+                          return;
+
+                        Application.router.navigateTo(
+                            context,
+                            Routes.businessProfile
+                                .replaceFirst(":name", businessName));
+                      },
+                    ),
+                  ],
+                ),
+                trailing: _trailingBuild(context),
+                subtitle: Text(
+                  timeago.format(widget.item.createdDate.toLocal()),
+                ),
               ),
-              subtitle: Text(
-                timeago.format(widget.item.createdDate.toLocal()),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(15, 5, 15, 5),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text.rich(
-                  TextSpan(
-                      text: '',
-                      children: widget.item.description.split(' ').map((w) {
-                        if (w.trim().startsWith('@') && w.length > 1) {
-                          return TextSpan(
-                            text: ' ' + w,
-                            style: TextStyle(
-                                color: Colors.blue,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w100),
-                            recognizer: new TapGestureRecognizer()
-                              ..onTap = () async {
-                                if (!widget.isNavigationEnabled) return;
-                                await Application.router.navigateTo(
-                                  context,
-                                  Routes.networkingProfile,
-                                  routeSettings: RouteSettings(
-                                    arguments: widget.item.user.referenceId,
-                                  ),
-                                );
-                              },
-                          );
-                        } else if (w.trim().startsWith('#') && w.length > 1) {
-                          return TextSpan(
-                            text: ' ' + w,
-                            style: TextStyle(
-                                color: Colors.blue,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w100),
-                            recognizer: new TapGestureRecognizer()
-                              ..onTap = () async {
-                                if (!widget.isNavigationEnabled) return;
-                                // await Application.router.navigateTo(
-                                //   context,
-                                //   Routes.networkingProfile,
-                                //   routeSettings: RouteSettings(
-                                //     arguments: widget.item.user.referenceId,
-                                //   ),
-                                // );
-                              },
-                          );
-                        } else
-                          return TextSpan(
+              Padding(
+                padding: const EdgeInsets.fromLTRB(15, 5, 15, 5),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text.rich(
+                    TextSpan(
+                        text: '',
+                        children: widget.item.description.split(' ').map((w) {
+                          if (w.trim().startsWith('@') && w.length > 1) {
+                            return TextSpan(
                               text: ' ' + w,
                               style: TextStyle(
-                                  fontSize: 14, fontWeight: FontWeight.w100));
-                      }).toList()),
+                                  color: Colors.blue,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w100),
+                              recognizer: new TapGestureRecognizer()
+                                ..onTap = () async {
+                                  if (!widget.isNavigationEnabled) return;
+                                  var mention = w
+                                      .replaceAll("@", "")
+                                      .replaceAll("_", " ");
+                                  var userReferneceId =
+                                      widget.item.getRefrenceIdByName(mention);
+                                  if (userReferneceId.isNotEmpty)
+                                    await Application.router.navigateTo(
+                                      context,
+                                      Routes.networkingProfile,
+                                      routeSettings: RouteSettings(
+                                        arguments: userReferneceId,
+                                      ),
+                                    );
+                                },
+                            );
+                          } else if (w.trim().startsWith('#') && w.length > 1) {
+                            return TextSpan(
+                              text: ' ' + w,
+                              style: TextStyle(
+                                  color: Colors.blue,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w100),
+                              recognizer: new TapGestureRecognizer()
+                                ..onTap = () async {
+                                  if (!widget.isNavigationEnabled) return;
+                                  // await Application.router.navigateTo(
+                                  //   context,
+                                  //   Routes.networkingProfile,
+                                  //   routeSettings: RouteSettings(
+                                  //     arguments: widget.item.user.referenceId,
+                                  //   ),
+                                  // );
+                                },
+                            );
+                          } else
+                            return TextSpan(
+                                text: ' ' + w,
+                                style: TextStyle(
+                                    fontSize: 14, fontWeight: FontWeight.w100));
+                        }).toList()),
+                  ),
                 ),
               ),
-            ),
-            if (widget.item.attachments.length > 0 &&
-                widget.item.attachments[0].type == FileType.image)
-              Container(
-                  padding: EdgeInsets.fromLTRB(15, 5, 15, 5),
+              if (widget.item.attachments.length > 0 &&
+                  widget.item.attachments[0].type == FileType.image)
+                Container(
+                    padding: EdgeInsets.fromLTRB(15, 5, 15, 5),
+                    child: GestureDetector(
+                        child: Hero(
+                          tag: widget.item.referenceId,
+                          child: Image.network(
+                            widget.item.attachments == null ||
+                                    widget.item.attachments.length == 0
+                                ? ""
+                                : widget.item.attachments[0].thumbUrl,
+                            fit: BoxFit.fitHeight,
+                          ),
+                        ),
+                        onTap: () async {
+                          await Application.router.navigateTo(
+                            context,
+                            Routes.imagePreview,
+                            routeSettings: RouteSettings(
+                              arguments: widget.item,
+                            ),
+                          );
+                        })),
+              if (widget.item.attachments.length > 0 &&
+                  widget.item.attachments[0].type == FileType.video)
+                Container(
+                  padding: EdgeInsets.fromLTRB(15, 10, 15, 10),
+                  width: 300,
                   child: GestureDetector(
-                      child: Hero(
-                        tag: widget.item.referenceId,
-                        child: Image.network(
-                          widget.item.attachments == null ||
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Image.network(widget.item.attachments == null ||
                                   widget.item.attachments.length == 0
                               ? ""
-                              : widget.item.attachments[0].thumbUrl,
-                          fit: BoxFit.fitHeight,
-                        ),
+                              : widget.item.attachments[0].thumbUrl),
+                          Icon(
+                            CupertinoIcons.play_circle,
+                            color: Theme.of(context).textSelectionColor,
+                            size: 60,
+                          ),
+                        ],
                       ),
                       onTap: () async {
                         await Application.router.navigateTo(
                           context,
-                          Routes.imagePreview,
+                          Routes.videoPreview,
                           routeSettings: RouteSettings(
                             arguments: widget.item,
                           ),
                         );
-                      })),
-            if (widget.item.attachments.length > 0 &&
-                widget.item.attachments[0].type == FileType.video)
-              Container(
-                padding: EdgeInsets.fromLTRB(15, 10, 15, 10),
-                width: 300,
-                child: GestureDetector(
-                    child: Stack(
-                      alignment: Alignment.center,
+                      }),
+                ),
+              Padding(
+                padding: const EdgeInsets.only(left: 5),
+                child: Row(
+                  children: [
+                    Row(
                       children: [
-                        Image.network(widget.item.attachments == null ||
-                                widget.item.attachments.length == 0
-                            ? ""
-                            : widget.item.attachments[0].thumbUrl),
-                        Icon(
-                          CupertinoIcons.play_circle,
-                          color: Theme.of(context).textSelectionColor,
-                          size: 60,
+                        IconButton(
+                          onPressed: () {
+                            _displayCommentsPressed(context, widget.item);
+                          },
+                          icon: Icon(
+                            Icons.comment_rounded,
+                            color: Theme.of(context).textSelectionColor,
+                          ),
+                          iconSize: 20.0,
                         ),
+                        Text(widget.item.comments.length.toString(),
+                            style: TextStyle(
+                              color: Theme.of(context).textSelectionColor,
+                            )),
                       ],
                     ),
-                    onTap: () async {
-                      await Application.router.navigateTo(
-                        context,
-                        Routes.videoPreview,
-                        routeSettings: RouteSettings(
-                          arguments: widget.item,
-                        ),
-                      );
-                    }),
-              ),
-            Padding(
-              padding: const EdgeInsets.only(left: 5),
-              child: Row(
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () {},
-                        icon: Icon(
-                          Icons.comment_rounded,
-                          color: Theme.of(context).textSelectionColor,
-                        ),
-                        iconSize: 20.0,
-                      ),
-                      Text(widget.item.comments.length.toString(),
-                          style: TextStyle(
+                    SizedBox(
+                      height: 5,
+                    ),
+                    Row(
+                      children: [
+                        IconButton(
+                          onPressed: () {
+                            _heartPressed(context);
+                          },
+                          icon: Icon(
+                            _icon(),
                             color: Theme.of(context).textSelectionColor,
-                          )),
-                    ],
-                  ),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () {
-                          _heartPressed(context);
-                        },
-                        icon: Icon(
-                          _icon(),
-                          color: Theme.of(context).textSelectionColor,
+                          ),
+                          iconSize: 20.0,
                         ),
-                        iconSize: 20.0,
-                      ),
-                      Text(widget.item.reactionLikeCount.toString(),
-                          style: TextStyle(
-                            color: Theme.of(context).textSelectionColor,
-                          )),
-                    ],
-                  ),
-                ],
+                        Text(widget.item.reactionLikeCount.toString(),
+                            style: TextStyle(
+                              color: Theme.of(context).textSelectionColor,
+                            )),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-            SizedBox(
-              height: 5,
-            )
-          ],
-        ),
-      ),
-    );
+            ]),
+          ));
+    }
   }
 
   _heartPressed(BuildContext context) {
@@ -327,6 +347,34 @@ class _PostCardState extends State<PostCard> {
     bloc.add(event);
   }
 
+  _deletePressed(BuildContext context) {
+    final bloc = BlocProvider.of<PostCardBloc>(context);
+    var event = DeletePostCardEvent(widget.item.referenceId);
+    bloc.add(event);
+  }
+
+  _trailingBuild(BuildContext context) {
+    if (isDeleting) {
+      return SizedBox(
+          width: 20, height: 20, child: new CircularProgressIndicator());
+    } else
+      return PopupMenuButton(
+          onSelected: (newValue) {
+            // add this property
+            switch (newValue) {
+              case 1:
+                _deletePressed(context);
+                break;
+              default:
+            }
+          },
+          icon: Icon(
+            CupertinoIcons.ellipsis,
+            size: 20,
+          ),
+          itemBuilder: _buildMenu);
+  }
+
   IconData _icon() {
     if (loading) {
       return CupertinoIcons.smallcircle_circle_fill;
@@ -336,5 +384,29 @@ class _PostCardState extends State<PostCard> {
           : CupertinoIcons.heart;
   }
 
+  List<PopupMenuEntry<int>> _buildMenu(BuildContext context) {
+    if (widget.userReferenceId == widget.item.user.referenceId)
+      return [
+        PopupMenuItem(
+          child: Text("Delete"),
+          value: 1,
+        ),
+      ];
+    else
+      return List<PopupMenuEntry<int>>.empty();
+  }
+
   showProfile(String w) {}
+
+  Future<void> _displayCommentsPressed(
+      BuildContext context, PostForReturn postForReturn) async {
+    if (!widget.isCommentsNavigationEnabled) return;
+    await Application.router.navigateTo(
+      context,
+      Routes.postDetails,
+      routeSettings: RouteSettings(
+        arguments: postForReturn,
+      ),
+    );
+  }
 }
