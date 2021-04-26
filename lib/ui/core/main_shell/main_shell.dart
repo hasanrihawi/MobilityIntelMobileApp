@@ -1,3 +1,4 @@
+import 'package:MobilityIntelMobileApp/ui/core/chat/chat.dart';
 import 'package:MobilityIntelMobileApp/ui/core/drawer/drawer_layout.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Model/ChatModel.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Pages/ChatPage.dart';
@@ -85,7 +86,7 @@ class BottomNavBarState extends State<MainShell> {
         //   context,
         //   MaterialPageRoute(builder: (context) => Post()),
         // );
-        return Post();
+        return LoginScreen();
 
         break;
       case 3:

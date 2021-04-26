@@ -1,5 +1,6 @@
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/core/chat/register.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -56,7 +57,6 @@ class _MyAppState extends State<MyApp> {
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
     ]);
-    ChatRegistration();
     //force logout
     // BlocProvider.of<AuthenticationBloc>(context).add(LoggedOut());
 
@@ -80,6 +80,7 @@ class _MyAppState extends State<MyApp> {
   }
 
   Future<String> getCurrentTheme() async {
+    await Firebase.initializeApp();
     Future<SharedPreferences> _prefs = SharedPreferences.getInstance();
     final SharedPreferences prefs = await _prefs;
     final currentTheme = prefs.getString(AppConstants.appUserSelectedTheme);
