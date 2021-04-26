@@ -45,6 +45,12 @@ class NetworkingWidgetState extends State<Networking> {
     networkingBloc.add(LoadMoreDataEvent(skip, take));
   }
 
+  Future<void> pullRefresh() async {
+    skip = 0;
+    take = 20;
+    networkingBloc.add(LoadScreenDataEvent(skip, take));
+  }
+
   @override
   void initState() {
     networkingBloc = NetworkingBloc();
@@ -94,8 +100,17 @@ class NetworkingWidgetState extends State<Networking> {
         },
         builder: (context, state) => Scaffold(
           appBar: searchBar.build(context),
-          body: postsWidget(context, state, userInfo, widget, loadMore,
-              networkingBloc, globalPosts, _isLazyLoading, brandsDailyList),
+          body: postsWidget(
+              context,
+              state,
+              userInfo,
+              widget,
+              loadMore,
+              networkingBloc,
+              globalPosts,
+              _isLazyLoading,
+              brandsDailyList,
+              pullRefresh),
         ),
       ),
     );
@@ -128,7 +143,8 @@ Widget postsWidget(
     NetworkingBloc networkingBloc,
     ResponseResult<PostForReturn> globalPosts,
     bool isLazyLoading,
-    List<BrandsDaily> brandsDailyList) {
+    List<BrandsDaily> brandsDailyList,
+    Future<void> Function() pullRefresh) {
   if (state is NetworkingLoadingFinished ||
       state is LoadMoreDataFinished ||
       state is LoadMoreDataLoading)
@@ -138,20 +154,23 @@ Widget postsWidget(
           isLoading: isLazyLoading,
           onEndOfPage: () => loadMore(),
           child: Scrollbar(
-            child: ListView(
-              children: [
-                marketRatioWidget(context, state, brandsDailyList),
-                NewPostBox(userInfo, networkingBloc, ProfileBloc()),
-                ListView.builder(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemCount: globalPosts?.result?.length,
-                  itemBuilder: (context, index) {
-                    return PostCard(globalPosts.result[index], true, true,
-                        userInfo.user.referenceId);
-                  },
-                ),
-              ],
+            child: RefreshIndicator(
+              onRefresh: pullRefresh,
+              child: ListView(
+                children: [
+                  marketRatioWidget(context, state, brandsDailyList),
+                  NewPostBox(userInfo, networkingBloc, ProfileBloc()),
+                  ListView.builder(
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: globalPosts?.result?.length,
+                    itemBuilder: (context, index) {
+                      return PostCard(globalPosts.result[index], true, true,
+                          userInfo.user.referenceId);
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ),
