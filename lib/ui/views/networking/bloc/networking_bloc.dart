@@ -13,7 +13,6 @@ part 'networking_state.dart';
 
 class NetworkingBloc extends Bloc<NetworkingEvent, NetworkingState> {
   NetworkingBloc() : super(NetworkingInitial());
-
   @override
   Stream<NetworkingState> mapEventToState(
     NetworkingEvent event,
@@ -24,10 +23,21 @@ class NetworkingBloc extends Bloc<NetworkingEvent, NetworkingState> {
       try {
         var brandsDailyList = await new RestApiService().getBrandsDaily();
         var globalPosts = await new RestApiService()
-            .getGlobalPosts(SearchCriteria(take: 100, skip: 0));
+            .getGlobalPosts(SearchCriteria(skip: event.skip, take: event.take));
         var userSocialSummury = await RestApiService().getUserSocialSummury();
         yield NetworkingLoadingFinished(
             brandsDailyList, globalPosts, userSocialSummury);
+      } on Exception catch (ex) {
+        yield Error(ErrorConstants.defaultError);
+        return;
+      }
+    } else if (event is LoadMoreDataEvent) {
+      yield LoadMoreDataLoading();
+
+      try {
+        var globalPosts = await new RestApiService()
+            .getGlobalPosts(SearchCriteria(skip: event.skip, take: event.take));
+        yield LoadMoreDataFinished(globalPosts);
       } on Exception catch (ex) {
         yield Error(ErrorConstants.defaultError);
         return;

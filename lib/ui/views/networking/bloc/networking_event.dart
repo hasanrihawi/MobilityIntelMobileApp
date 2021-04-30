@@ -8,5 +8,13 @@ abstract class NetworkingEvent extends Equatable {
 }
 
 class LoadScreenDataEvent extends NetworkingEvent {
-  LoadScreenDataEvent();
+  final int skip;
+  final int take;
+  LoadScreenDataEvent(this.skip, this.take);
+}
+
+class LoadMoreDataEvent extends NetworkingEvent {
+  final int skip;
+  final int take;
+  LoadMoreDataEvent(this.skip, this.take);
 }

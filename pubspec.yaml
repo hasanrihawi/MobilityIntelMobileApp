@@ -55,7 +55,7 @@ dependencies:
   path_provider: 
   video_thumbnail: ^0.3.1
   easy_mask: ^1.1.5
-  
+  lazy_load_scrollview: ^1.3.0
   flutter_svg: ^0.21.0+1
   # pubnub: ^3.2.0
   firebase_core: ^1.0.3  

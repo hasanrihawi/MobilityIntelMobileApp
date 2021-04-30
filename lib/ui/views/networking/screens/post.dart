@@ -86,7 +86,7 @@ class PostState extends State<Post> {
                 "Your Post has been submitted successfully!",
                 duration: Duration(seconds: 5));
             Navigator.maybePop(context);
-            widget.networkingBloc.add(LoadScreenDataEvent());
+            widget.networkingBloc.add(LoadScreenDataEvent(0, 100));
             widget.profileBloc.add(
                 ProfileLoadScreenDataEvent(widget.userInfo.user.referenceId));
           }
@@ -257,6 +257,8 @@ class PostState extends State<Post> {
                           child: ElevatedButton.icon(
                             onPressed: postButtonActive
                                 ? () async {
+                                    FocusScope.of(context)
+                                        .requestFocus(FocusNode());
                                     final postBloc =
                                         BlocProvider.of<PostBloc>(context);
 
