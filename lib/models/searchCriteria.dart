@@ -2,12 +2,15 @@ class SearchCriteria {
   final int skip;
   final int take;
   final String userReferenceId;
+  final String postDescription;
 
-  SearchCriteria({this.skip, this.take, this.userReferenceId});
+  SearchCriteria(
+      {this.skip, this.take, this.userReferenceId, this.postDescription});
 
   Map<String, dynamic> toJson() => {
         'skip': skip,
         'take': take,
         'userReferenceId': userReferenceId,
+        'postDescription': postDescription,
       };
 }
