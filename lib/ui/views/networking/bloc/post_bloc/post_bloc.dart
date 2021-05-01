@@ -34,10 +34,12 @@ class PostBloc extends Bloc<PostEvent, PostBlocState> {
           post = PostForAdd(
               description: event.postForAdd.description,
               topics: event.postForAdd.topics,
+              mentions: event.postForAdd.mentions,
               attachments: [addedattachment]);
         else
           post = PostForAdd(
               description: event.postForAdd.description,
+              mentions: event.postForAdd.mentions,
               topics: event.postForAdd.topics);
         await new RestApiService().addPost(post);
         yield PostAdded();
