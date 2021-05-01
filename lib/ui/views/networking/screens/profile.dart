@@ -28,6 +28,7 @@ class _ProfileState extends State<NetworkProfile> {
   bool isSelfProfile = true;
   ResponseResult<PostForReturn> userPosts;
   UserSocialSummary userSocialSummary;
+  bool followedByMe = false;
 
   _ProfileState(this.userId);
 
@@ -63,6 +64,7 @@ class _ProfileState extends State<NetworkProfile> {
             userPosts = state.globalPosts;
             isSelfProfile = state.isSelfProfile;
             userSocialSummary = state.userSocialSummary;
+            followedByMe = state.userSocialSummary.followedByMe;
           }
         },
         builder: (context, state) => buildScaffold(context, state),
@@ -155,25 +157,47 @@ class _ProfileState extends State<NetworkProfile> {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: <Widget>[
             if (!isSelfProfile)
-              ElevatedButton(
-                  child: Text("Follow",
-                      style: TextStyle(
-                          fontSize: 14,
-                          color: Theme.of(context).textSelectionHandleColor)),
-                  style: ButtonStyle(
-                      foregroundColor:
-                          MaterialStateProperty.all<Color>(Colors.white),
-                      backgroundColor:
-                          MaterialStateProperty.all<Color>(Color(0xFFFAF9FC)),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                          RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(25),
-                              side: BorderSide(
-                                  color: Theme.of(context)
-                                      .accentColor
-                                      .withOpacity(0.5))))),
-                  onPressed: () =>
-                      {profileBloc.add(FollowUserDataEvent(userId))}),
+              if (!followedByMe)
+                ElevatedButton(
+                    child: Text("Follow",
+                        style: TextStyle(
+                            fontSize: 14,
+                            color: Theme.of(context).textSelectionHandleColor)),
+                    style: ButtonStyle(
+                        foregroundColor:
+                            MaterialStateProperty.all<Color>(Colors.white),
+                        backgroundColor:
+                            MaterialStateProperty.all<Color>(Color(0xFFFAF9FC)),
+                        shape:
+                            MaterialStateProperty.all<RoundedRectangleBorder>(
+                                RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(25),
+                                    side: BorderSide(
+                                        color: Theme.of(context)
+                                            .accentColor
+                                            .withOpacity(0.5))))),
+                    onPressed: () {
+                      setState(() {
+                        followedByMe = true;
+                      });
+                      profileBloc.add(FollowUserDataEvent(userId));
+                    })
+              else
+                ElevatedButton(
+                    child: Text("Unfollow",
+                        style: TextStyle(
+                            fontSize: 14,
+                            color: Theme.of(context).textSelectionHandleColor)),
+                    style: ButtonStyle(
+                        foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
+                        backgroundColor: MaterialStateProperty.all<Color>(Color(0xFFFAF9FC)),
+                        shape: MaterialStateProperty.all<RoundedRectangleBorder>(RoundedRectangleBorder(borderRadius: BorderRadius.circular(25), side: BorderSide(color: Theme.of(context).accentColor.withOpacity(0.5))))),
+                    onPressed: () {
+                      setState(() {
+                        followedByMe = false;
+                      });
+                      profileBloc.add(UnfollowUserDataEvent(userId));
+                    }),
             if (state is ProfileLoadingFinished)
               if (isSelfProfile) MessagesCountWidget() else SendMessageWidget()
             else
