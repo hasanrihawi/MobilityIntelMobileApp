@@ -140,6 +140,7 @@ class SearchBar {
           color: buttonColor,
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () {
+            // FocusScope.of(context).unfocus();
             onClosed?.call();
             controller.clear();
             Navigator.maybePop(context);
@@ -160,6 +161,7 @@ class SearchBar {
               border: InputBorder.none),
           onChanged: this.onChanged,
           onSubmitted: (String val) async {
+            FocusScope.of(context).unfocus();
             if (closeOnSubmit) {
               await Navigator.maybePop(context);
             }
@@ -186,6 +188,16 @@ class SearchBar {
                       : () {
                           onCleared?.call();
                           controller.clear();
+                        }),
+              IconButton(
+                  icon: Icon(Icons.search, semanticLabel: "Search"),
+                  color: buttonColor,
+                  disabledColor: theme.disabledColor,
+                  onPressed: !_clearActive
+                      ? null
+                      : () {
+                          FocusScope.of(context).unfocus();
+                          onSubmitted?.call(controller.text);
                         }),
             ],
     );

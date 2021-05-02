@@ -275,4 +275,9 @@ class RestApiService {
     return await _dio
         .post(ApiPath.userFollowing.replaceFirst("{referenceId}", userId));
   }
+
+  Future unfollowUser(String userId) async {
+    return await _dio
+        .delete(ApiPath.userFollowing.replaceFirst("{referenceId}", userId));
+  }
 }
