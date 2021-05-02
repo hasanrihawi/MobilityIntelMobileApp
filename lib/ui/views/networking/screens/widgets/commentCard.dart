@@ -98,16 +98,17 @@ class _CommentCardState extends State<CommentCard> {
                   SizedBox(
                     width: 2,
                   ),
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: 80),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        '@' + widget.item.user?.businessName ?? "",
-                        style: TextStyle(fontSize: 11),
+                  if (widget.item.user?.businessName != null)
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: 80),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          '@' + widget.item.user?.businessName ?? "",
+                          style: TextStyle(fontSize: 11),
+                        ),
                       ),
                     ),
-                  ),
                 ],
               ),
               subtitle: Text(
