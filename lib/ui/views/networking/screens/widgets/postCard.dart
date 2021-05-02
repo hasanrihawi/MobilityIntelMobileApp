@@ -150,7 +150,7 @@ class _PostCardState extends State<PostCard> {
                         ),
                       ),
                       onTap: () async {
-                        if (!widget.isNavigationEnabled) return;
+                        // if (!widget.isNavigationEnabled) return;
                         var businessName = widget.item.user?.businessName ?? "";
                         if (businessName == null || businessName.isEmpty)
                           return;
@@ -357,7 +357,7 @@ class _PostCardState extends State<PostCard> {
     if (isDeleting) {
       return SizedBox(
           width: 20, height: 20, child: new CircularProgressIndicator());
-    } else
+    } else if (widget.userReferenceId == widget.item.user.referenceId)
       return PopupMenuButton(
           onSelected: (newValue) {
             // add this property
@@ -395,8 +395,6 @@ class _PostCardState extends State<PostCard> {
     else
       return List<PopupMenuEntry<int>>.empty();
   }
-
-  showProfile(String w) {}
 
   Future<void> _displayCommentsPressed(
       BuildContext context, PostForReturn postForReturn) async {
