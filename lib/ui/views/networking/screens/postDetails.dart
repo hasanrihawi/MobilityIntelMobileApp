@@ -100,7 +100,8 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
                     reverse: true,
                     child: Column(
                       children: [
-                        PostCard(widget.postForReturn, true, false, "user"),
+                        PostCard(widget.postForReturn, true, false,
+                            widget.postForReturn.user.referenceId),
                         ListView.builder(
                           shrinkWrap: true,
                           physics: NeverScrollableScrollPhysics(),
