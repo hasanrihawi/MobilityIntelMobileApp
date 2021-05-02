@@ -12,6 +12,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:shimmer/shimmer.dart';
 
 class NetworkProfile extends StatefulWidget {
@@ -427,65 +428,88 @@ Widget _triangle(double top, left) {
 /// Create profile widget
 ///
 Widget profile(BuildContext context, UserSocialSummary userInfo) {
-  return Padding(
-    padding: EdgeInsets.only(top: 40.0, left: 22.0),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: <Widget>[
-        if (userInfo != null)
-          Container(
-            height: 75.0,
-            width: 75.0,
-            child: CachedNetworkImage(
-              imageUrl: userInfo.user.imageUrl ?? "",
-              imageBuilder: (context, imageProvider) => Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.all(Radius.circular(100.0)),
-                  border: Border.all(color: Colors.white, width: 2.0),
-                  image: DecorationImage(
-                    image: imageProvider,
-                    fit: BoxFit.fill,
+  return Row(
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(left: 15.0, top: 40.0),
+        child: InkWell(
+          onTap: () {
+            Navigator.pop(context);
+          },
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.arrow_back,
+                size: 24,
+                color: Theme.of(context).textSelectionColor,
+              ),
+            ],
+          ),
+        ),
+      ),
+      Padding(
+        padding: EdgeInsets.only(top: 40.0, left: 5.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: <Widget>[
+            if (userInfo != null)
+              Container(
+                height: 75.0,
+                width: 75.0,
+                child: CachedNetworkImage(
+                  imageUrl: userInfo.user.imageUrl ?? "",
+                  imageBuilder: (context, imageProvider) => Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.all(Radius.circular(100.0)),
+                      border: Border.all(color: Colors.white, width: 2.0),
+                      image: DecorationImage(
+                        image: imageProvider,
+                        fit: BoxFit.fill,
+                      ),
+                    ),
+                  ),
+                  placeholder: (context, url) => CircularProgressIndicator(),
+                  errorWidget: (context, url, error) => CircleAvatar(
+                    foregroundColor: Theme.of(context).textSelectionColor,
+                    backgroundColor:
+                        Theme.of(context).accentColor.withOpacity(0.4),
+                    child: Text(userInfo.user.fullName),
                   ),
                 ),
-              ),
-              placeholder: (context, url) => CircularProgressIndicator(),
-              errorWidget: (context, url, error) => CircleAvatar(
-                foregroundColor: Theme.of(context).textSelectionColor,
-                backgroundColor: Theme.of(context).accentColor.withOpacity(0.4),
-                child: Text(userInfo.user.fullName),
-              ),
-            ),
-          )
-        else
-          CirculeLoading(75, 75),
-        SizedBox(
-          width: 15.0,
-        ),
-        if (userInfo != null)
-          Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                userInfo.user.fullName,
-                style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 17.0,
-                    color: Theme.of(context).textSelectionColor),
-              ),
-              Text(
-                '@' + userInfo.user.businessName,
-                style: TextStyle(
-                    fontWeight: FontWeight.w300,
-                    color: Theme.of(context).textSelectionColor),
               )
-            ],
-          )
-        else
-          TwoTextLinesLoading(),
-      ],
-    ),
+            else
+              CirculeLoading(75, 75),
+            SizedBox(
+              width: 15.0,
+            ),
+            if (userInfo != null)
+              Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    userInfo.user.fullName,
+                    style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 17.0,
+                        color: Theme.of(context).textSelectionColor),
+                  ),
+                  Text(
+                    '@' + userInfo.user.businessName,
+                    style: TextStyle(
+                        fontWeight: FontWeight.w300,
+                        color: Theme.of(context).textSelectionColor),
+                  )
+                ],
+              )
+            else
+              TwoTextLinesLoading(),
+          ],
+        ),
+      ),
+    ],
   );
 }
 

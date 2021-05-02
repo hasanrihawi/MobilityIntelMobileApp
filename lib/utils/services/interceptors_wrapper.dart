@@ -1,9 +1,17 @@
 import 'dart:developer';
 
+import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/authService.dart';
+import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/core/register-services.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'navigation_service.dart';
 
 class AppInterceptors extends InterceptorsWrapper {
+  GlobalKey<NavigatorState> navigator;
   @override
   Future onRequest(
       RequestOptions options, RequestInterceptorHandler handler) async {
@@ -20,14 +28,20 @@ class AppInterceptors extends InterceptorsWrapper {
 
   @override
   onResponse(Response response, ResponseInterceptorHandler handler) {
-    //print(response);
     return super.onResponse(response, handler);
   }
 
   @override
   onError(DioError err, ErrorInterceptorHandler handler) {
     // var url = err.request.uri;
+    print("************************************************");
     print(err);
+
     super.onError(err, handler);
+    if (err.response.statusCode == 401) {
+      AuthService authservice = new AuthService();
+      authservice.logout();
+      locator<NavigationService>().navigateTo(Routes.root);
+    }
   }
 }
