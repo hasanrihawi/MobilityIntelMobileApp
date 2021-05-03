@@ -18,3 +18,9 @@ class FollowUserDataEvent extends ProfileEvent {
 
   FollowUserDataEvent(this.userId);
 }
+
+class UnfollowUserDataEvent extends ProfileEvent {
+  final String userId;
+
+  UnfollowUserDataEvent(this.userId);
+}

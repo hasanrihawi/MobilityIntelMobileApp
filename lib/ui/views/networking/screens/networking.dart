@@ -34,7 +34,7 @@ class NetworkingWidgetState extends State<Networking> {
   bool loadCard = true;
   PostCardBloc postCardBloc;
   SearchBar searchBar;
-
+  String searchKeyword;
   Future loadMore() async {
     if (skip >= totalItems) return;
     setState(() {
@@ -42,13 +42,13 @@ class NetworkingWidgetState extends State<Networking> {
     });
     skip += 20;
     // widget.take += 20;
-    networkingBloc.add(LoadMoreDataEvent(skip, take));
+    networkingBloc.add(LoadMoreDataEvent(skip, take, searchKeyword));
   }
 
   Future<void> pullRefresh() async {
     skip = 0;
     take = 20;
-    networkingBloc.add(LoadScreenDataEvent(skip, take));
+    networkingBloc.add(LoadScreenDataEvent(skip, take, searchKeyword));
   }
 
   @override
@@ -57,11 +57,28 @@ class NetworkingWidgetState extends State<Networking> {
     postCardBloc = PostCardBloc();
     skip = 0;
     take = 20;
-    networkingBloc.add(LoadScreenDataEvent(skip, take));
+    networkingBloc.add(LoadScreenDataEvent(skip, take, searchKeyword));
     searchBar = new SearchBar(
         setState: setState,
         hintText: 'Find Post ...',
-        onSubmitted: print,
+        showClearButton: true,
+        closeOnSubmit: false,
+        onSubmitted: (keyword) {
+          searchKeyword = keyword;
+          skip = 0;
+          take = 20;
+          networkingBloc.add(LoadScreenDataEvent(skip, take, searchKeyword));
+        },
+        onClosed: () {
+          if (searchKeyword == null) return;
+          searchKeyword = null;
+          skip = 0;
+          take = 20;
+          networkingBloc.add(LoadScreenDataEvent(skip, take, searchKeyword));
+        },
+        onCleared: () {
+          searchKeyword = "";
+        },
         buildDefaultAppBar: buildAppBar);
     super.initState();
   }
@@ -160,15 +177,26 @@ Widget postsWidget(
                 children: [
                   marketRatioWidget(context, state, brandsDailyList),
                   NewPostBox(userInfo, networkingBloc, ProfileBloc()),
-                  ListView.builder(
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    itemCount: globalPosts?.result?.length,
-                    itemBuilder: (context, index) {
-                      return PostCard(globalPosts.result[index], true, true,
-                          userInfo.user.referenceId);
-                    },
-                  ),
+                  if (globalPosts.result.length > 0)
+                    ListView.builder(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: globalPosts?.result?.length,
+                      itemBuilder: (context, index) {
+                        return PostCard(globalPosts.result[index], true, true,
+                            userInfo.user.referenceId);
+                      },
+                    )
+                  else
+                    Padding(
+                      padding: EdgeInsets.only(top: 30),
+                      child: Align(
+                          alignment: Alignment.center,
+                          child: Text(
+                            "ops, no data to display currently!",
+                            style: TextStyle(fontSize: 18),
+                          )),
+                    ),
                 ],
               ),
             ),

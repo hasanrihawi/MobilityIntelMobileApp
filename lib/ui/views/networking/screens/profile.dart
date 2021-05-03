@@ -12,6 +12,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:shimmer/shimmer.dart';
 
 class NetworkProfile extends StatefulWidget {
@@ -28,6 +29,7 @@ class _ProfileState extends State<NetworkProfile> {
   bool isSelfProfile = true;
   ResponseResult<PostForReturn> userPosts;
   UserSocialSummary userSocialSummary;
+  bool followedByMe = false;
 
   _ProfileState(this.userId);
 
@@ -63,6 +65,7 @@ class _ProfileState extends State<NetworkProfile> {
             userPosts = state.globalPosts;
             isSelfProfile = state.isSelfProfile;
             userSocialSummary = state.userSocialSummary;
+            followedByMe = state.userSocialSummary.followedByMe;
           }
         },
         builder: (context, state) => buildScaffold(context, state),
@@ -155,25 +158,47 @@ class _ProfileState extends State<NetworkProfile> {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: <Widget>[
             if (!isSelfProfile)
-              ElevatedButton(
-                  child: Text("Follow",
-                      style: TextStyle(
-                          fontSize: 14,
-                          color: Theme.of(context).textSelectionHandleColor)),
-                  style: ButtonStyle(
-                      foregroundColor:
-                          MaterialStateProperty.all<Color>(Colors.white),
-                      backgroundColor:
-                          MaterialStateProperty.all<Color>(Color(0xFFFAF9FC)),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                          RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(25),
-                              side: BorderSide(
-                                  color: Theme.of(context)
-                                      .accentColor
-                                      .withOpacity(0.5))))),
-                  onPressed: () =>
-                      {profileBloc.add(FollowUserDataEvent(userId))}),
+              if (!followedByMe)
+                ElevatedButton(
+                    child: Text("Follow",
+                        style: TextStyle(
+                            fontSize: 14,
+                            color: Theme.of(context).textSelectionHandleColor)),
+                    style: ButtonStyle(
+                        foregroundColor:
+                            MaterialStateProperty.all<Color>(Colors.white),
+                        backgroundColor:
+                            MaterialStateProperty.all<Color>(Color(0xFFFAF9FC)),
+                        shape:
+                            MaterialStateProperty.all<RoundedRectangleBorder>(
+                                RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(25),
+                                    side: BorderSide(
+                                        color: Theme.of(context)
+                                            .accentColor
+                                            .withOpacity(0.5))))),
+                    onPressed: () {
+                      setState(() {
+                        followedByMe = true;
+                      });
+                      profileBloc.add(FollowUserDataEvent(userId));
+                    })
+              else
+                ElevatedButton(
+                    child: Text("Unfollow",
+                        style: TextStyle(
+                            fontSize: 14,
+                            color: Theme.of(context).textSelectionHandleColor)),
+                    style: ButtonStyle(
+                        foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
+                        backgroundColor: MaterialStateProperty.all<Color>(Color(0xFFFAF9FC)),
+                        shape: MaterialStateProperty.all<RoundedRectangleBorder>(RoundedRectangleBorder(borderRadius: BorderRadius.circular(25), side: BorderSide(color: Theme.of(context).accentColor.withOpacity(0.5))))),
+                    onPressed: () {
+                      setState(() {
+                        followedByMe = false;
+                      });
+                      profileBloc.add(UnfollowUserDataEvent(userId));
+                    }),
             if (state is ProfileLoadingFinished)
               if (isSelfProfile) MessagesCountWidget() else SendMessageWidget()
             else
@@ -427,65 +452,88 @@ Widget _triangle(double top, left) {
 /// Create profile widget
 ///
 Widget profile(BuildContext context, UserSocialSummary userInfo) {
-  return Padding(
-    padding: EdgeInsets.only(top: 40.0, left: 22.0),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: <Widget>[
-        if (userInfo != null)
-          Container(
-            height: 75.0,
-            width: 75.0,
-            child: CachedNetworkImage(
-              imageUrl: userInfo.user.imageUrl ?? "",
-              imageBuilder: (context, imageProvider) => Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.all(Radius.circular(100.0)),
-                  border: Border.all(color: Colors.white, width: 2.0),
-                  image: DecorationImage(
-                    image: imageProvider,
-                    fit: BoxFit.fill,
+  return Row(
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(left: 15.0, top: 40.0),
+        child: InkWell(
+          onTap: () {
+            Navigator.pop(context);
+          },
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.arrow_back,
+                size: 24,
+                color: Theme.of(context).textSelectionColor,
+              ),
+            ],
+          ),
+        ),
+      ),
+      Padding(
+        padding: EdgeInsets.only(top: 40.0, left: 5.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: <Widget>[
+            if (userInfo != null)
+              Container(
+                height: 75.0,
+                width: 75.0,
+                child: CachedNetworkImage(
+                  imageUrl: userInfo.user.imageUrl ?? "",
+                  imageBuilder: (context, imageProvider) => Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.all(Radius.circular(100.0)),
+                      border: Border.all(color: Colors.white, width: 2.0),
+                      image: DecorationImage(
+                        image: imageProvider,
+                        fit: BoxFit.fill,
+                      ),
+                    ),
+                  ),
+                  placeholder: (context, url) => CircularProgressIndicator(),
+                  errorWidget: (context, url, error) => CircleAvatar(
+                    foregroundColor: Theme.of(context).textSelectionColor,
+                    backgroundColor:
+                        Theme.of(context).accentColor.withOpacity(0.4),
+                    child: Text(userInfo.user.fullName),
                   ),
                 ),
-              ),
-              placeholder: (context, url) => CircularProgressIndicator(),
-              errorWidget: (context, url, error) => CircleAvatar(
-                foregroundColor: Theme.of(context).textSelectionColor,
-                backgroundColor: Theme.of(context).accentColor.withOpacity(0.4),
-                child: Text(userInfo.user.fullName),
-              ),
-            ),
-          )
-        else
-          CirculeLoading(75, 75),
-        SizedBox(
-          width: 15.0,
-        ),
-        if (userInfo != null)
-          Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                userInfo.user.fullName,
-                style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 17.0,
-                    color: Theme.of(context).textSelectionColor),
-              ),
-              Text(
-                '@' + userInfo.user.businessName,
-                style: TextStyle(
-                    fontWeight: FontWeight.w300,
-                    color: Theme.of(context).textSelectionColor),
               )
-            ],
-          )
-        else
-          TwoTextLinesLoading(),
-      ],
-    ),
+            else
+              CirculeLoading(75, 75),
+            SizedBox(
+              width: 15.0,
+            ),
+            if (userInfo != null)
+              Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    userInfo.user.fullName,
+                    style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 17.0,
+                        color: Theme.of(context).textSelectionColor),
+                  ),
+                  Text(
+                    '@' + userInfo.user.businessName,
+                    style: TextStyle(
+                        fontWeight: FontWeight.w300,
+                        color: Theme.of(context).textSelectionColor),
+                  )
+                ],
+              )
+            else
+              TwoTextLinesLoading(),
+          ],
+        ),
+      ),
+    ],
   );
 }
 

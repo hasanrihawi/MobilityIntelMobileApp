@@ -90,6 +90,7 @@ class AuthService {
     final SharedPreferences prefs = await _prefs;
     prefs.remove(AuthConstants.refreshToken);
     prefs.remove(AuthConstants.accessToken);
+    prefs.remove(AuthConstants.businessName);
   }
 
   Future<void> setToken(TokenResponse token) async {

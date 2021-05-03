@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
+import 'package:MobilityIntelMobileApp/models/mentionsRequest.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/mention_bloc/mention_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/networking_bloc.dart';
@@ -85,7 +86,7 @@ class PostState extends State<Post> {
                 "Your Post has been submitted successfully!",
                 duration: Duration(seconds: 5));
             Navigator.maybePop(context);
-            widget.networkingBloc.add(LoadScreenDataEvent(0, 100));
+            widget.networkingBloc.add(LoadScreenDataEvent(0, 100, null));
             widget.profileBloc.add(
                 ProfileLoadScreenDataEvent(widget.userInfo.user.referenceId));
           }
@@ -260,10 +261,20 @@ class PostState extends State<Post> {
                                         .requestFocus(FocusNode());
                                     final postBloc =
                                         BlocProvider.of<PostBloc>(context);
+
                                     PostForAdd postForAdd = PostForAdd(
-                                      description:
-                                          key.currentState.controller.text,
-                                    );
+                                        description:
+                                            key.currentState.controller.text,
+                                        mentions:
+                                            selectedMentionData.map((item) {
+                                          var mentionRequest =
+                                              new MentionsRequest(
+                                                  referenceId: item["id"],
+                                                  name: item["full_name"]
+                                                      .replaceAll("_", " "));
+
+                                          return mentionRequest;
+                                        }).toList());
                                     postBloc.add(SaveNewPostEvent(postForAdd));
                                   }
                                 : null,

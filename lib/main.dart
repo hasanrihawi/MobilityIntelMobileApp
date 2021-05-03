@@ -1,5 +1,7 @@
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/core/chat/register.dart';
+import 'package:MobilityIntelMobileApp/ui/core/register-services.dart';
+import 'package:MobilityIntelMobileApp/utils/services/navigation_service.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +18,7 @@ import 'constants/app_constants.dart';
 import 'package:flutter_mentions/flutter_mentions.dart';
 
 void main() {
+  setupLocator();
   runApp(
     MultiBlocProvider(
       providers: [
@@ -33,6 +36,7 @@ void main() {
 
 class MyApp extends StatefulWidget {
   // This widget is the root of your application.
+  //
   @override
   _MyAppState createState() => _MyAppState();
 }
@@ -44,7 +48,6 @@ class _MyAppState extends State<MyApp> {
     Routes.configureRoutes(router);
     Application.router = router;
   }
-
   @override
   void initState() {
     super.initState();
@@ -59,6 +62,7 @@ class _MyAppState extends State<MyApp> {
     ]);
     //force logout
     // BlocProvider.of<AuthenticationBloc>(context).add(LoggedOut());
+ 
 
     return BlocBuilder<ThemeBloc, ThemeState>(
       builder: (context, state) {
@@ -68,6 +72,7 @@ class _MyAppState extends State<MyApp> {
               return MaterialApp(
                 title: 'Mobility Intel',
                 theme: state.themeData,
+                navigatorKey: locator<NavigationService>().navigatorKey,
                 debugShowCheckedModeBanner: false,
                 builder: EasyLoading.init(
                     builder: (_, child) => Portal(child: child)),
