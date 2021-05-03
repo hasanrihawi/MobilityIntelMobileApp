@@ -6,12 +6,14 @@ class HashTagSummaryCard extends StatelessWidget {
   final HashTagSummary model;
 
   const HashTagSummaryCard({Key key, this.model}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return _buildCard(context);
   }
 
   Widget _buildCard(BuildContext context) {
+    var width = MediaQuery.of(context).size.width;
     return Container(
         padding: EdgeInsets.fromLTRB(5, 5, 5, 0),
         child: Card(
@@ -28,64 +30,68 @@ class HashTagSummaryCard extends StatelessWidget {
               backgroundColor: Colors.transparent,
             ),
             Padding(
-              padding: const EdgeInsets.only(right: 20, left: 20),
+              padding: const EdgeInsets.only(right: 5, left: 20, bottom: 10),
               child: Row(
                 children: [
-                  Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text("${model.name}",
-                            style: TextStyle(
-                                fontSize: 22,
-                                color: Theme.of(context).textSelectionColor)),
-                        Row(
-                          children: [
-                            Text(
-                              "\$ ${model.minPrice.toString()}",
+                  Expanded(
+                    flex: 7,
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text("${model.name}",
                               style: TextStyle(
-                                  color: Theme.of(context)
-                                      .textTheme
-                                      .bodyText1
-                                      .color,
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.w900),
-                            ),
-                            SizedBox(height: 2),
-                            Text(" - ",
-                                style: TextStyle(
-                                    color: Theme.of(context).accentColor,
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.w900)),
-                            Text("\$ ${model.maxPrice.toString()}",
+                                  fontSize: 22,
+                                  color: Theme.of(context).textSelectionColor)),
+                          Row(
+                            children: [
+                              Text(
+                                "\$ ${model.minPrice.toString()}",
                                 style: TextStyle(
                                     color: Theme.of(context)
                                         .textTheme
                                         .bodyText1
                                         .color,
                                     fontSize: 24,
-                                    fontWeight: FontWeight.w900)),
-                          ],
+                                    fontWeight: FontWeight.w900),
+                              ),
+                              SizedBox(height: 2),
+                              Text(" - ",
+                                  style: TextStyle(
+                                      color: Theme.of(context).accentColor,
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.w900)),
+                              Text("\$ ${model.maxPrice.toString()}",
+                                  style: TextStyle(
+                                      color: Theme.of(context)
+                                          .textTheme
+                                          .bodyText1
+                                          .color,
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.w900)),
+                            ],
+                          ),
+                          Text(
+                              "${model.editionCount} different specifications\r\n for this product",
+                              style: TextStyle(
+                                  color: Theme.of(context).accentColor,
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 12)),
+                        ]),
+                  ),
+                  Expanded(
+                    flex: 5,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        CircularInfoCard(
+                          child: _follow(context),
                         ),
-                        Text(
-                            "${model.editionCount} different specifications\r\n for this product",
-                            style: TextStyle(
-                                color: Theme.of(context).accentColor,
-                                fontWeight: FontWeight.w500,
-                                fontSize: 12)),
-                        SizedBox(height: 5),
-                      ]),
-                  Row(
-                    children: [
-                      CircularInfoCard(
-                        child: _follow(context),
-                      ),
-                      SizedBox(width: 2),
-                      CircularInfoCard(
-                        child: _followers(context, model.interestedCount),
-                      ),
-                      SizedBox(width: 2),
-                      CircularInfoCard(child: _details(context)),
-                    ],
+                        CircularInfoCard(
+                          child: _followers(context, model.interestedCount),
+                        ),
+                        CircularInfoCard(child: _details(context)),
+                      ],
+                    ),
                   )
                 ],
               ),
@@ -158,37 +164,33 @@ class CircularInfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // double _width = MediaQuery.of(context).size.width;
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxHeight: 60),
-      child: Container(
-        padding: EdgeInsets.only(top: 0),
-        width: 50,
-        child: InkWell(
-          onTap: () {},
-          child: Column(
-            children: [
-              Center(
-                child: Container(
-                    height: 50.0,
-                    width: 50.0,
-                    decoration: BoxDecoration(
-                        color: Theme.of(context).canvasColor,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                            color: Theme.of(context).accentColor, width: 1),
-                        boxShadow: [
-                          BoxShadow(
-                              color: Theme.of(context)
-                                  .scaffoldBackgroundColor
-                                  .withOpacity(0.15),
-                              blurRadius: 1.0,
-                              spreadRadius: 1.0,
-                              offset: Offset(0.1, 1.0))
-                        ]),
-                    child: child),
-              ),
-            ],
-          ),
+    return Container(
+      width: 50,
+      child: InkWell(
+        onTap: () {},
+        child: Column(
+          children: [
+            Center(
+              child: Container(
+                  height: 50.0,
+                  width: 50.0,
+                  decoration: BoxDecoration(
+                      color: Theme.of(context).canvasColor,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                          color: Theme.of(context).accentColor, width: 1),
+                      boxShadow: [
+                        BoxShadow(
+                            color: Theme.of(context)
+                                .scaffoldBackgroundColor
+                                .withOpacity(0.15),
+                            blurRadius: 1.0,
+                            spreadRadius: 1.0,
+                            offset: Offset(0.1, 1.0))
+                      ]),
+                  child: child),
+            ),
+          ],
         ),
       ),
     );

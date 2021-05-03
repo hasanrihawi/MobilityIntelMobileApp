@@ -24,7 +24,7 @@ class HashTagBloc extends Bloc<HashTagEvent, HashTagState> {
   Stream<HashTagState> mapEventToState(
     HashTagEvent event,
   ) async* {
-    List<String> topics = [hashTag.replaceAll("_", "").replaceAll("@", "")];
+    List<String> topics = [hashTag.replaceAll("_", " ").replaceAll("@", "")];
 
     if (event is HashTagLoad) {
       try {
