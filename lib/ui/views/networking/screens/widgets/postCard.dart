@@ -211,14 +211,11 @@ class _PostCardState extends State<PostCard> {
                                   fontWeight: FontWeight.w100),
                               recognizer: new TapGestureRecognizer()
                                 ..onTap = () async {
-                                  if (!widget.isNavigationEnabled) return;
-                                  // await Application.router.navigateTo(
-                                  //   context,
-                                  //   Routes.networkingProfile,
-                                  //   routeSettings: RouteSettings(
-                                  //     arguments: widget.item.user.referenceId,
-                                  //   ),
-                                  // );
+                                  //  if (!widget.isNavigationEnabled) return;
+                                 await Application.router.navigateTo(
+                                      context,
+                                      Routes.hashTag.replaceFirst(
+                                          ":tagName", w.replaceAll("#", "")));
                                 },
                             );
                           } else if (w.trim().startsWith('https://') &&
