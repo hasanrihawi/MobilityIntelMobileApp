@@ -106,16 +106,7 @@ class _HashTagState extends State<HashTag> {
   }
 
   Widget _header(BuildContext context, HashTagState state) {
-    return BlocBuilder(
-      bloc: bloc,
-      builder: (context, state) {
-        if (state is HashTagSummaryLoaded) {
-          headerModel = state.result;
-          return HashTagSummaryCard(model: headerModel);
-        }
-        return HashTagSummaryLoading();
-      },
-    );
+    return HashTagSummaryCard(model: headerModel);
   }
 
   Widget postsWidget(
