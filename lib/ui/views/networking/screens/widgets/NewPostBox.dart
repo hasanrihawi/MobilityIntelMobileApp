@@ -55,7 +55,7 @@ class NewPostBox extends StatelessWidget {
                                 backgroundColor: Theme.of(context)
                                     .accentColor
                                     .withOpacity(0.4),
-                                child: Text(userInfo.user.fullName),
+                                child: Text(userInfo.user.fullName[0]),
                               ),
                             ),
                           ),
