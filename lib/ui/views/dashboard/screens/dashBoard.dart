@@ -1,3 +1,5 @@
+import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
+import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
@@ -126,8 +128,17 @@ class DashBoardState extends State<DashBoard> {
                     fontSize: 18),
               ),
             ),
-            flatRoundedButton("Get Started", Theme.of(context).canvasColor,
-                SharedColors.textLightBlueColor, 111, 28, 14, () => {}),
+            flatRoundedButton(
+                "Get Started",
+                Theme.of(context).canvasColor,
+                SharedColors.textLightBlueColor,
+                111,
+                28,
+                14,
+                () => {
+                      Application.router
+                          .navigateTo(context, Routes.networkingProfile)
+                    }),
 
             userTopicsWidget(context, state),
 
@@ -316,7 +327,12 @@ class CircularInfoCard extends StatelessWidget {
       padding: EdgeInsets.only(top: 5),
       width: 100,
       child: InkWell(
-        onTap: () {},
+        onTap: () {
+          Application.router.navigateTo(
+              context,
+              Routes.hashTag
+                  .replaceFirst(":tagName", item.name.replaceAll(" ", "_")));
+        },
         child: Column(
           children: [
             Center(

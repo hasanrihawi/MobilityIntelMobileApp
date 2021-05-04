@@ -11,6 +11,7 @@ import 'package:MobilityIntelMobileApp/ui/core/main_shell/main_shell.dart';
 import 'package:MobilityIntelMobileApp/ui/core/splash_screen/splashScreen.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/img-preview.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/video-preview/video-preview.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/screens/hashTag.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/post.dart';
 import 'package:MobilityIntelMobileApp/ui/views/business_profile/screens/business_profile_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/postDetails.dart';
@@ -116,4 +117,10 @@ var networkingProfileHandler = Handler(handlerFunc: (context, params) {
   final userId = context.settings.arguments as String;
 
   return NetworkProfile(userId);
+});
+
+var hashTagHandler = Handler(handlerFunc: (context, params) {
+  final tagName = params["tagName"][0];
+
+  return HashTag(tagName);
 });

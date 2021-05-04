@@ -112,8 +112,8 @@ class _DrawerLayoutState extends State<DrawerLayout> {
                     onTap: () {
                       Application.router.navigateTo(
                           context,
-                          Routes.businessProfile
-                              .replaceFirst(":name", "mobility23"));
+                          Routes.hashTag
+                              .replaceFirst(":tagName", "iPhone_7_PLUS"));
                     },
                     child: itemDrawer(
                         AppCustomIcons.contactus, 25.0, "Contact Us", context)),

@@ -8,6 +8,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:timeago/timeago.dart' as timeago;
+import 'package:url_launcher/url_launcher.dart';
 
 class PostCard extends StatefulWidget {
   final PostForReturn item;
@@ -210,16 +211,30 @@ class _PostCardState extends State<PostCard> {
                                   fontWeight: FontWeight.w100),
                               recognizer: new TapGestureRecognizer()
                                 ..onTap = () async {
-                                  if (!widget.isNavigationEnabled) return;
-                                  // await Application.router.navigateTo(
-                                  //   context,
-                                  //   Routes.networkingProfile,
-                                  //   routeSettings: RouteSettings(
-                                  //     arguments: widget.item.user.referenceId,
-                                  //   ),
-                                  // );
+                                  //  if (!widget.isNavigationEnabled) return;
+                                 await Application.router.navigateTo(
+                                      context,
+                                      Routes.hashTag.replaceFirst(
+                                          ":tagName", w.replaceAll("#", "")));
                                 },
                             );
+                          } else if (w.trim().startsWith('https://') &&
+                              w.length > 1) {
+                            return TextSpan(
+                                text: ' ' + w,
+                                style: TextStyle(
+                                    color: Colors.blue,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w100),
+                                recognizer: new TapGestureRecognizer()
+                                  ..onTap = () async {
+                                    if (await canLaunch(w)) {
+                                      await launch(
+                                        w,
+                                        forceSafariVC: true,
+                                      );
+                                    }
+                                  });
                           } else
                             return TextSpan(
                                 text: ' ' + w,

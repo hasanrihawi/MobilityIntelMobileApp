@@ -276,6 +276,17 @@ class RestApiService {
         .post(ApiPath.userFollowing.replaceFirst("{referenceId}", userId));
   }
 
+  Future<HashTagSummary> getHashTagSummary(String hashTag) async {
+    final response = await _dio
+        .get(ApiPath.hashTagSummary.replaceFirst("{topicName}", hashTag));
+
+    HashTagSummary result = HashTagSummary();
+    if (response.statusCode == HttpStatus.ok) {
+      result = HashTagSummary.fromMap(response.data);
+    }
+    return result;
+  }
+
   Future unfollowUser(String userId) async {
     return await _dio
         .delete(ApiPath.userFollowing.replaceFirst("{referenceId}", userId));

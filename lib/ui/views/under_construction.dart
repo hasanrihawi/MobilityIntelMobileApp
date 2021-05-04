@@ -56,7 +56,7 @@ Widget _HomepageWords(BuildContext context) {
               Text(
                 "Under Construction",
                 style: TextStyle(
-                    fontSize: 50,
+                    fontSize: 30,
                     fontWeight: FontWeight.bold,
                     color: Colors.white),
               ),

@@ -16,3 +16,4 @@ export 'attachmentForAdd.dart';
 export 'currentUserReaction.dart';
 export 'postMentionForReturn.dart';
 export 'commentForAdd.dart';
+export 'hashTagSummary.dart';
