@@ -1,3 +1,5 @@
+import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
+import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/response_result.dart';
 import 'package:MobilityIntelMobileApp/models/post.dart';
@@ -12,7 +14,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:shimmer/shimmer.dart';
 
 class NetworkProfile extends StatefulWidget {
@@ -499,7 +500,11 @@ Widget profile(BuildContext context, UserSocialSummary userInfo) {
                     foregroundColor: Theme.of(context).textSelectionColor,
                     backgroundColor:
                         Theme.of(context).accentColor.withOpacity(0.4),
-                    child: Text(userInfo.user.fullName),
+                    child: Text(
+                      userInfo.user.fullName[0],
+                      style:
+                          TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                    ),
                   ),
                 ),
               )
@@ -520,12 +525,28 @@ Widget profile(BuildContext context, UserSocialSummary userInfo) {
                         fontSize: 17.0,
                         color: Theme.of(context).textSelectionColor),
                   ),
-                  Text(
-                    '@' + userInfo.user.businessName,
-                    style: TextStyle(
-                        fontWeight: FontWeight.w300,
-                        color: Theme.of(context).textSelectionColor),
-                  )
+                  GestureDetector(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: 80),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          '@' + userInfo.user?.businessName ?? "",
+                          style: TextStyle(fontSize: 11),
+                        ),
+                      ),
+                    ),
+                    onTap: () async {
+                      // if (!widget.isNavigationEnabled) return;
+                      var businessName = userInfo.user?.businessName ?? "";
+                      if (businessName == null || businessName.isEmpty) return;
+
+                      Application.router.navigateTo(
+                          context,
+                          Routes.businessProfile
+                              .replaceFirst(":name", businessName));
+                    },
+                  ),
                 ],
               )
             else
