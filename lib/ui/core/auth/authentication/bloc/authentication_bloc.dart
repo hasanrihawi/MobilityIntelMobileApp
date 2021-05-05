@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/authService.dart';
+import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
@@ -26,10 +27,13 @@ class AuthenticationBloc
         print('Auth Bloc init token');
         await authservice.initAction();
         var isRegesterationCompleated = await authservice.getBusinessName();
+        var userTopicsList = await new RestApiService().getUserTopics();
         print('Business name is ' + isRegesterationCompleated.toString());
         if (isRegesterationCompleated == null) {
           print('AuthenticationAuthenticatedNeedInformation');
           yield AuthenticationAuthenticatedNeedInformation();
+        } else if (userTopicsList.length == 0) {
+          yield AuthenticationAuthenticatedNeedTags();
         } else
           yield AuthenticationAuthenticated();
       } else {
