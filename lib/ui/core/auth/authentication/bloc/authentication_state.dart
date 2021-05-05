@@ -18,3 +18,5 @@ class AuthenticationUnauthenticated extends AuthenticationState {}
 class AuthenticationLoading extends AuthenticationState {}
 
 class AuthenticationFailure extends AuthenticationState {}
+
+class AuthenticationAuthenticatedNeedTags extends AuthenticationState {}
