@@ -29,7 +29,6 @@ class _HashTagState extends State<HashTag> {
   int totalItems;
   bool _isLazyLoading = false;
   ResponseResult<PostForReturn> globalPosts = ResponseResult<PostForReturn>();
-  // UserSocialSummary userInfo;
   bool loadCard = true;
   PostCardBloc postCardBloc;
   String userReferenceId;
