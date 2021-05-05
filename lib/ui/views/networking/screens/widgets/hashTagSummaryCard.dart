@@ -51,14 +51,14 @@ class HashTagSummaryCard extends StatelessWidget {
                                         .textTheme
                                         .bodyText1
                                         .color,
-                                    fontSize: 24,
+                                    fontSize: 20,
                                     fontWeight: FontWeight.w900),
                               ),
                               SizedBox(height: 2),
                               Text(" - ",
                                   style: TextStyle(
                                       color: Theme.of(context).accentColor,
-                                      fontSize: 24,
+                                      fontSize: 20,
                                       fontWeight: FontWeight.w900)),
                               Text("\$ ${model.maxPrice.toString()}",
                                   style: TextStyle(
@@ -66,7 +66,7 @@ class HashTagSummaryCard extends StatelessWidget {
                                           .textTheme
                                           .bodyText1
                                           .color,
-                                      fontSize: 24,
+                                      fontSize: 20,
                                       fontWeight: FontWeight.w900)),
                             ],
                           ),
