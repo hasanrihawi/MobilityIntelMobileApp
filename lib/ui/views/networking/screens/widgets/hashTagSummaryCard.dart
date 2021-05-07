@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 
 class HashTagSummaryCard extends StatelessWidget {
   final HashTagSummary model;
-
-  const HashTagSummaryCard({Key key, this.model}) : super(key: key);
+  final isLoading;
+  const HashTagSummaryCard({Key key, this.model, this.isLoading})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -36,52 +37,14 @@ class HashTagSummaryCard extends StatelessWidget {
                   Expanded(
                     flex: 7,
                     child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text("${model.name}",
-                              style: TextStyle(
-                                  fontSize: 22,
-                                  color: Theme.of(context).textSelectionColor)),
-                          Row(
-                            children: [
-                              Text(
-                                "\$ ${model.minPrice.toString()}",
-                                style: TextStyle(
-                                    color: Theme.of(context)
-                                        .textTheme
-                                        .bodyText1
-                                        .color,
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w900),
-                              ),
-                              SizedBox(height: 2),
-                              Text(" - ",
-                                  style: TextStyle(
-                                      color: Theme.of(context).accentColor,
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w900)),
-                              Text("\$ ${model.maxPrice.toString()}",
-                                  style: TextStyle(
-                                      color: Theme.of(context)
-                                          .textTheme
-                                          .bodyText1
-                                          .color,
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w900)),
-                            ],
-                          ),
-                          Text(
-                              "${model.editionCount} different specifications\r\n for this product",
-                              style: TextStyle(
-                                  color: Theme.of(context).accentColor,
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 12)),
-                        ]),
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: _hasTagInfo(context),
+                    ),
                   ),
                   Expanded(
                     flex: 5,
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         CircularInfoCard(
                           child: _follow(context),
@@ -98,6 +61,52 @@ class HashTagSummaryCard extends StatelessWidget {
             )
           ]),
         ));
+  }
+
+  List<Widget> _hasTagInfo(BuildContext context) {
+    List<Widget> widgets = [];
+
+    widgets.add(Text("${model.name}",
+        style: TextStyle(
+            fontSize: 22, color: Theme.of(context).textSelectionColor)));
+    if (isLoading) {
+      widgets.add(
+          SizedBox(width: 25, height: 25, child: CircularProgressIndicator()));
+    } else {
+      if (model.editionCount > 0) {
+        widgets.add(Row(
+          children: [
+            Text(
+              "\$ ${model.minPrice.toString()}",
+              style: TextStyle(
+                  color: Theme.of(context).textTheme.bodyText1.color,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w900),
+            ),
+            SizedBox(height: 2),
+            Text(" - ",
+                style: TextStyle(
+                    color: Theme.of(context).accentColor,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900)),
+            Text("\$ ${model.maxPrice.toString()}",
+                style: TextStyle(
+                    color: Theme.of(context).textTheme.bodyText1.color,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900)),
+          ],
+        ));
+
+        if (model.editionCount > 1)
+          widgets.add(Text(
+              "${model.editionCount} different specifications\r\n for this product",
+              style: TextStyle(
+                  color: Theme.of(context).accentColor,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 12)));
+      }
+    }
+    return widgets;
   }
 }
 

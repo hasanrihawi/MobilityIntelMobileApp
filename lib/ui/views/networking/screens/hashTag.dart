@@ -100,29 +100,32 @@ class _HashTagState extends State<HashTag> {
   Widget _buildScaffold(BuildContext context, HashTagState state) {
     return Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        body: postsWidget(context, state, loadMore, bloc, globalPosts,
-            _isLazyLoading, pullRefresh));
+        body: _buildPostList(context, state, globalPosts));
   }
 
   Widget _header(BuildContext context, HashTagState state) {
-    return HashTagSummaryCard(model: headerModel);
+    if (state is HashTagInitial || state is HashTagLoading) {
+      return HashTagSummaryCard(
+        model: HashTagSummary(
+            editionCount: 0, name: widget.tagName, interestedCount: 0),
+        isLoading: true,
+      );
+    } else
+      return HashTagSummaryCard(
+        model: headerModel,
+        isLoading: false,
+      );
   }
 
-  Widget postsWidget(
-      BuildContext context,
-      HashTagState state,
-      Future Function() loadMore,
-      HashTagBloc networkingBloc,
-      ResponseResult<PostForReturn> globalPosts,
-      bool isLazyLoading,
-      Future<void> Function() pullRefresh) {
+  Widget _buildPostList(BuildContext context, HashTagState state,
+      ResponseResult<PostForReturn> globalPosts) {
     if (state is HashTagSummaryLoaded ||
         state is LoadMoreDataFinished ||
         state is LoadMoreDataLoading)
       return Stack(
         children: [
           LazyLoadScrollView(
-            isLoading: isLazyLoading,
+            isLoading: _isLazyLoading,
             onEndOfPage: () => loadMore(),
             child: Scrollbar(
               child: RefreshIndicator(
@@ -144,7 +147,7 @@ class _HashTagState extends State<HashTag> {
               ),
             ),
           ),
-          if (isLazyLoading)
+          if (_isLazyLoading)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Align(
@@ -157,6 +160,7 @@ class _HashTagState extends State<HashTag> {
       return Scrollbar(
         child: ListView(
           children: [
+            _header(context, state),
             ListView.builder(
               shrinkWrap: true,
               physics: NeverScrollableScrollPhysics(),
