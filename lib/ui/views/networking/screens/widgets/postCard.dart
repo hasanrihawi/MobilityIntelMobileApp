@@ -73,6 +73,7 @@ class _PostCardState extends State<PostCard> {
           padding: EdgeInsets.fromLTRB(5, 5, 5, 0),
           child: Card(
             clipBehavior: Clip.antiAlias,
+            color: Theme.of(context).cardColor,
             child: Column(children: [
               ListTile(
                 leading: Container(
@@ -96,7 +97,10 @@ class _PostCardState extends State<PostCard> {
                         foregroundColor: Theme.of(context).textSelectionColor,
                         backgroundColor:
                             Theme.of(context).accentColor.withOpacity(0.4),
-                        child: Text(widget.item.user.fullName[0]),
+                        child: Text(
+                          widget.item.user.fullName[0],
+                          style: TextStyle(fontSize: 25),
+                        ),
                       ),
                     ),
                     onTap: () async {
@@ -212,7 +216,7 @@ class _PostCardState extends State<PostCard> {
                               recognizer: new TapGestureRecognizer()
                                 ..onTap = () async {
                                   //  if (!widget.isNavigationEnabled) return;
-                                 await Application.router.navigateTo(
+                                  await Application.router.navigateTo(
                                       context,
                                       Routes.hashTag.replaceFirst(
                                           ":tagName", w.replaceAll("#", "")));
