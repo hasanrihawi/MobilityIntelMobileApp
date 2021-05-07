@@ -6,9 +6,11 @@ import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/complete_registration/bloc/complete_registration_Bloc_public.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/app_dialogs.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class CompleteRegistrationScreen extends StatefulWidget {
   @override
@@ -411,13 +413,78 @@ class _CompleteRegistrationScreenState extends State<CompleteRegistrationScreen>
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      Text(
-                                          " I agree to the Privacy Policy and Terms of Service",
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 10),
+                                        child: Text.rich(TextSpan(
+                                          children: [
+                                            TextSpan(
+                                                text: " I agree to the",
+                                                style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontFamily: "RedHatText",
+                                                  fontSize: 20,
+                                                  fontWeight: FontWeight.normal,
+                                                )),
+                                            TextSpan(
+                                                text: " Privacy Policy ",
+                                                style: TextStyle(
+                                                  fontFamily: "RedHatText",
+                                                  fontSize: 20,
+                                                  fontWeight: FontWeight.normal,
+                                                ),
+                                                recognizer:
+                                                    new TapGestureRecognizer()
+                                                      ..onTap = () async {
+                                                        if (await canLaunch(
+                                                            "https://mobilityintel.com/#/privacy")) {
+                                                          await launch(
+                                                            "https://mobilityintel.com/#/privacy",
+                                                            forceSafariVC: true,
+                                                          );
+                                                        }
+                                                      }),
+                                            TextSpan(
+                                                text: " and ",
+                                                style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontFamily: "RedHatText",
+                                                  fontSize: 20,
+                                                  fontWeight: FontWeight.normal,
+                                                )),
+                                            TextSpan(
+                                                text: " Terms of Service",
+                                                style: TextStyle(
+                                                  fontFamily: "RedHatText",
+                                                  fontSize: 20,
+                                                  fontWeight: FontWeight.normal,
+                                                ),
+                                                recognizer:
+                                                    new TapGestureRecognizer()
+                                                      ..onTap = () async {
+                                                        if (await canLaunch(
+                                                            "https://mobilityintel.com/#/term")) {
+                                                          await launch(
+                                                            "https://mobilityintel.com/#/term",
+                                                            forceSafariVC: true,
+                                                          );
+                                                        }
+                                                      }),
+                                          ],
+                                          text: " ",
                                           style: TextStyle(
-                                            fontFamily: "RedHatText",
-                                            fontSize: 20,
-                                            fontWeight: FontWeight.normal,
-                                          )),
+                                              color: Colors.blue,
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w100),
+                                        )),
+                                      ),
+                                      // Text(
+                                      //     " I agree to the Privacy Policy and Terms of Service",
+
+                                      //     style: TextStyle(
+                                      //       fontFamily: "RedHatText",
+                                      //       fontSize: 20,
+                                      //       fontWeight: FontWeight.normal,
+                                      //     )),
                                     ],
                                   ),
                                   checkColor:
