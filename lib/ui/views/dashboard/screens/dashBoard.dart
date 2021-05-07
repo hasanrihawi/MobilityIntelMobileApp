@@ -136,8 +136,7 @@ class DashBoardState extends State<DashBoard> {
                 28,
                 14,
                 () => {
-                      Application.router
-                          .navigateTo(context, Routes.networkingProfile)
+                      Application.router.navigateTo(context, Routes.networking)
                     }),
 
             userTopicsWidget(context, state),
