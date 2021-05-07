@@ -6,9 +6,11 @@ class HashTagSummary {
   final double minPrice;
   final double maxPrice;
   final int editionCount;
+  bool isFollowing;
 
   HashTagSummary(
-      {this.referenceId,
+      {this.isFollowing,
+      this.referenceId,
       this.name,
       this.interestedCount,
       this.productReferenceId,
@@ -23,5 +25,6 @@ class HashTagSummary {
       productReferenceId: map['productReferenceId'],
       minPrice: map['minPrice'] as double,
       maxPrice: map['maxPrice'] as double,
-      editionCount: map['editionCount'] as int);
+      editionCount: map['editionCount'] as int,
+      isFollowing: map['isFollowing'] as bool);
 }

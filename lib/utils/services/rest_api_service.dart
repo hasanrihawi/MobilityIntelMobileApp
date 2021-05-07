@@ -276,6 +276,22 @@ class RestApiService {
         .post(ApiPath.userFollowing.replaceFirst("{referenceId}", userId));
   }
 
+  Future unfollowUser(String userId) async {
+    return await _dio
+        .delete(ApiPath.userFollowing.replaceFirst("{referenceId}", userId));
+  }
+
+  Future followHashTag(String hashTag) async {
+    return await _dio
+        .put(ApiPath.userTopics, queryParameters: {'topicName': hashTag});
+  }
+
+  Future unfollowHashTag(String hashTag) async {
+    var re = await _dio
+        .delete(ApiPath.userTopics, queryParameters: {'topicName': hashTag});
+    return re;
+  }
+
   Future<HashTagSummary> getHashTagSummary(String hashTag) async {
     final response = await _dio
         .get(ApiPath.hashTagSummary.replaceFirst("{topicName}", hashTag));
@@ -285,10 +301,5 @@ class RestApiService {
       result = HashTagSummary.fromMap(response.data);
     }
     return result;
-  }
-
-  Future unfollowUser(String userId) async {
-    return await _dio
-        .delete(ApiPath.userFollowing.replaceFirst("{referenceId}", userId));
   }
 }

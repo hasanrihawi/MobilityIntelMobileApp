@@ -1,6 +1,8 @@
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/hash_tag_bloc/hash_tag_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HashTagSummaryCard extends StatelessWidget {
   final HashTagSummary model;
@@ -108,62 +110,74 @@ class HashTagSummaryCard extends StatelessWidget {
     }
     return widgets;
   }
-}
 
-Widget _details(BuildContext context) {
-  return Icon(
-    Icons.search,
-    color: Theme.of(context).accentColor,
-  );
-}
+  Widget _details(BuildContext context) {
+    return Icon(
+      Icons.search,
+      color: Theme.of(context).accentColor,
+    );
+  }
 
-Widget _followers(BuildContext context, int count) {
-  return Column(
-    children: [
-      SizedBox(
-        height: 5,
+  Widget _followers(BuildContext context, int count) {
+    return Container(
+      alignment: Alignment.bottomCenter,
+      child: Column(
+        children: [
+          Text(
+            "$count",
+            style: TextStyle(
+                color: SharedColors.successColor,
+                fontWeight: FontWeight.w900,
+                fontSize: 15),
+          ),
+          Text(
+            "Followers",
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                color: Theme.of(context).textSelectionColor,
+                fontWeight: FontWeight.w300,
+                fontSize: 9),
+          ),
+        ],
       ),
-      Container(
+    );
+  }
+
+  Widget _follow(BuildContext context) {
+    var text = "";
+    double fontSize = 10;
+    if (model.isFollowing) {
+      fontSize = 10;
+      text = "Unfollow";
+    } else {
+      fontSize = 12;
+      text = "Follow";
+    }
+
+    return InkWell(
+      onTap: () => _interactiveFollow(context),
+      child: Container(
+        alignment: Alignment.center,
         child: Text(
-          "$count",
+          text,
           style: TextStyle(
               color: SharedColors.successColor,
               fontWeight: FontWeight.w900,
-              fontSize: 15),
+              fontSize: fontSize),
         ),
       ),
-      Container(
-        width: 70,
-        child: Text(
-          "Followers",
-          textAlign: TextAlign.center,
-          style: TextStyle(
-              color: Theme.of(context).textSelectionColor,
-              fontWeight: FontWeight.w300,
-              fontSize: 9),
-        ),
-      ),
-    ],
-  );
-}
+    );
+  }
 
-Widget _follow(BuildContext context) {
-  return Column(
-    children: [
-      SizedBox(
-        height: 14,
-      ),
-      Container(
-        child: Text(
-          "Follow",
-          style: TextStyle(
-              color: SharedColors.successColor,
-              fontWeight: FontWeight.w900,
-              fontSize: 12),
-        ),
-      )
-    ],
-  );
+  _interactiveFollow(BuildContext context) {
+    final bloc = BlocProvider.of<HashTagBloc>(context);
+
+    if (model.isFollowing) {
+      bloc.add(UnfollowHashTag(model.name));
+    } else {
+      bloc.add(FollowHashTag(model.name));
+    }
+  }
 }
 
 class CircularInfoCard extends StatelessWidget {
@@ -175,32 +189,29 @@ class CircularInfoCard extends StatelessWidget {
     // double _width = MediaQuery.of(context).size.width;
     return Container(
       width: 50,
-      child: InkWell(
-        onTap: () {},
-        child: Column(
-          children: [
-            Center(
-              child: Container(
-                  height: 50.0,
-                  width: 50.0,
-                  decoration: BoxDecoration(
-                      color: Theme.of(context).canvasColor,
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                          color: Theme.of(context).accentColor, width: 1),
-                      boxShadow: [
-                        BoxShadow(
-                            color: Theme.of(context)
-                                .scaffoldBackgroundColor
-                                .withOpacity(0.15),
-                            blurRadius: 1.0,
-                            spreadRadius: 1.0,
-                            offset: Offset(0.1, 1.0))
-                      ]),
-                  child: child),
-            ),
-          ],
-        ),
+      child: Column(
+        children: [
+          Center(
+            child: Container(
+                height: 50.0,
+                width: 50.0,
+                decoration: BoxDecoration(
+                    color: Theme.of(context).canvasColor,
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                        color: Theme.of(context).accentColor, width: 1),
+                    boxShadow: [
+                      BoxShadow(
+                          color: Theme.of(context)
+                              .scaffoldBackgroundColor
+                              .withOpacity(0.15),
+                          blurRadius: 1.0,
+                          spreadRadius: 1.0,
+                          offset: Offset(0.1, 1.0))
+                    ]),
+                child: child),
+          ),
+        ],
       ),
     );
   }

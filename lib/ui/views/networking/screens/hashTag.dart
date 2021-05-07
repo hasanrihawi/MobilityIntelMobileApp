@@ -81,6 +81,10 @@ class _HashTagState extends State<HashTag> {
             } else if (state is HashTagError) {
               EasyLoading.showError(state.errorMessage,
                   duration: Duration(seconds: 5));
+            } else if (state is FollowingHashTag) {
+              headerModel.isFollowing = true;
+            } else if (state is UnfollowingHashTag) {
+              headerModel.isFollowing = false;
             } else if (state is LoadMoreDataFinished) {
               globalPosts.result.addAll(state.globalPosts.result);
               totalItems = state.globalPosts.totalCount;
@@ -107,7 +111,10 @@ class _HashTagState extends State<HashTag> {
     if (state is HashTagInitial || state is HashTagLoading) {
       return HashTagSummaryCard(
         model: HashTagSummary(
-            editionCount: 0, name: widget.tagName, interestedCount: 0),
+            editionCount: 0,
+            name: widget.tagName,
+            interestedCount: 0,
+            isFollowing: false),
         isLoading: true,
       );
     } else
@@ -121,6 +128,8 @@ class _HashTagState extends State<HashTag> {
       ResponseResult<PostForReturn> globalPosts) {
     if (state is HashTagSummaryLoaded ||
         state is LoadMoreDataFinished ||
+        state is FollowingHashTag ||
+        state is UnfollowingHashTag ||
         state is LoadMoreDataLoading)
       return Stack(
         children: [

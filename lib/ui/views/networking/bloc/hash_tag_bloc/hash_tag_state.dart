@@ -30,3 +30,11 @@ class HashTagError extends HashTagState {
 
   HashTagError(this.errorMessage) : super();
 }
+
+class FollowingHashTag extends HashTagState {
+  FollowingHashTag();
+}
+
+class UnfollowingHashTag extends HashTagState {
+  UnfollowingHashTag();
+}
