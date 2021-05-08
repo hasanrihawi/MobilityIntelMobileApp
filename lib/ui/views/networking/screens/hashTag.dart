@@ -83,8 +83,10 @@ class _HashTagState extends State<HashTag> {
                   duration: Duration(seconds: 5));
             } else if (state is FollowingHashTag) {
               headerModel.isFollowing = true;
+              headerModel.interestedCount += 1;
             } else if (state is UnfollowingHashTag) {
               headerModel.isFollowing = false;
+              headerModel.interestedCount -= 1;
             } else if (state is LoadMoreDataFinished) {
               globalPosts.result.addAll(state.globalPosts.result);
               totalItems = state.globalPosts.totalCount;
