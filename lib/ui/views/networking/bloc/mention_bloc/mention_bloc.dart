@@ -22,7 +22,7 @@ class MentionBloc extends Bloc<MentionEvent, MentionState> {
                 'id': e.referenceId,
                 'display': e.fullName.replaceAll(' ', '_'),
                 'full_name': e.fullName.replaceAll(' ', '_'),
-                'photo': e.imageUrl,
+                'photo': e.imageUrl ?? "",
                 'type': 'mention'
               })
           .toList();

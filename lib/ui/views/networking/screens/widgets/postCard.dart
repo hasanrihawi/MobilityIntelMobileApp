@@ -178,73 +178,7 @@ class _PostCardState extends State<PostCard> {
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text.rich(
-                    TextSpan(
-                        text: '',
-                        children: widget.item.description.split(' ').map((w) {
-                          if (w.trim().startsWith('@') && w.length > 1) {
-                            return TextSpan(
-                              text: ' ' + w,
-                              style: TextStyle(
-                                  color: Colors.blue,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w100),
-                              recognizer: new TapGestureRecognizer()
-                                ..onTap = () async {
-                                  if (!widget.isNavigationEnabled) return;
-                                  var mention = w
-                                      .replaceAll("@", "")
-                                      .replaceAll("_", " ");
-                                  var userReferneceId =
-                                      widget.item.getRefrenceIdByName(mention);
-                                  if (userReferneceId.isNotEmpty)
-                                    await Application.router.navigateTo(
-                                      context,
-                                      Routes.networkingProfile,
-                                      routeSettings: RouteSettings(
-                                        arguments: userReferneceId,
-                                      ),
-                                    );
-                                },
-                            );
-                          } else if (w.trim().startsWith('#') && w.length > 1) {
-                            return TextSpan(
-                              text: ' ' + w,
-                              style: TextStyle(
-                                  color: Colors.blue,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w100),
-                              recognizer: new TapGestureRecognizer()
-                                ..onTap = () async {
-                                  //  if (!widget.isNavigationEnabled) return;
-                                  await Application.router.navigateTo(
-                                      context,
-                                      Routes.hashTag.replaceFirst(
-                                          ":tagName", w.replaceAll("#", "")));
-                                },
-                            );
-                          } else if (w.trim().startsWith('https://') &&
-                              w.length > 1) {
-                            return TextSpan(
-                                text: ' ' + w,
-                                style: TextStyle(
-                                    color: Colors.blue,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w100),
-                                recognizer: new TapGestureRecognizer()
-                                  ..onTap = () async {
-                                    if (await canLaunch(w)) {
-                                      await launch(
-                                        w,
-                                        forceSafariVC: true,
-                                      );
-                                    }
-                                  });
-                          } else
-                            return TextSpan(
-                                text: ' ' + w,
-                                style: TextStyle(
-                                    fontSize: 14, fontWeight: FontWeight.w100));
-                        }).toList()),
+                    TextSpan(text: '', children: extractText()),
                   ),
                 ),
               ),
@@ -441,7 +375,7 @@ class _PostCardState extends State<PostCard> {
           recognizer: new TapGestureRecognizer()
             ..onTap = () async {
               if (!widget.isNavigationEnabled) return;
-              var mention = w.replaceAll("@", "").replaceAll("_", " ");
+              var mention = w.replaceFirst("@", "").replaceAll("_", " ");
               var userReferneceId = widget.item.getRefrenceIdByName(mention);
               if (userReferneceId.isNotEmpty)
                 await Application.router.navigateTo(
@@ -460,7 +394,8 @@ class _PostCardState extends State<PostCard> {
               color: Colors.blue, fontSize: 14, fontWeight: FontWeight.w100),
           recognizer: new TapGestureRecognizer()
             ..onTap = () async {
-              //  if (!widget.isNavigationEnabled) return;
+              print("clicked");
+              if (!widget.isNavigationEnabled) return;
               await Application.router.navigateTo(
                   context,
                   Routes.hashTag

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/mentionsRequest.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
@@ -391,11 +392,12 @@ class PostState extends State<Post> {
                       //     color: Theme.of(context).secondaryHeaderColor),
                       child: Row(
                         children: <Widget>[
-                          CircleAvatar(
-                            backgroundImage: NetworkImage(
-                              data['photo'],
-                            ),
-                          ),
+                          ClipOval(child: userImage(data)),
+
+                          // CircleAvatar(
+                          //   backgroundImage: userImage(data),
+                          //   backgroundColor: Theme.of(context).accentColor,
+                          // ),
                           SizedBox(
                             width: 20.0,
                           ),
@@ -427,6 +429,21 @@ class PostState extends State<Post> {
           )
         ],
       ),
+    );
+  }
+
+  Widget userImage(Map<String, dynamic> data) {
+    return CachedNetworkImage(
+      placeholder: (context, url) {
+        return new Container(
+          child: Icon(Icons.account_circle),
+          color: Theme.of(context).accentColor,
+        );
+      },
+      fit: BoxFit.cover,
+      width: 40,
+      height: 40,
+      imageUrl: data['photo'],
     );
   }
 }
