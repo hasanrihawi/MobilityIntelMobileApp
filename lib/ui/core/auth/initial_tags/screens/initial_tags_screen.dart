@@ -96,7 +96,7 @@ class _InitialTagsScreenState extends State<InitialTagsScreen> {
                         child: Align(
                           alignment: Alignment.centerLeft,
                           child: Text(
-                            "What is your business interest?",
+                            "What is your business interests?",
                             style: TextStyle(
                               fontFamily: "RedHatText",
                               fontSize: 24,

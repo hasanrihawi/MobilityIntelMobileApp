@@ -147,8 +147,9 @@ class PostState extends State<Post> {
                                           .accentColor
                                           .withOpacity(0.4),
                                       child: Text(
-                                          widget.userInfo?.user?.fullName ??
-                                              ""),
+                                        widget.userInfo.user.fullName[0],
+                                        style: TextStyle(fontSize: 18),
+                                      ),
                                     ),
                                   ),
                                 ),

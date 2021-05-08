@@ -139,9 +139,8 @@ class NetworkingWidgetState extends State<Networking> {
         child: Text(
           'Networking',
           style: TextStyle(
-              color: Theme.of(context).textSelectionColor,
-              fontSize: 30,
-              fontWeight: FontWeight.w100),
+            color: Theme.of(context).textSelectionColor,
+          ),
         ),
       ),
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,

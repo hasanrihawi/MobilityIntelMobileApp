@@ -26,7 +26,7 @@ final appThemeData = {
       fontFamily: AppConstants.fontFamily),
   ThemeEnum.light: ThemeData(
       brightness: Brightness.light,
-      scaffoldBackgroundColor: Color(0xFFFDFDFD),
+      scaffoldBackgroundColor: LightColors.background,
       backgroundColor: LightColors.blackBackground,
       dividerColor: LightColors.iconColor,
       accentColor: LightColors.accentColor,

@@ -21,6 +21,7 @@ class Routes {
   static String videoPreview = "/videoPreview";
   static String networkingProfile = "/networkingProfile";
   static String hashTag = "/hashTag/:tagName";
+  static String networking = "/networking";
 
   static void configureRoutes(FluroRouter router) {
     router.notFoundHandler = Handler(
@@ -48,5 +49,6 @@ class Routes {
     router.define(videoPreview, handler: videoPreviewHandler);
     router.define(networkingProfile, handler: networkingProfileHandler);
     router.define(hashTag, handler: hashTagHandler);
+    router.define(networking, handler: networkingHandler);
   }
 }

@@ -17,8 +17,8 @@ class DarkColors {
 class LightColors {
   static final primaryColor = Color(0xFF45C2DA);
   static final accentColor = Color(0xFF22AE60);
-  static final background = Color(0xFF0F233D);
-  static final cardColor = Color(0xFFf4f5f7);
+  static final background = Color(0xFFf4f5f7);
+  static final cardColor = Color(0xFFFDFDFD);
   static final fontColor = Colors.black;
   static final fontSecondaryColor = Colors.black26;
   static final iconColor = Colors.black;

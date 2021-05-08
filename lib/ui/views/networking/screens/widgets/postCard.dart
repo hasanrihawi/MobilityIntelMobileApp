@@ -73,6 +73,7 @@ class _PostCardState extends State<PostCard> {
           padding: EdgeInsets.fromLTRB(5, 5, 5, 0),
           child: Card(
             clipBehavior: Clip.antiAlias,
+            color: Theme.of(context).cardColor,
             child: Column(children: [
               ListTile(
                 leading: Container(
@@ -96,7 +97,10 @@ class _PostCardState extends State<PostCard> {
                         foregroundColor: Theme.of(context).textSelectionColor,
                         backgroundColor:
                             Theme.of(context).accentColor.withOpacity(0.4),
-                        child: Text(widget.item.user.fullName[0]),
+                        child: Text(
+                          widget.item.user.fullName[0],
+                          style: TextStyle(fontSize: 25),
+                        ),
                       ),
                     ),
                     onTap: () async {
@@ -173,7 +177,75 @@ class _PostCardState extends State<PostCard> {
                 padding: const EdgeInsets.fromLTRB(15, 5, 15, 5),
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: Text.rich(TextSpan(text: '', children: extractText())),
+                  child: Text.rich(
+                    TextSpan(
+                        text: '',
+                        children: widget.item.description.split(' ').map((w) {
+                          if (w.trim().startsWith('@') && w.length > 1) {
+                            return TextSpan(
+                              text: ' ' + w,
+                              style: TextStyle(
+                                  color: Colors.blue,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w100),
+                              recognizer: new TapGestureRecognizer()
+                                ..onTap = () async {
+                                  if (!widget.isNavigationEnabled) return;
+                                  var mention = w
+                                      .replaceAll("@", "")
+                                      .replaceAll("_", " ");
+                                  var userReferneceId =
+                                      widget.item.getRefrenceIdByName(mention);
+                                  if (userReferneceId.isNotEmpty)
+                                    await Application.router.navigateTo(
+                                      context,
+                                      Routes.networkingProfile,
+                                      routeSettings: RouteSettings(
+                                        arguments: userReferneceId,
+                                      ),
+                                    );
+                                },
+                            );
+                          } else if (w.trim().startsWith('#') && w.length > 1) {
+                            return TextSpan(
+                              text: ' ' + w,
+                              style: TextStyle(
+                                  color: Colors.blue,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w100),
+                              recognizer: new TapGestureRecognizer()
+                                ..onTap = () async {
+                                  //  if (!widget.isNavigationEnabled) return;
+                                  await Application.router.navigateTo(
+                                      context,
+                                      Routes.hashTag.replaceFirst(
+                                          ":tagName", w.replaceAll("#", "")));
+                                },
+                            );
+                          } else if (w.trim().startsWith('https://') &&
+                              w.length > 1) {
+                            return TextSpan(
+                                text: ' ' + w,
+                                style: TextStyle(
+                                    color: Colors.blue,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w100),
+                                recognizer: new TapGestureRecognizer()
+                                  ..onTap = () async {
+                                    if (await canLaunch(w)) {
+                                      await launch(
+                                        w,
+                                        forceSafariVC: true,
+                                      );
+                                    }
+                                  });
+                          } else
+                            return TextSpan(
+                                text: ' ' + w,
+                                style: TextStyle(
+                                    fontSize: 14, fontWeight: FontWeight.w100));
+                        }).toList()),
+                  ),
                 ),
               ),
               if (widget.item.attachments.length > 0 &&
