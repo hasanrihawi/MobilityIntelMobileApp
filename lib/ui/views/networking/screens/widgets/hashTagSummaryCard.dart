@@ -145,12 +145,12 @@ class HashTagSummaryCard extends StatelessWidget {
 
   Widget _follow(BuildContext context) {
     var text = "";
-    double fontSize = 10;
+    double fontSize = 11;
     if (model.isFollowing) {
-      fontSize = 10;
-      text = "Unfollow";
+      fontSize = 11;
+      text = "Remove";
     } else {
-      fontSize = 12;
+      fontSize = 11;
       text = "Follow";
     }
 
