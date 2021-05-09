@@ -8,6 +8,7 @@ import 'package:MobilityIntelMobileApp/ui/views/chat/main_chats.dart';
 import 'package:MobilityIntelMobileApp/ui/views/dashboard/screens/dashBoard.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/networking.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/post.dart';
+import 'package:MobilityIntelMobileApp/ui/views/pricing/screens/pricingScreen.dart';
 import 'package:MobilityIntelMobileApp/ui/views/under_construction.dart';
 import 'package:MobilityIntelMobileApp/utils/icons/app_custom_icons.dart';
 import 'package:flutter/material.dart';
@@ -87,7 +88,7 @@ class BottomNavBarState extends State<MainShell> {
         //   context,
         //   MaterialPageRoute(builder: (context) => Post()),
         // );
-        return FullScreenImage();
+        return PricingScreen();
 
         break;
       case 3:

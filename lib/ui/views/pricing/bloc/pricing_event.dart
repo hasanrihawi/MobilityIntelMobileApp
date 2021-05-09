@@ -1,0 +1,22 @@
+part of 'pricing_bloc.dart';
+
+abstract class PricingEvent extends Equatable {
+  const PricingEvent();
+
+  @override
+  List<Object> get props => [];
+}
+
+class LoadScreenDataEvent extends PricingEvent {
+  final int skip;
+  final int take;
+  final String keyword;
+  LoadScreenDataEvent(this.skip, this.take, this.keyword);
+}
+
+class LoadMoreDataEvent extends PricingEvent {
+  final int skip;
+  final int take;
+  final String keyword;
+  LoadMoreDataEvent(this.skip, this.take, this.keyword);
+}
