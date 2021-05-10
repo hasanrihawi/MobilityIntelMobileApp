@@ -22,6 +22,11 @@ class UserService {
       return profile;
   }
 
+  Future deleteUser() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(AppConstants.userInfo);
+  }
+
   Future<Profile> _fetchAndSave() async {
     var profile = await new RestApiService().getProfile();
     if (profile != null) {
