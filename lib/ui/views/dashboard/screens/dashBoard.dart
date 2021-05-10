@@ -240,18 +240,18 @@ Column userTopicsWidget(BuildContext context, DashboardState state) {
                           fontSize: 11),
                     ),
                   ),
-                  PopupMenuButton<int>(
-                    icon: Icon(
-                      CupertinoIcons.ellipsis,
-                      size: 20,
-                    ),
-                    itemBuilder: (context) => [
-                      PopupMenuItem(
-                        value: 1,
-                        child: Text("Customize"),
-                      ),
-                    ],
-                  ),
+                  // PopupMenuButton<int>(
+                  //   icon: Icon(
+                  //     CupertinoIcons.ellipsis,
+                  //     size: 20,
+                  //   ),
+                  //   itemBuilder: (context) => [
+                  //     PopupMenuItem(
+                  //       value: 1,
+                  //       child: Text("Customize"),
+                  //     ),
+                  //   ],
+                  // ),
                 ],
               ),
               if (state is DashboardLoadingFinished)

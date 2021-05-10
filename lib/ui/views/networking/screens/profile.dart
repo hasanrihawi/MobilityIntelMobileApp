@@ -531,7 +531,9 @@ Widget profile(BuildContext context, UserSocialSummary userInfo) {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          '@' + userInfo.user?.businessName ?? "",
+                          userInfo.user?.businessName == null
+                              ? " "
+                              : userInfo.user?.businessName,
                           style: TextStyle(fontSize: 11),
                         ),
                       ),

@@ -175,7 +175,7 @@ class _InitialTagsScreenState extends State<InitialTagsScreen> {
                                 child: Column(
                                   children: <Widget>[
                                     flatRoundedButton(
-                                        "Compleate",
+                                        "Complete",
                                         Theme.of(context).canvasColor,
                                         Theme.of(context).accentColor,
                                         300,
