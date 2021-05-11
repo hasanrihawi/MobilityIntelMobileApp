@@ -6,6 +6,7 @@ import 'package:MobilityIntelMobileApp/constants/api_path.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
 import 'package:MobilityIntelMobileApp/models/comment.dart';
+import 'package:MobilityIntelMobileApp/models/editionForReturn.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/models/userTopics.dart';
 import 'package:dio/dio.dart';
@@ -215,6 +216,15 @@ class RestApiService {
         await _dio.post(ApiPath.posts, data: searchCriteria.toJson());
 
     return _convertToModel<PostForReturn>(response, PostForReturn.fromMap);
+  }
+
+  Future<ResponseResult<EditionForReturn>> getEditions(
+      SearchCriteria searchCriteria) async {
+    final response =
+        await _dio.post(ApiPath.editions, data: searchCriteria.toJson());
+
+    return _convertToModel<EditionForReturn>(
+        response, EditionForReturn.fromMap);
   }
 
   Future<List<UserTopics>> getUserTopics() async {

@@ -1,0 +1,26 @@
+import 'package:MobilityIntelMobileApp/models/attribute.dart';
+
+class EditionForReturn {
+  final String referenceId;
+  final String name;
+  final String brandName;
+  final String categoryName;
+  final List<AttributeKeyValue> attributes;
+  final double currentAverage;
+  EditionForReturn(
+      {this.referenceId,
+      this.name,
+      this.brandName,
+      this.categoryName,
+      this.attributes,
+      this.currentAverage});
+
+  static fromMap(Map<String, dynamic> map) => EditionForReturn(
+        referenceId: map['referenceId'],
+        name: map['name'],
+        brandName: map['brandName'],
+        categoryName: map['categoryName'],
+        attributes: AttributeKeyValue.listFromJson(map['attributes']),
+        currentAverage: map['currentAverage'] as double,
+      );
+}

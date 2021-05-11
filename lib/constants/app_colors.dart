@@ -32,4 +32,5 @@ class SharedColors {
   static final successColor = Color(0xFF34A853);
   static final failerColor = Color(0xFFFF5ABD);
   static final textLightBlueColor = Color(0xFF6CDBF3);
+  static final yellowColor = Color(0xFFFFC107);
 }

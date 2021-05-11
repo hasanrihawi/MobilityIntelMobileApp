@@ -26,4 +26,5 @@ class ApiPath {
       "/userFollowing?referenceId={referenceId}";
   static const String post_delete = "/Posts/{referenceId}";
   static const String hashTagSummary = "/Topics/summary/{topicName}";
+  static const String editions = "/Editions";
 }

@@ -1,14 +1,16 @@
+import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
+import 'package:MobilityIntelMobileApp/models/editionForReturn.dart';
 import 'package:MobilityIntelMobileApp/models/post.dart';
 import 'package:MobilityIntelMobileApp/models/response_result.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/editionCard.dart';
 import 'package:MobilityIntelMobileApp/ui/views/pricing/bloc/pricing_bloc.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/searchBar/search_bar.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
-import 'package:flutter_sparkline/flutter_sparkline.dart';
 import 'package:lazy_load_scrollview/lazy_load_scrollview.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -22,7 +24,8 @@ class PricingScreenState extends State<PricingScreen> {
   int take;
   int totalItems;
   bool _isLazyLoading = false;
-  ResponseResult<PostForReturn> globalPosts = ResponseResult<PostForReturn>();
+  ResponseResult<EditionForReturn> editions =
+      ResponseResult<EditionForReturn>();
   UserSocialSummary userInfo;
 
   List<BrandsDaily> brandsDailyList;
@@ -94,13 +97,11 @@ class PricingScreenState extends State<PricingScreen> {
       child: BlocConsumer<PricingBloc, PricingState>(
         listener: (context, state) {
           if (state is PricingLoadingFinished) {
-            userInfo = state.userInfo;
-            globalPosts = state.globalPosts;
-            brandsDailyList = state.brandsDailyList;
-            totalItems = state.globalPosts.totalCount;
+            editions = state.editions;
+            totalItems = state.editions.totalCount;
           } else if (state is LoadMoreDataFinished) {
-            globalPosts.result.addAll(state.globalPosts.result);
-            totalItems = state.globalPosts.totalCount;
+            editions.result.addAll(state.editions.result);
+            totalItems = state.editions.totalCount;
             setState(() {
               _isLazyLoading = false;
             });
@@ -115,7 +116,7 @@ class PricingScreenState extends State<PricingScreen> {
               widget,
               loadMore,
               pricingBloc,
-              globalPosts,
+              editions,
               _isLazyLoading,
               brandsDailyList,
               pullRefresh),
@@ -149,7 +150,7 @@ Widget postsWidget(
     PricingScreen widget,
     Future Function() loadMore,
     PricingBloc pricingBloc,
-    ResponseResult<PostForReturn> globalPosts,
+    ResponseResult<EditionForReturn> editions,
     bool isLazyLoading,
     List<BrandsDaily> brandsDailyList,
     Future<void> Function() pullRefresh) {
@@ -166,83 +167,13 @@ Widget postsWidget(
               onRefresh: pullRefresh,
               child: ListView(
                 children: [
-                  if (globalPosts.result.length > 0)
+                  if (editions.result.length > 0)
                     ListView.builder(
                       shrinkWrap: true,
                       physics: NeverScrollableScrollPhysics(),
-                      itemCount: globalPosts?.result?.length,
+                      itemCount: editions?.result?.length,
                       itemBuilder: (context, index) {
-                        return Slidable(
-                          actionPane: SlidableDrawerActionPane(),
-                          actionExtentRatio: 0.25,
-                          child: Container(
-                            padding: EdgeInsets.fromLTRB(10, 5, 10, 5),
-                            child: ListTile(
-                              tileColor: Theme.of(context).cardColor,
-                              title: Text('Iphone 6'),
-                              trailing: Column(
-                                children: [
-                                  Text('\$' + "512"),
-                                ],
-                              ),
-                              subtitle: Container(
-                                padding: EdgeInsets.fromLTRB(0, 10, 50, 15),
-                                child: Wrap(
-                                  spacing: 5,
-                                  runAlignment: WrapAlignment.start,
-                                  runSpacing: 5,
-                                  crossAxisAlignment: WrapCrossAlignment.start,
-                                  children: <Widget>[
-                                    _buildChip(
-                                        'Capacity: 64GB',
-                                        Theme.of(context)
-                                            .accentColor
-                                            .withOpacity(0.5)),
-                                    _buildChip(
-                                        'CPU Generation: 1st',
-                                        Theme.of(context)
-                                            .accentColor
-                                            .withOpacity(0.5)),
-                                    _buildChip(
-                                        'Graphic Memory: 256MB',
-                                        Theme.of(context)
-                                            .accentColor
-                                            .withOpacity(0.5)),
-                                    _buildChip(
-                                        'Memory: 8GB',
-                                        Theme.of(context)
-                                            .accentColor
-                                            .withOpacity(0.5)),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          secondaryActions: <Widget>[
-                            Container(
-                              padding: EdgeInsets.fromLTRB(5, 5, 5, 5),
-                              child: IconSlideAction(
-                                caption: 'More',
-                                color: Theme.of(context)
-                                    .backgroundColor
-                                    .withOpacity(0.3),
-                                icon: Icons.more_horiz,
-                                onTap: () => {},
-                              ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.fromLTRB(5, 5, 5, 5),
-                              child: IconSlideAction(
-                                caption: 'Delete',
-                                color: Theme.of(context)
-                                    .backgroundColor
-                                    .withOpacity(0.3),
-                                icon: Icons.delete,
-                                onTap: () => {},
-                              ),
-                            ),
-                          ],
-                        );
+                        return EditionCard(editions.result[index]);
                       },
                     )
                   else
@@ -286,24 +217,6 @@ Widget postsWidget(
     );
 }
 
-Widget _buildChip(String label, Color color) {
-  return Chip(
-    labelPadding: EdgeInsets.all(0),
-    visualDensity: VisualDensity(horizontal: 0.0, vertical: -4),
-    label: Text(
-      label,
-      style: TextStyle(
-        color: Colors.white,
-        fontSize: 11,
-      ),
-    ),
-    backgroundColor: color,
-    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-    elevation: 2.0,
-    shadowColor: Colors.grey[60],
-  );
-}
-
 class PostCardLoading extends StatelessWidget {
   const PostCardLoading();
 
@@ -313,7 +226,7 @@ class PostCardLoading extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.fromLTRB(10, 10, 10, 10),
       child: Container(
-        height: 150,
+        height: 120,
         width: _width / 2.3,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.all(Radius.circular(5.0)),
@@ -343,18 +256,6 @@ class PostCardLoading extends StatelessWidget {
                       children: [
                         Row(
                           children: [
-                            Container(
-                              padding: EdgeInsets.only(left: 12.0),
-                              width: 50,
-                              height: 50,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: Theme.of(context).hintColor,
-                              ),
-                            ),
-                            SizedBox(
-                              width: 10,
-                            ),
                             Column(
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -410,105 +311,6 @@ class PostCardLoading extends StatelessWidget {
                       width: 60.0,
                     ),
                   ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class CardLoading extends StatelessWidget {
-  CardLoading();
-  @override
-  Widget build(BuildContext context) {
-    double _width = MediaQuery.of(context).size.width;
-    return Padding(
-      padding: const EdgeInsets.only(top: 3.0, bottom: 3.0),
-      child: Container(
-        height: 70.0,
-        width: _width / 2.2,
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.all(Radius.circular(5.0)),
-            color: Theme.of(context).canvasColor,
-            boxShadow: [
-              BoxShadow(
-                  color: Color(0xFF656565).withOpacity(0.15),
-                  blurRadius: 1.0,
-                  spreadRadius: 1.0,
-                  offset: Offset(0.1, 1.0))
-            ]),
-        child: Shimmer.fromColors(
-          baseColor: Color(0xFF3B4659),
-          highlightColor: Color(0xFF606B78),
-          child: Stack(
-            children: <Widget>[
-              Padding(
-                padding: EdgeInsets.only(top: 12.0, left: 10.0),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Container(
-                      color: Theme.of(context).hintColor,
-                      height: 15.0,
-                      width: 50.0,
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(right: 6.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Container(
-                            height: 15.0,
-                            width: 60.0,
-                          ),
-                          Container(
-                            color: Theme.of(context).hintColor,
-                            height: 15.0,
-                            width: 50.0,
-                          ),
-                        ],
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: Container(
-                  height: 30.0,
-                  child: new Sparkline(
-                    data: [
-                      0.0,
-                      0.5,
-                      0.9,
-                      1.4,
-                      2.2,
-                      1.0,
-                      3.3,
-                      0.0,
-                      -0.5,
-                      -1.0,
-                      -0.5,
-                      0.0,
-                      0.0
-                    ],
-                    lineWidth: 0.3,
-                    fillMode: FillMode.below,
-                    lineColor: Theme.of(context).hintColor,
-                    fillGradient: new LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Theme.of(context).hintColor.withOpacity(0.2),
-                        Theme.of(context).hintColor.withOpacity(0.01)
-                      ],
-                    ),
-                  ),
                 ),
               ),
             ],

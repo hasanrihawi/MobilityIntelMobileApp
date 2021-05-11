@@ -14,15 +14,13 @@ class PricingLoading extends PricingState {}
 class LoadMoreDataLoading extends PricingState {}
 
 class PricingLoadingFinished extends PricingState {
-  final ResponseResult<PostForReturn> globalPosts;
-  final UserSocialSummary userInfo;
-  final List<BrandsDaily> brandsDailyList;
-  PricingLoadingFinished(this.brandsDailyList, this.globalPosts, this.userInfo);
+  final ResponseResult<EditionForReturn> editions;
+  PricingLoadingFinished(this.editions);
 }
 
 class LoadMoreDataFinished extends PricingState {
-  final ResponseResult<PostForReturn> globalPosts;
-  LoadMoreDataFinished(this.globalPosts);
+  final ResponseResult<EditionForReturn> editions;
+  LoadMoreDataFinished(this.editions);
 }
 
 class Error extends PricingState {
