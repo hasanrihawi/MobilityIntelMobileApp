@@ -39,11 +39,11 @@ class _EditionCardState extends State<EditionCard> {
             title: Padding(
               padding: const EdgeInsets.only(top: 10),
               child: Text(
-                widget.item.name,
+                widget.item.productName,
                 style: TextStyle(
                     color: Theme.of(context).textSelectionColor,
-                    fontWeight: FontWeight.w400,
-                    fontSize: 16),
+                    fontWeight: FontWeight.w600,
+                    fontSize: 20),
               ),
             ),
             trailing: Column(
@@ -59,32 +59,28 @@ class _EditionCardState extends State<EditionCard> {
                   '\$' + widget.item.currentAverage.toString(),
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
                 ),
-                InkWell(
-                    child: Icon(
-                      Icons.star,
-                      color: SharedColors.yellowColor,
-                      size: 30,
-                    ),
-                    onTap: () {}),
+                // InkWell(
+                //     child: Icon(
+                //       Icons.star,
+                //       color: SharedColors.yellowColor,
+                //       size: 30,
+                //     ),
+                //     onTap: () {}),
               ],
             ),
             subtitle: Container(
-              padding: EdgeInsets.fromLTRB(0, 10, 50, 15),
+              padding: EdgeInsets.fromLTRB(0, 10, 0, 15),
               child: Wrap(
                 spacing: 5,
                 runAlignment: WrapAlignment.start,
                 runSpacing: 5,
                 crossAxisAlignment: WrapCrossAlignment.start,
-                children: <Widget>[
-                  _buildChip('Capacity: 64GB',
-                      Theme.of(context).accentColor.withOpacity(0.4)),
-                  _buildChip('CPU Generation: 1st',
-                      Theme.of(context).accentColor.withOpacity(0.4)),
-                  _buildChip('Graphic Memory: 256MB',
-                      Theme.of(context).accentColor.withOpacity(0.4)),
-                  _buildChip('Memory: 8GB',
-                      Theme.of(context).accentColor.withOpacity(0.4)),
-                ],
+                children: List<Widget>.generate(widget.item.attributes.length,
+                    (int index) {
+                  return _buildChip(
+                      '${widget.item.attributes[index].attributeName}: ${widget.item.attributes[index].attributeValue}',
+                      Theme.of(context).accentColor.withOpacity(0.4));
+                }),
               ),
             ),
           ),

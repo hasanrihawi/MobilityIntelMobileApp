@@ -3,6 +3,7 @@ import 'package:MobilityIntelMobileApp/models/attribute.dart';
 class EditionForReturn {
   final String referenceId;
   final String name;
+  final String productName;
   final String brandName;
   final String categoryName;
   final List<AttributeKeyValue> attributes;
@@ -10,6 +11,7 @@ class EditionForReturn {
   EditionForReturn(
       {this.referenceId,
       this.name,
+      this.productName,
       this.brandName,
       this.categoryName,
       this.attributes,
@@ -18,6 +20,7 @@ class EditionForReturn {
   static fromMap(Map<String, dynamic> map) => EditionForReturn(
         referenceId: map['referenceId'],
         name: map['name'],
+        productName: map['productName'],
         brandName: map['brandName'],
         categoryName: map['categoryName'],
         attributes: AttributeKeyValue.listFromJson(map['attributes']),
