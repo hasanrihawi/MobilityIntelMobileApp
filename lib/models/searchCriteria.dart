@@ -3,7 +3,7 @@ class SearchCriteria {
   final int take;
   final String userReferenceId;
   final String postDescription;
-
+  String referenceId;
   SearchCriteria(
       {this.skip,
       this.take,
@@ -17,6 +17,7 @@ class SearchCriteria {
         'take': take,
         'userReferenceId': userReferenceId,
         'postDescription': postDescription,
+        'referenceId': referenceId,
         'topicName': topicName
       };
 }
