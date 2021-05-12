@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/authService.dart';
 import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
+import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
@@ -71,6 +72,7 @@ class AuthenticationBloc
       print('Auth Bloc LoggedOut');
       yield AuthenticationLoading();
       await authservice.logout();
+      await UserService().deleteUser();
       yield AuthenticationUnauthenticated();
     }
   }

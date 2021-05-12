@@ -531,7 +531,9 @@ Widget profile(BuildContext context, UserSocialSummary userInfo) {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          '@' + userInfo.user?.businessName ?? "",
+                          userInfo.user?.businessName == null
+                              ? " "
+                              : userInfo.user?.businessName,
                           style: TextStyle(fontSize: 11),
                         ),
                       ),
@@ -596,8 +598,14 @@ class TriangleClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {
     final path = Path();
-    path.lineTo(size.width, 0.0);
-    path.lineTo(size.width / 2, size.height);
+
+    // path.lineTo(size.width, 0.0);
+    // path.lineTo(size.width / 2, size.height);
+    // path.close();
+
+    path.moveTo(size.width / 2, 0); // move path point to (w/2,0)
+    path.lineTo(0, size.width);
+    path.lineTo(size.width, size.height);
     path.close();
     return path;
   }

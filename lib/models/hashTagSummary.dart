@@ -1,14 +1,16 @@
 class HashTagSummary {
   final String referenceId;
   final String name;
-  final int interestedCount;
+   int interestedCount;
   final String productReferenceId;
   final double minPrice;
   final double maxPrice;
   final int editionCount;
+  bool isFollowing;
 
   HashTagSummary(
-      {this.referenceId,
+      {this.isFollowing,
+      this.referenceId,
       this.name,
       this.interestedCount,
       this.productReferenceId,
@@ -23,5 +25,16 @@ class HashTagSummary {
       productReferenceId: map['productReferenceId'],
       minPrice: map['minPrice'] as double,
       maxPrice: map['maxPrice'] as double,
-      editionCount: map['editionCount'] as int);
+      editionCount: map['editionCount'] as int,
+      isFollowing: map['isFollowing'] as bool);
+}
+
+class HashTagEdition {
+  final String name;
+  final double price;
+
+  HashTagEdition({this.name, this.price});
+
+  static fromMap(Map<String, dynamic> map) =>
+      HashTagEdition(name: map['name'], price: map['CurrentAverage'] as double);
 }

@@ -24,3 +24,15 @@ class LoadMoreDataEvent extends HashTagEvent {
   final int take;
   LoadMoreDataEvent(this.skip, this.take);
 }
+
+class FollowHashTag extends HashTagEvent {
+  final String tagName;
+
+  FollowHashTag(this.tagName);
+}
+
+class UnfollowHashTag extends HashTagEvent {
+  final String tagName;
+
+  UnfollowHashTag(this.tagName);
+}
