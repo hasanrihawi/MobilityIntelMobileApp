@@ -28,14 +28,16 @@ class ProductDetailsBloc
       try {
         yield ProductDetailsLoading();
 
-        var criteria = new SearchCriteria();
+        var criteria = new SearchCriteria(skip: 0, take: 1);
+        criteria.referenceId = event.input;
+
         var result = await RestApiService().getEditions(criteria);
         var item = result.result[0];
 
         yield ProductDetailsLoaded(item);
       } catch (e) {
         log(e.toString());
-        yield HashTagError(ErrorConstants.defaultError);
+        yield ProductDetailsError(ErrorConstants.defaultError);
       }
     }
   }

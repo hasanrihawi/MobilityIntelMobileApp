@@ -16,8 +16,8 @@ class ProductDetailsLoaded extends ProductDetailsState {
 
 class ProductDetailsLoading extends ProductDetailsState {}
 
-class HashTagError extends ProductDetailsState {
+class ProductDetailsError extends ProductDetailsState {
   final String errorMessage;
 
-  HashTagError(this.errorMessage) : super();
+  ProductDetailsError(this.errorMessage) : super();
 }

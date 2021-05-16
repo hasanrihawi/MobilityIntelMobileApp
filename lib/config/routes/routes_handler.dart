@@ -138,5 +138,5 @@ var networkingHandler = Handler(
 var productDetailsHandler = Handler(handlerFunc: (context, params) {
   final referenceId = params["referenceId"][0];
 
-  return ProductDetails(referenceId);
+  return ProductDetailsScreen(referenceId);
 });

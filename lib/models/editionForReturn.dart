@@ -8,6 +8,7 @@ class EditionForReturn {
   final String categoryName;
   final List<AttributeKeyValue> attributes;
   final double currentAverage;
+  final double ratio;
   EditionForReturn(
       {this.referenceId,
       this.name,
@@ -15,7 +16,8 @@ class EditionForReturn {
       this.brandName,
       this.categoryName,
       this.attributes,
-      this.currentAverage});
+      this.currentAverage,
+      this.ratio});
 
   static fromMap(Map<String, dynamic> map) => EditionForReturn(
         referenceId: map['referenceId'],
@@ -25,5 +27,6 @@ class EditionForReturn {
         categoryName: map['categoryName'],
         attributes: AttributeKeyValue.listFromJson(map['attributes']),
         currentAverage: map['currentAverage'] as double,
+        ratio: map['ratio'] as double,
       );
 }
