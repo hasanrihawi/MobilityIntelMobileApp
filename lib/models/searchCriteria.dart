@@ -5,6 +5,7 @@ class SearchCriteria {
   final String postDescription;
   final List<String> brandNames;
   final List<String> categoryNames;
+  final String editionName;
 
   SearchCriteria(
       {this.skip,
@@ -13,7 +14,8 @@ class SearchCriteria {
       this.postDescription,
       this.topicName,
       this.brandNames,
-      this.categoryNames});
+      this.categoryNames,
+      this.editionName});
   final List<String> topicName;
 
   Map<String, dynamic> toJson() => {
@@ -24,5 +26,6 @@ class SearchCriteria {
         'topicName': topicName,
         'brandNames': brandNames,
         'categoryNames': categoryNames,
+        'editionName': editionName,
       };
 }
