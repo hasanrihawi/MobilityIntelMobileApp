@@ -1,6 +1,7 @@
 export 'brand.dart';
 export 'business.dart';
 export 'category.dart';
+export 'brand.dart';
 export 'response_result.dart';
 export 'user.dart';
 export 'userForAdd.dart';

@@ -24,7 +24,9 @@ class PricingBloc extends Bloc<PricingEvent, PricingState> {
           take: event.take,
           // postDescription: event.keyword
         ));
-        yield PricingLoadingFinished(editions);
+        var brands = await new RestApiService().getBrands();
+        var categories = await new RestApiService().getCategories();
+        yield PricingLoadingFinished(editions, brands, categories);
       } on Exception catch (ex) {
         yield Error(ErrorConstants.defaultError);
         return;
@@ -36,9 +38,27 @@ class PricingBloc extends Bloc<PricingEvent, PricingState> {
         var editions = await new RestApiService().getEditions(SearchCriteria(
           skip: event.skip,
           take: event.take,
+          brandNames: event.selectedBrands,
+          categoryNames: event.selectedCategories,
           // postDescription: event.keyword
         ));
         yield LoadMoreDataFinished(editions);
+      } on Exception catch (ex) {
+        yield Error(ErrorConstants.defaultError);
+        return;
+      }
+    } else if (event is FilterDataEvent) {
+      yield FilterDataLoading();
+
+      try {
+        var editions = await new RestApiService().getEditions(SearchCriteria(
+          skip: event.skip,
+          take: event.take,
+          brandNames: event.selectedBrands,
+          categoryNames: event.selectedCategories,
+          // postDescription: event.keyword
+        ));
+        yield FilterDataFinished(editions);
       } on Exception catch (ex) {
         yield Error(ErrorConstants.defaultError);
         return;

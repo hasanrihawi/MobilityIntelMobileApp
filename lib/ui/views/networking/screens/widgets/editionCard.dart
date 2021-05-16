@@ -1,4 +1,3 @@
-import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/models/editionForReturn.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';

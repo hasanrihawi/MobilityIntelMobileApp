@@ -1,7 +1,7 @@
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
+import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
 import 'package:MobilityIntelMobileApp/models/editionForReturn.dart';
-import 'package:MobilityIntelMobileApp/models/post.dart';
 import 'package:MobilityIntelMobileApp/models/response_result.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/editionCard.dart';
@@ -10,7 +10,6 @@ import 'package:MobilityIntelMobileApp/utils/ui/searchBar/search_bar.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:lazy_load_scrollview/lazy_load_scrollview.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -26,27 +25,52 @@ class PricingScreenState extends State<PricingScreen> {
   bool _isLazyLoading = false;
   ResponseResult<EditionForReturn> editions =
       ResponseResult<EditionForReturn>();
+  ResponseResult<Brand> brands = ResponseResult<Brand>();
+  ResponseResult<Category> categories = ResponseResult<Category>();
   UserSocialSummary userInfo;
-
   List<BrandsDaily> brandsDailyList;
-
   bool loadCard = true;
   SearchBar searchBar;
   String searchKeyword;
+  List<String> selectedBrands;
+  List<String> selectedCategories;
+
   Future loadMore() async {
     if (skip >= totalItems) return;
     setState(() {
       _isLazyLoading = true;
     });
     skip += 20;
+
     // widget.take += 20;
-    pricingBloc.add(LoadMoreDataEvent(skip, take, searchKeyword));
+    pricingBloc.add(LoadMoreDataEvent(
+        skip, take, selectedBrands, selectedCategories, searchKeyword));
   }
 
   Future<void> pullRefresh() async {
     skip = 0;
     take = 20;
+    selectedBrands = <String>[];
+    selectedCategories = <String>[];
     pricingBloc.add(LoadScreenDataEvent(skip, take, searchKeyword));
+  }
+
+  Future<void> filterEditions() async {
+    setState(() {
+      _isLazyLoading = true;
+    });
+    skip = 0;
+    take = 20;
+    selectedBrands = brands.result
+        .where((element) => element.isSelected == true)
+        .map((e) => e.name)
+        .toList();
+    selectedCategories = categories.result
+        .where((element) => element.isSelected == true)
+        .map((e) => e.name)
+        .toList();
+    pricingBloc.add(FilterDataEvent(
+        skip, take, selectedBrands, selectedCategories, searchKeyword));
   }
 
   @override
@@ -86,6 +110,179 @@ class PricingScreenState extends State<PricingScreen> {
     pricingBloc.close();
   }
 
+  Widget postsWidget(
+      BuildContext context,
+      PricingState state,
+      UserSocialSummary userInfo,
+      PricingScreen widget,
+      Future Function() loadMore,
+      PricingBloc pricingBloc,
+      ResponseResult<EditionForReturn> editions,
+      ResponseResult<Brand> brands,
+      ResponseResult<Category> categories,
+      bool isLazyLoading,
+      List<BrandsDaily> brandsDailyList,
+      Future<void> Function() pullRefresh) {
+    if (state is PricingLoadingFinished ||
+        state is LoadMoreDataFinished ||
+        state is LoadMoreDataLoading ||
+        state is FilterDataFinished ||
+        state is FilterDataLoading)
+      return Stack(
+        children: [
+          LazyLoadScrollView(
+            isLoading: isLazyLoading,
+            onEndOfPage: () => loadMore(),
+            child: Scrollbar(
+              child: RefreshIndicator(
+                onRefresh: pullRefresh,
+                child: ListView(
+                  children: [
+                    filtersWidget(context, brands, categories),
+                    if (editions.result.length > 0)
+                      ListView.builder(
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemCount: editions?.result?.length,
+                        itemBuilder: (context, index) {
+                          return EditionCard(editions.result[index]);
+                        },
+                      )
+                    else
+                      Padding(
+                        padding: EdgeInsets.only(top: 30),
+                        child: Align(
+                            alignment: Alignment.center,
+                            child: Text(
+                              "ops, no data to display currently!",
+                              style: TextStyle(fontSize: 18),
+                            )),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          if (isLazyLoading)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: CircularProgressIndicator()),
+            )
+        ],
+      );
+    else
+      return Scrollbar(
+        child: ListView(
+          children: [
+            ListView.builder(
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              itemCount: 5,
+              itemBuilder: (context, index) {
+                return PostCardLoading();
+              },
+            ),
+          ],
+        ),
+      );
+  }
+
+  Column filtersWidget(BuildContext context, ResponseResult<Brand> brands,
+      ResponseResult<Category> categories) {
+    return Column(
+      children: [
+        Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
+                  child: Text(
+                    "Filter By Brand/Category:",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        color: Theme.of(context).textSelectionColor,
+                        fontWeight: FontWeight.w500,
+                        fontSize: 11),
+                  ),
+                ),
+              ],
+            ),
+            if (brands.result.length > 0)
+              ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: 30),
+                child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: brands.result.length,
+                    itemBuilder: (context, index) => _buildChip(
+                        brands.result[index],
+                        SharedColors.textLightBlueColor.withOpacity(0.5))),
+              )
+            else
+              ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: 30),
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: 6,
+                    itemBuilder: (context, index) => Container(),
+                  )),
+            if (categories.result.length > 0)
+              ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: 30),
+                child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: categories.result.length,
+                    itemBuilder: (context, index) => _buildChip(
+                        categories.result[index],
+                        SharedColors.textLightBlueColor.withOpacity(0.3))),
+              )
+            else
+              ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: 30),
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: 6,
+                    itemBuilder: (context, index) => Container(),
+                  ))
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildChip(dynamic obj, Color color) {
+    return Padding(
+      padding: EdgeInsets.only(left: 5),
+      child: FilterChip(
+        selectedColor: color.withAlpha(250),
+        selected: obj.isSelected,
+        labelPadding: EdgeInsets.all(0),
+        padding: EdgeInsets.only(left: 10, right: 10),
+        visualDensity: VisualDensity(horizontal: 0.0, vertical: -4),
+        label: Text(
+          obj.name,
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 12,
+          ),
+        ),
+        onSelected: (bool value) {
+          setState(() {
+            obj.setIsSelected(value);
+          });
+          filterEditions();
+        },
+        backgroundColor: color,
+        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        elevation: 2.0,
+        shadowColor: Colors.grey[60],
+      ),
+    );
+  }
+
   Widget build(BuildContext context) {
     // timeDilation = 2.0;
     return MultiBlocProvider(
@@ -98,9 +295,17 @@ class PricingScreenState extends State<PricingScreen> {
         listener: (context, state) {
           if (state is PricingLoadingFinished) {
             editions = state.editions;
+            brands = state.brands;
+            categories = state.categories;
             totalItems = state.editions.totalCount;
           } else if (state is LoadMoreDataFinished) {
             editions.result.addAll(state.editions.result);
+            totalItems = state.editions.totalCount;
+            setState(() {
+              _isLazyLoading = false;
+            });
+          } else if (state is FilterDataFinished) {
+            editions = state.editions;
             totalItems = state.editions.totalCount;
             setState(() {
               _isLazyLoading = false;
@@ -117,6 +322,8 @@ class PricingScreenState extends State<PricingScreen> {
               loadMore,
               pricingBloc,
               editions,
+              brands,
+              categories,
               _isLazyLoading,
               brandsDailyList,
               pullRefresh),
@@ -141,80 +348,6 @@ class PricingScreenState extends State<PricingScreen> {
       actions: [searchBar.getSearchAction(context)],
     );
   }
-}
-
-Widget postsWidget(
-    BuildContext context,
-    PricingState state,
-    UserSocialSummary userInfo,
-    PricingScreen widget,
-    Future Function() loadMore,
-    PricingBloc pricingBloc,
-    ResponseResult<EditionForReturn> editions,
-    bool isLazyLoading,
-    List<BrandsDaily> brandsDailyList,
-    Future<void> Function() pullRefresh) {
-  if (state is PricingLoadingFinished ||
-      state is LoadMoreDataFinished ||
-      state is LoadMoreDataLoading)
-    return Stack(
-      children: [
-        LazyLoadScrollView(
-          isLoading: isLazyLoading,
-          onEndOfPage: () => loadMore(),
-          child: Scrollbar(
-            child: RefreshIndicator(
-              onRefresh: pullRefresh,
-              child: ListView(
-                children: [
-                  if (editions.result.length > 0)
-                    ListView.builder(
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: editions?.result?.length,
-                      itemBuilder: (context, index) {
-                        return EditionCard(editions.result[index]);
-                      },
-                    )
-                  else
-                    Padding(
-                      padding: EdgeInsets.only(top: 30),
-                      child: Align(
-                          alignment: Alignment.center,
-                          child: Text(
-                            "ops, no data to display currently!",
-                            style: TextStyle(fontSize: 18),
-                          )),
-                    ),
-                ],
-              ),
-            ),
-          ),
-        ),
-        if (isLazyLoading)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Align(
-                alignment: Alignment.bottomCenter,
-                child: CircularProgressIndicator()),
-          )
-      ],
-    );
-  else
-    return Scrollbar(
-      child: ListView(
-        children: [
-          ListView.builder(
-            shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
-            itemCount: 5,
-            itemBuilder: (context, index) {
-              return PostCardLoading();
-            },
-          ),
-        ],
-      ),
-    );
 }
 
 class PostCardLoading extends StatelessWidget {

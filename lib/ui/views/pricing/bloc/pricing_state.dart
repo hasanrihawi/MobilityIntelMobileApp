@@ -15,12 +15,21 @@ class LoadMoreDataLoading extends PricingState {}
 
 class PricingLoadingFinished extends PricingState {
   final ResponseResult<EditionForReturn> editions;
-  PricingLoadingFinished(this.editions);
+  final ResponseResult<Brand> brands;
+  final ResponseResult<Category> categories;
+  PricingLoadingFinished(this.editions, this.brands, this.categories);
 }
 
 class LoadMoreDataFinished extends PricingState {
   final ResponseResult<EditionForReturn> editions;
   LoadMoreDataFinished(this.editions);
+}
+
+class FilterDataLoading extends PricingState {}
+
+class FilterDataFinished extends PricingState {
+  final ResponseResult<EditionForReturn> editions;
+  FilterDataFinished(this.editions);
 }
 
 class Error extends PricingState {

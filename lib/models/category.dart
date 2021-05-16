@@ -2,10 +2,11 @@ class Category {
   final String referenceId;
   final String name;
   final List<Attribute> attributes;
+  bool isSelected = false;
   Category({this.referenceId, this.name, this.attributes});
 
   static Category fromMap(Map<String, dynamic> map) {
-    List<Attribute> attributeList = new List<Attribute>();
+    List<Attribute> attributeList = <Attribute>[];
 
     for (var i = 0; i < (map['attributes'].length); i++) {
       attributeList.add(Attribute.fromMap((map['attributes'][i])));
@@ -15,6 +16,10 @@ class Category {
         referenceId: map['referenceId'],
         name: map['name'],
         attributes: attributeList);
+  }
+
+  void setIsSelected(bool isSelected) {
+    this.isSelected = isSelected;
   }
 
   @override

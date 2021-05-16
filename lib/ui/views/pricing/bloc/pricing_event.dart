@@ -17,6 +17,19 @@ class LoadScreenDataEvent extends PricingEvent {
 class LoadMoreDataEvent extends PricingEvent {
   final int skip;
   final int take;
+  final List<String> selectedBrands;
+  final List<String> selectedCategories;
   final String keyword;
-  LoadMoreDataEvent(this.skip, this.take, this.keyword);
+  LoadMoreDataEvent(this.skip, this.take, this.selectedBrands,
+      this.selectedCategories, this.keyword);
+}
+
+class FilterDataEvent extends PricingEvent {
+  final int skip;
+  final int take;
+  final List<String> selectedBrands;
+  final List<String> selectedCategories;
+  final String keyword;
+  FilterDataEvent(this.skip, this.take, this.selectedBrands,
+      this.selectedCategories, this.keyword);
 }
