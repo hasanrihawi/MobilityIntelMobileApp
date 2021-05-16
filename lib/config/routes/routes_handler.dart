@@ -17,6 +17,7 @@ import 'package:MobilityIntelMobileApp/ui/views/networking/screens/post.dart';
 import 'package:MobilityIntelMobileApp/ui/views/business_profile/screens/business_profile_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/postDetails.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/profile.dart';
+import 'package:MobilityIntelMobileApp/ui/views/pricing/screens/productDetails.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
 
@@ -133,3 +134,9 @@ var networkingHandler = Handler(
     return Networking();
   },
 );
+
+var productDetailsHandler = Handler(handlerFunc: (context, params) {
+  final referenceId = params["referenceId"][0];
+
+  return ProductDetails(referenceId);
+});

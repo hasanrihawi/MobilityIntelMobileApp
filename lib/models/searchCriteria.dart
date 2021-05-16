@@ -7,6 +7,7 @@ class SearchCriteria {
   final List<String> categoryNames;
   final String editionName;
 
+  String referenceId;
   SearchCriteria(
       {this.skip,
       this.take,
@@ -27,5 +28,6 @@ class SearchCriteria {
         'brandNames': brandNames,
         'categoryNames': categoryNames,
         'editionName': editionName,
+        'referenceId': referenceId,
       };
 }
