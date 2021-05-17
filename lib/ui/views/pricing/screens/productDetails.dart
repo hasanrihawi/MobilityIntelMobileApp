@@ -1,4 +1,5 @@
 import 'package:MobilityIntelMobileApp/models/editionForReturn.dart';
+import 'package:MobilityIntelMobileApp/ui/views/pricing/bloc/product_chart_bloc/product_chart_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/pricing/bloc/product_details_bloc/product_details_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/pricing/screens/widgets/productDetails_Chart.dart';
 import 'package:MobilityIntelMobileApp/ui/views/pricing/screens/widgets/productDetails_header.dart';
@@ -18,10 +19,13 @@ class ProductDetailsScreen extends StatefulWidget {
 class ProductDetailsScreenState extends State<ProductDetailsScreen> {
   EditionForReturn model;
   ProductDetailsBloc bloc;
+  ProductChartBloc _productChartBloc;
 
   @override
   void initState() {
     bloc = ProductDetailsBloc(widget.referenceId);
+    _productChartBloc = ProductChartBloc(widget.referenceId);
+    super.initState();
   }
 
   @override
@@ -31,8 +35,9 @@ class ProductDetailsScreenState extends State<ProductDetailsScreen> {
         BlocProvider<ProductDetailsBloc>(
           create: (context) => bloc,
         ),
-
-        ///Place holder to add bloc for chart and other components
+        BlocProvider<ProductChartBloc>(
+          create: (context) => _productChartBloc,
+        ),
       ],
       child: BlocProvider(
         create: (context) => bloc,
