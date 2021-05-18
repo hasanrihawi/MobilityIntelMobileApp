@@ -1,7 +1,7 @@
 // When using REST API service in dart then we can store all the API endpoints in a separate file api_path.dart
 
 class ApiPath {
-  static const String base_Url = "https://dev-superapi.mobilityintel.com/api";
+  static const String base_Url = "https://superapi.mobilityintel.com/api";
   static const String brands = "/brands";
   static const String usersAsMention = "/userFollowing/following";
   static const String productsAsHashtag = "/tags";
@@ -27,4 +27,5 @@ class ApiPath {
   static const String post_delete = "/Posts/{referenceId}";
   static const String hashTagSummary = "/Topics/summary/{topicName}";
   static const String editions = "/Editions";
+  static const String editions_Daily = "/EditionsDaily";
 }

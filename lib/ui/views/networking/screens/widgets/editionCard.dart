@@ -1,3 +1,5 @@
+import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
+import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/models/editionForReturn.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -91,7 +93,12 @@ class _EditionCardState extends State<EditionCard> {
               caption: 'Details',
               color: Theme.of(context).backgroundColor.withOpacity(0.3),
               icon: Icons.info,
-              onTap: () => {},
+              onTap: () {
+                Application.router.navigateTo(
+                    context,
+                    Routes.productDetails
+                        .replaceFirst(":referenceId", widget.item.referenceId));
+              },
             ),
           ),
           // Container(

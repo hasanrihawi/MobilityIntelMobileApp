@@ -24,7 +24,8 @@ class ProductDetailsScreenState extends State<ProductDetailsScreen> {
   @override
   void initState() {
     bloc = ProductDetailsBloc(widget.referenceId);
-    _productChartBloc = ProductChartBloc(widget.referenceId);
+    _productChartBloc = ProductChartBloc();
+    _productChartBloc.add(ChartDataLoadEvent(widget.referenceId));
     super.initState();
   }
 

@@ -6,3 +6,9 @@ abstract class ProductChartEvent extends Equatable {
   @override
   List<Object> get props => [];
 }
+
+class ChartDataLoadEvent extends ProductChartEvent {
+  final String referenceId;
+
+  ChartDataLoadEvent(this.referenceId);
+}

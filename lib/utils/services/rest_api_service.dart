@@ -312,4 +312,23 @@ class RestApiService {
     }
     return result;
   }
+
+  Future<List<EditionDailyForReturn>> getEditionsChart(
+      String referenceId, DailyTimeFrameEnum dailyTimeFrameEnum) async {
+    final response = await _dio.get(ApiPath.editions_Daily,
+        options: Options(
+          method: 'GET',
+          responseType: ResponseType.plain,
+        ),
+        queryParameters: {
+          'editionReferenceIds': referenceId,
+          'timeFrameCriteria': dailyTimeFrameEnum.toString().split('.').last
+        });
+
+    List<EditionDailyForReturn> result = [];
+    if (response.statusCode == HttpStatus.ok) {
+      result = EditionDailyForReturn.listFromJson(response.data);
+    }
+    return result;
+  }
 }

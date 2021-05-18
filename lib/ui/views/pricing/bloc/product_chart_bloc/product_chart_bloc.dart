@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
+import 'package:MobilityIntelMobileApp/models/_index.dart';
+import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
@@ -7,14 +10,23 @@ part 'product_chart_event.dart';
 part 'product_chart_state.dart';
 
 class ProductChartBloc extends Bloc<ProductChartEvent, ProductChartState> {
-  final String referenceId;
-
-  ProductChartBloc(this.referenceId) : super(ProductChartInitial());
+  ProductChartBloc() : super(ProductChartInitial());
 
   @override
   Stream<ProductChartState> mapEventToState(
     ProductChartEvent event,
   ) async* {
-    // TODO: implement mapEventToState
+    if (event is ChartDataLoadEvent) {
+      try {
+        yield ProductChartLoading();
+
+        var result = await RestApiService()
+            .getEditionsChart(event.referenceId, DailyTimeFrameEnum.oneMonth);
+
+        yield ProductChartLoaded(results: result);
+      } catch (e) {
+        yield ProductChartError(ErrorConstants.defaultError);
+      }
+    }
   }
 }
