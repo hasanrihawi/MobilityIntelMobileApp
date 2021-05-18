@@ -19,6 +19,10 @@ class EditionForReturn {
       this.currentAverage,
       this.ratio});
 
+  double get ratioValue {
+    return double.parse(((ratio / 100) * currentAverage).toStringAsFixed(2));
+  }
+
   static fromMap(Map<String, dynamic> map) => EditionForReturn(
         referenceId: map['referenceId'],
         name: map['name'],
