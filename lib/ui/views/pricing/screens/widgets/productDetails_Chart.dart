@@ -1,3 +1,6 @@
+import 'dart:math';
+import 'package:intl/intl.dart';
+
 import 'package:MobilityIntelMobileApp/models/editionDailyForReturn.dart';
 import 'package:MobilityIntelMobileApp/ui/views/pricing/bloc/product_chart_bloc/product_chart_bloc.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -33,9 +36,9 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
         return AspectRatio(
           aspectRatio: 1.5,
           child: Padding(
-            padding: const EdgeInsets.only(right: 16.0, left: 0),
+            padding: const EdgeInsets.only(right: 16.0, left: 20, top: 20),
             child: LineChart(
-              sampleData1(),
+              sampleData1(result),
               swapAnimationDuration: const Duration(milliseconds: 1000),
             ),
           ),
@@ -45,7 +48,7 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
     });
   }
 
-  LineChartData sampleData1() {
+  LineChartData sampleData1(EditionDailyForReturn result) {
     return LineChartData(
       lineTouchData: LineTouchData(
         touchTooltipData: LineTouchTooltipData(
@@ -56,6 +59,9 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
       ),
       gridData: FlGridData(
         show: true,
+        checkToShowHorizontalLine: (double value) {
+          return value.toInt() % 5 == 0;
+        },
       ),
       titlesData: FlTitlesData(
         bottomTitles: SideTitles(
@@ -63,18 +69,19 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
           reservedSize: 22,
           getTextStyles: (value) => TextStyle(
             color: Theme.of(context).textSelectionColor,
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
+            fontWeight: FontWeight.w100,
+            fontSize: 11,
           ),
           margin: 10,
+          rotateAngle: 45,
           getTitles: (value) {
-            switch (value.toInt()) {
-              case 2:
-                return 'SEPT';
-              case 7:
-                return 'OCT';
-              case 12:
-                return 'DEC';
+            if (value.toInt() % 5 == 0) if (value.toInt() <
+                result.values.length) {
+              DateFormat formatter = DateFormat('yyyy-MM-dd');
+              var date = DateTime.fromMillisecondsSinceEpoch(
+                  result.values[value.toInt()].timeFrame * 1000);
+              String formattedDate = formatter.format(date);
+              return formattedDate;
             }
             return '';
           },
@@ -83,20 +90,11 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
           showTitles: true,
           getTextStyles: (value) => TextStyle(
             color: Theme.of(context).textSelectionColor,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w100,
             fontSize: 14,
           ),
           getTitles: (value) {
-            switch (value.toInt()) {
-              case 1:
-                return '1m';
-              case 2:
-                return '2m';
-              case 3:
-                return '3m';
-              case 4:
-                return '4m';
-            }
+            if (value.toInt() % 5 == 0) return value.toString();
             return '';
           },
           margin: 8,
@@ -122,24 +120,20 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
         ),
       ),
       minX: 0,
-      maxX: 14,
-      maxY: 6,
-      minY: 0,
+      maxX: result.values.length.toDouble(),
+      maxY: result.values.map<double>((e) => e.averagePrice).reduce(max),
+      minY: result.values.map<double>((e) => e.averagePrice).reduce(min),
       lineBarsData: linesBarData1(),
     );
   }
 
   List<LineChartBarData> linesBarData1() {
     final lineChartBarData1 = LineChartBarData(
-      spots: [
-        FlSpot(1, 1),
-        FlSpot(3, 1.5),
-        FlSpot(5, 1.4),
-        FlSpot(7, 3.4),
-        FlSpot(10, 2),
-        FlSpot(12, 2.2),
-        FlSpot(13, 4),
-      ],
+      spots: result.values
+          .asMap()
+          .entries
+          .map((e) => FlSpot(e.key.toDouble(), e.value.averagePrice))
+          .toList(),
       isCurved: true,
       colors: [
         Theme.of(context).accentColor,
