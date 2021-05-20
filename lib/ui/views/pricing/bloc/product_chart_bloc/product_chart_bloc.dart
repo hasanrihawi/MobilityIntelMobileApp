@@ -22,7 +22,8 @@ class ProductChartBloc extends Bloc<ProductChartEvent, ProductChartState> {
 
         var result = await RestApiService()
             .getEditionsChart(event.referenceId, DailyTimeFrameEnum.oneMonth);
-
+        if (result == null || result.length == 0)
+          yield ProductChartError(ErrorConstants.defaultError);
         yield ProductChartLoaded(results: result);
       } catch (e) {
         yield ProductChartError(ErrorConstants.defaultError);

@@ -81,8 +81,31 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
             //     ))
           ],
         );
+      else if (state is ProductChartError)
+        return Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.only(left: 10, right: 10),
+              child: Container(
+                padding: EdgeInsets.only(left: 20, right: 20),
+                height: 200,
+                color: Theme.of(context).backgroundColor.withOpacity(0.5),
+                child: Center(
+                  child: Text(
+                      "No chart data availabe to display for selected product, please try again later!"),
+                ),
+              ),
+            ),
+          ],
+        );
       else
-        return Container();
+        return Column(
+          children: [
+            SizedBox(height: 100),
+            CircularProgressIndicator(),
+            SizedBox(height: 100),
+          ],
+        );
     });
   }
 
