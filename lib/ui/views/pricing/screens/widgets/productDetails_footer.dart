@@ -14,15 +14,15 @@ class ProductDetailsFooter extends StatelessWidget {
 
   Widget _gradePrice(BuildContext context) {
     final lableStyle = TextStyle(fontSize: 17, fontWeight: FontWeight.bold);
-    final valueStyle = TextStyle(fontSize: 20, fontWeight: FontWeight.bold);
+    final valueStyle = TextStyle(fontSize: 17, fontWeight: FontWeight.bold);
     var gradeB = "";
     var gradeC = "";
     var gradeD = "";
 
     if (model != null && model.gradeAverage != null) {
-      gradeB = "\$ " + model.gradeAverage[0];
-      gradeC = "\$ " + model.gradeAverage[1];
-      gradeD = "\$ " + model.gradeAverage[2];
+      gradeB = "\$" + model.gradeAverage[0];
+      gradeC = "\$" + model.gradeAverage[1];
+      gradeD = "\$" + model.gradeAverage[2];
     }
 
     return Container(
@@ -109,9 +109,8 @@ class ProductDetailsFooter extends StatelessWidget {
     final lableStyle = TextStyle(
         fontSize: 16, color: Colors.white70, fontWeight: FontWeight.bold);
 
-    final valueStyle = TextStyle(fontSize: 20, fontWeight: FontWeight.bold);
+    final valueStyle = TextStyle(fontSize: 18, fontWeight: FontWeight.bold);
     final double pading = 15;
-    final double width = MediaQuery.of(context).size.width / 2.4;
 
     var highestValue = "";
     var lowestValue = "";
@@ -119,10 +118,10 @@ class ProductDetailsFooter extends StatelessWidget {
     var closeValue = "";
 
     if (model != null) {
-      highestValue = "\$ ${model.highest}";
-      lowestValue = "\$ ${model.lowest}";
-      openValue = "\$ ${model.open}";
-      closeValue = "\$ ${model.close}";
+      highestValue = "\$${model.highest}";
+      lowestValue = "\$${model.lowest}";
+      openValue = "\$${model.open}";
+      closeValue = "\$${model.close}";
     }
 
     return Container(
@@ -131,7 +130,7 @@ class ProductDetailsFooter extends StatelessWidget {
           children: [
             Expanded(
               child: Container(
-                padding: EdgeInsets.fromLTRB(pading, pading, pading, pading),
+                padding: EdgeInsets.fromLTRB(pading, pading, 0, pading),
                 color: Theme.of(context).primaryColor,
                 child: Row(
                   children: [
@@ -172,7 +171,7 @@ class ProductDetailsFooter extends StatelessWidget {
             SizedBox(width: 8),
             Expanded(
               child: Container(
-                padding: EdgeInsets.fromLTRB(pading, pading, pading, pading),
+                padding: EdgeInsets.fromLTRB(pading, pading, 0, pading),
                 color: Theme.of(context).primaryColor,
                 child: Row(
                   children: [
