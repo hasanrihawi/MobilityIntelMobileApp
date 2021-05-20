@@ -2,7 +2,7 @@ import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authenti
 import 'package:MobilityIntelMobileApp/ui/core/chat/register.dart';
 import 'package:MobilityIntelMobileApp/ui/core/register-services.dart';
 import 'package:MobilityIntelMobileApp/utils/services/navigation_service.dart';
-import 'package:firebase_core/firebase_core.dart';
+
 import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -85,7 +85,7 @@ class _MyAppState extends State<MyApp> {
   }
 
   Future<String> getCurrentTheme() async {
-    await Firebase.initializeApp();
+    
     Future<SharedPreferences> _prefs = SharedPreferences.getInstance();
     final SharedPreferences prefs = await _prefs;
     final currentTheme = prefs.getString(AppConstants.appUserSelectedTheme);
