@@ -1,6 +1,7 @@
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/hash_tag_bloc/hash_tag_bloc.dart';
+import 'package:MobilityIntelMobileApp/utils/ui/ui_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -47,15 +48,7 @@ class HashTagSummaryCard extends StatelessWidget {
                     flex: 5,
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        CircularInfoCard(
-                          child: _follow(context),
-                        ),
-                        CircularInfoCard(
-                          child: _followers(context, model.interestedCount),
-                        ),
-                        CircularInfoCard(child: _details(context)),
-                      ],
+                      children: _buildCircularInfos(context),
                     ),
                   )
                 ],
@@ -63,6 +56,28 @@ class HashTagSummaryCard extends StatelessWidget {
             )
           ]),
         ));
+  }
+
+  List<Widget> _buildCircularInfos(BuildContext context) {
+    List<Widget> widgets = [];
+    if (isLoading) {
+      widgets.add(CirculeLoading(50, 50));
+      widgets.add(CirculeLoading(50, 50));
+      widgets.add(CirculeLoading(50, 50));
+    } else {
+      widgets.add(CircularInfoCard(
+        child: _follow(context),
+      ));
+
+      widgets.add(CircularInfoCard(
+        child: _followers(context, model.interestedCount),
+      ));
+      widgets.add(CircularInfoCard(
+        child: _details(context),
+      ));
+    }
+
+    return widgets;
   }
 
   List<Widget> _hasTagInfo(BuildContext context) {
