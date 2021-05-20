@@ -257,7 +257,7 @@ class PricingScreenState extends State<PricingScreen> {
     return Padding(
       padding: EdgeInsets.only(left: 5),
       child: FilterChip(
-        selectedColor: color.withAlpha(250),
+        selectedColor: Theme.of(context).accentColor.withOpacity(0.7),
         selected: obj.isSelected,
         labelPadding: EdgeInsets.all(0),
         padding: EdgeInsets.only(left: 10, right: 10),
@@ -265,7 +265,7 @@ class PricingScreenState extends State<PricingScreen> {
         label: Text(
           obj.name,
           style: TextStyle(
-            color: Colors.white,
+            color: Theme.of(context).textSelectionColor,
             fontSize: 12,
           ),
         ),
@@ -275,7 +275,6 @@ class PricingScreenState extends State<PricingScreen> {
           });
           filterEditions();
         },
-        backgroundColor: color,
         materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
         elevation: 2.0,
         shadowColor: Colors.grey[60],
