@@ -37,7 +37,7 @@ class ProductDetailsHeader extends StatelessWidget {
               ]),
             )),
         _details(context),
-        //_spesification(context)
+        _spesification(context)
       ],
     );
   }
@@ -72,11 +72,11 @@ class ProductDetailsHeader extends StatelessWidget {
     var color = Theme.of(context).textSelectionColor;
     if (model != null) {
       if (model.ratio > 0) {
-        color = SharedColors.successColor;
-        text = "+ ${model.ratio}";
+        color = SharedColors.greenColor;
+        text = "+ ${model.ratioValue} ${model.ratio}%";
       } else {
-        color = SharedColors.failerColor;
-        text = "- ${model.ratio}";
+        color = SharedColors.redColor;
+        text = "${model.ratioValue} ${model.ratio}%";
       }
     }
 
@@ -90,6 +90,7 @@ class ProductDetailsHeader extends StatelessWidget {
     return Container(
       padding: EdgeInsets.fromLTRB(5, 5, 5, 0),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(catBrand,
               style: TextStyle(
@@ -99,15 +100,43 @@ class ProductDetailsHeader extends StatelessWidget {
     );
   }
 
+  Widget _buildChip(String label, Color color) {
+    return Chip(
+      labelPadding: EdgeInsets.all(0),
+      visualDensity: VisualDensity(horizontal: 0.0, vertical: -4),
+      label: Text(
+        label,
+        style: TextStyle(
+          color: Colors.white,
+          fontSize: 11,
+        ),
+      ),
+      backgroundColor: color,
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      elevation: 2.0,
+      shadowColor: Colors.grey[60],
+    );
+  }
+
   Widget _spesification(BuildContext context) {
-    return ListView.builder(
-        scrollDirection: Axis.horizontal,
-        itemCount: model.attributes.length,
-        itemBuilder: (context, index) => Column(
-              children: [
-                Text(model.attributes[index].attributeName),
-                Text(model.attributes[index].attributeValue)
-              ],
-            ));
+    if (model != null)
+      return Container(
+        padding: EdgeInsets.fromLTRB(15, 10, 0, 15),
+        child: Wrap(
+          spacing: 5,
+          runAlignment: WrapAlignment.start,
+          runSpacing: 5,
+          crossAxisAlignment: WrapCrossAlignment.start,
+          children: List<Widget>.generate(model.attributes.length, (int index) {
+            return _buildChip(
+                '${model.attributes[index].attributeName}: ${model.attributes[index].attributeValue}',
+                Theme.of(context).accentColor.withOpacity(0.4));
+          }),
+        ),
+      );
+    else
+      return Text("--",
+          style: TextStyle(
+              fontSize: 12, color: Theme.of(context).textSelectionColor));
   }
 }
