@@ -90,6 +90,7 @@ class ProductDetailsHeader extends StatelessWidget {
     return Container(
       padding: EdgeInsets.fromLTRB(5, 5, 5, 0),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(catBrand,
               style: TextStyle(
@@ -121,20 +122,16 @@ class ProductDetailsHeader extends StatelessWidget {
     if (model != null)
       return Container(
         padding: EdgeInsets.fromLTRB(15, 10, 0, 15),
-        child: Align(
-          alignment: Alignment.topLeft,
-          child: Wrap(
-            spacing: 5,
-            runAlignment: WrapAlignment.start,
-            runSpacing: 5,
-            crossAxisAlignment: WrapCrossAlignment.start,
-            children:
-                List<Widget>.generate(model.attributes.length, (int index) {
-              return _buildChip(
-                  '${model.attributes[index].attributeName}: ${model.attributes[index].attributeValue}',
-                  Theme.of(context).accentColor.withOpacity(0.4));
-            }),
-          ),
+        child: Wrap(
+          spacing: 5,
+          runAlignment: WrapAlignment.start,
+          runSpacing: 5,
+          crossAxisAlignment: WrapCrossAlignment.start,
+          children: List<Widget>.generate(model.attributes.length, (int index) {
+            return _buildChip(
+                '${model.attributes[index].attributeName}: ${model.attributes[index].attributeValue}',
+                Theme.of(context).accentColor.withOpacity(0.4));
+          }),
         ),
       );
     else

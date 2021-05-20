@@ -2,6 +2,7 @@ import 'package:MobilityIntelMobileApp/models/editionForReturn.dart';
 import 'package:MobilityIntelMobileApp/ui/views/pricing/bloc/product_chart_bloc/product_chart_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/pricing/bloc/product_details_bloc/product_details_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/pricing/screens/widgets/productDetails_Chart.dart';
+import 'package:MobilityIntelMobileApp/ui/views/pricing/screens/widgets/productDetails_footer.dart';
 import 'package:MobilityIntelMobileApp/ui/views/pricing/screens/widgets/productDetails_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -72,6 +73,7 @@ class ProductDetailsScreenState extends State<ProductDetailsScreen> {
         children: [
           ProductDetailsHeader(model: model),
           ProductDetailsChart(widget.referenceId),
+          ProductDetailsFooter(model: model)
         ],
       ),
     );
