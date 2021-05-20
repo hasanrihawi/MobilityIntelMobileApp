@@ -68,7 +68,7 @@ class ProductDetailsHeader extends StatelessWidget {
   }
 
   Widget _ratio(BuildContext context) {
-    var text = "---";
+    var text = " ";
     var color = Theme.of(context).textSelectionColor;
     if (model != null) {
       if (model.ratio > 0) {
@@ -84,7 +84,7 @@ class ProductDetailsHeader extends StatelessWidget {
   }
 
   Widget _details(BuildContext context) {
-    var catBrand = "---";
+    var catBrand = " ";
     if (model != null) catBrand = "${model.categoryName} / ${model.brandName}";
 
     return Container(
@@ -135,7 +135,7 @@ class ProductDetailsHeader extends StatelessWidget {
         ),
       );
     else
-      return Text("--",
+      return Text(" ",
           style: TextStyle(
               fontSize: 12, color: Theme.of(context).textSelectionColor));
   }
