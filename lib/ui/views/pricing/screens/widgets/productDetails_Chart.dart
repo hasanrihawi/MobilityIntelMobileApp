@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:intl/intl.dart';
 
 import 'package:MobilityIntelMobileApp/models/editionDailyForReturn.dart';
@@ -33,15 +34,52 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
       }
     }, builder: (context, state) {
       if (state is ProductChartLoaded)
-        return AspectRatio(
-          aspectRatio: 1.5,
-          child: Padding(
-            padding: const EdgeInsets.only(right: 16.0, left: 20, top: 20),
-            child: LineChart(
-              sampleData1(result),
-              swapAnimationDuration: const Duration(milliseconds: 1000),
+        return Column(
+          children: [
+            AspectRatio(
+              aspectRatio: 1.5,
+              child: Padding(
+                padding: const EdgeInsets.only(
+                    right: 16.0, left: 20, top: 20, bottom: 30),
+                child: LineChart(
+                  sampleData1(result),
+                  swapAnimationDuration: const Duration(milliseconds: 1000),
+                ),
+              ),
             ),
-          ),
+            // Container(
+            //     height: MediaQuery.of(context).size.height / 4,
+            //     child: Wrap(
+            //       spacing: 0,
+            //       runSpacing: 0,
+            //       children: <Widget>[
+            //         ChoiceChip(
+            //           label: Text("1D"),
+            //           selected: false,
+            //           selectedColor: Theme.of(context).accentColor,
+            //           onSelected: (bool selected) {
+            //             // setState(() {
+            //             //   _choiceIndex = selected ? index : 0;
+            //             // });
+            //           },
+            //           backgroundColor: Theme.of(context).backgroundColor,
+            //           labelStyle: TextStyle(color: Colors.white),
+            //         ),
+            //         ChoiceChip(
+            //           label: Text("1D"),
+            //           selected: false,
+            //           selectedColor: Theme.of(context).accentColor,
+            //           onSelected: (bool selected) {
+            //             // setState(() {
+            //             //   _choiceIndex = selected ? index : 0;
+            //             // });
+            //           },
+            //           backgroundColor: Theme.of(context).backgroundColor,
+            //           labelStyle: TextStyle(color: Colors.white),
+            //         )
+            //       ],
+            //     ))
+          ],
         );
       else
         return Container();
