@@ -100,17 +100,28 @@ class ProductDetailsHeader extends StatelessWidget {
     );
   }
 
-  Widget _buildChip(String label, Color color) {
+  Widget _buildChip(
+      String label1, String label2, Color color, BuildContext context) {
     return Chip(
       labelPadding: EdgeInsets.all(0),
       visualDensity: VisualDensity(horizontal: 0.0, vertical: -4),
-      label: Text(
-        label,
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: 11,
+      label: Text.rich(TextSpan(children: [
+        TextSpan(
+          text: '$label1: ',
+          style: TextStyle(
+            color: Theme.of(context).textSelectionColor,
+            fontSize: 10,
+          ),
         ),
-      ),
+        TextSpan(
+          text: '$label2',
+          style: TextStyle(
+            color: Theme.of(context).textSelectionColor,
+            fontWeight: FontWeight.bold,
+            fontSize: 12,
+          ),
+        ),
+      ])),
       backgroundColor: color,
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       elevation: 2.0,
@@ -129,8 +140,10 @@ class ProductDetailsHeader extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.start,
           children: List<Widget>.generate(model.attributes.length, (int index) {
             return _buildChip(
-                '${model.attributes[index].attributeName}: ${model.attributes[index].attributeValue}',
-                Theme.of(context).accentColor.withOpacity(0.4));
+                '${model.attributes[index].attributeName}:',
+                '${model.attributes[index].attributeValue}',
+                Theme.of(context).accentColor.withOpacity(0.3),
+                context);
           }),
         ),
       );
