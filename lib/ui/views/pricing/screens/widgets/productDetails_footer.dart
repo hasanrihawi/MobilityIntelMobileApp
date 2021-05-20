@@ -15,9 +15,9 @@ class ProductDetailsFooter extends StatelessWidget {
   Widget _gradePrice(BuildContext context) {
     final lableStyle = TextStyle(fontSize: 17, fontWeight: FontWeight.bold);
     final valueStyle = TextStyle(fontSize: 17, fontWeight: FontWeight.bold);
-    var gradeB = "";
-    var gradeC = "";
-    var gradeD = "";
+    var gradeB = "Loading";
+    var gradeC = "Loading";
+    var gradeD = "Loading";
 
     if (model != null && model.gradeAverage != null) {
       gradeB = "\$" + model.gradeAverage[0];
@@ -112,10 +112,10 @@ class ProductDetailsFooter extends StatelessWidget {
     final valueStyle = TextStyle(fontSize: 18, fontWeight: FontWeight.bold);
     final double pading = 15;
 
-    var highestValue = "";
-    var lowestValue = "";
-    var openValue = "";
-    var closeValue = "";
+    var highestValue = "Loading";
+    var lowestValue = "Loading";
+    var openValue = "Loading";
+    var closeValue = "Loading";
 
     if (model != null) {
       highestValue = "\$${model.highest}";

@@ -43,7 +43,7 @@ class ProductDetailsHeader extends StatelessWidget {
   }
 
   Widget _productName(BuildContext context) {
-    var text = "---";
+    var text = "Loading...";
     if (model != null) text = model.productName;
 
     return Text(text,
@@ -56,7 +56,7 @@ class ProductDetailsHeader extends StatelessWidget {
       return SizedBox(
           width: 20, height: 20, child: new CircularProgressIndicator());
 
-    var text = "---";
+    var text = "";
 
     if (model != null) text = "\$ ${model.currentAverage.toString()}";
 
@@ -84,7 +84,7 @@ class ProductDetailsHeader extends StatelessWidget {
   }
 
   Widget _details(BuildContext context) {
-    var catBrand = " ";
+    var catBrand = "";
     if (model != null) catBrand = "${model.categoryName} / ${model.brandName}";
 
     return Container(
@@ -135,7 +135,7 @@ class ProductDetailsHeader extends StatelessWidget {
         ),
       );
     else
-      return Text(" ",
+      return Text("Loading",
           style: TextStyle(
               fontSize: 12, color: Theme.of(context).textSelectionColor));
   }
