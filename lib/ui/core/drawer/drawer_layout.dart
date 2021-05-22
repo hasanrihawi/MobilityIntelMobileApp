@@ -111,12 +111,16 @@ class _DrawerLayoutState extends State<DrawerLayout> {
                 InkWell(
                     onTap: () {
                       // iPhone_7_PLUS
-                      // Application.router.navigateTo(context,
-                      //     Routes.hashTag.replaceFirst(":tagName", "Galaxy_S7"));
+
                       Application.router.navigateTo(
                           context,
-                          Routes.productDetails.replaceFirst(":referenceId",
-                              "11a200ab-53b5-4690-8827-2f015e794fce"));
+                          Routes.hashTag
+                              .replaceFirst(":tagName", "iPhone_6_Plus"));
+
+                      // Application.router.navigateTo(
+                      //     context,
+                      //     Routes.productDetails.replaceFirst(":referenceId",
+                      //         "11a200ab-53b5-4690-8827-2f015e794fce"));
                     },
                     child: itemDrawer(
                         AppCustomIcons.contactus, 25.0, "Contact Us", context)),

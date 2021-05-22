@@ -1,12 +1,15 @@
+import 'editionForReturn.dart';
+
 class HashTagSummary {
   final String referenceId;
   final String name;
-   int interestedCount;
+  int interestedCount;
   final String productReferenceId;
   final double minPrice;
   final double maxPrice;
   final int editionCount;
   bool isFollowing;
+  final List<EditionForReturn> editions;
 
   HashTagSummary(
       {this.isFollowing,
@@ -16,7 +19,8 @@ class HashTagSummary {
       this.productReferenceId,
       this.minPrice,
       this.maxPrice,
-      this.editionCount});
+      this.editionCount,
+      this.editions});
 
   static fromMap(Map<String, dynamic> map) => HashTagSummary(
       referenceId: map['referenceId'],
@@ -26,15 +30,15 @@ class HashTagSummary {
       minPrice: map['minPrice'] as double,
       maxPrice: map['maxPrice'] as double,
       editionCount: map['editionCount'] as int,
-      isFollowing: map['isFollowing'] as bool);
-}
+      isFollowing: map['isFollowing'] as bool,
+      editions: mapEdition(map));
 
-class HashTagEdition {
-  final String name;
-  final double price;
-
-  HashTagEdition({this.name, this.price});
-
-  static fromMap(Map<String, dynamic> map) =>
-      HashTagEdition(name: map['name'], price: map['CurrentAverage'] as double);
+  static List<EditionForReturn> mapEdition(Map<String, dynamic> map) {
+    if (map['editions'] != null) {
+      final editions = map['editions'];
+      return List<EditionForReturn>.from(
+          editions.map((x) => EditionForReturn.fromMap(x)));
+    } else
+      return <EditionForReturn>[];
+  }
 }

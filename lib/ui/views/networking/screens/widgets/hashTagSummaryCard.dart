@@ -1,6 +1,7 @@
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/hash_tag_bloc/hash_tag_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/editionCard.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/ui_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -72,9 +73,12 @@ class HashTagSummaryCard extends StatelessWidget {
       widgets.add(CircularInfoCard(
         child: _followers(context, model.interestedCount),
       ));
-      widgets.add(CircularInfoCard(
-        child: _details(context),
-      ));
+      if (model.editions != null && model.editions.length > 0)
+        widgets.add(CircularInfoCard(
+          child: _details(context),
+        ));
+      else
+        widgets.add(SizedBox(width: 50, height: 50));
     }
 
     return widgets;
@@ -127,9 +131,20 @@ class HashTagSummaryCard extends StatelessWidget {
   }
 
   Widget _details(BuildContext context) {
-    return Icon(
-      Icons.search,
-      color: Theme.of(context).accentColor,
+    return InkWell(
+      onTap: () {
+        if (model.editions != null)
+          showModalBottomSheet(
+              context: context,
+              enableDrag: false,
+              builder: (context) {
+                return EditionListBottomSheet(model: model);
+              });
+      },
+      child: Icon(
+        Icons.search,
+        color: Theme.of(context).accentColor,
+      ),
     );
   }
 
@@ -192,6 +207,34 @@ class HashTagSummaryCard extends StatelessWidget {
     } else {
       bloc.add(FollowHashTag(model.name));
     }
+  }
+}
+
+class EditionListBottomSheet extends StatelessWidget {
+  final HashTagSummary model;
+
+  const EditionListBottomSheet({Key key, this.model}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final lableStyle = TextStyle(fontSize: 19, fontWeight: FontWeight.bold);
+    return ListView(children: [
+      Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Text(
+          "Editions",
+          style: lableStyle,
+        ),
+      ),
+      ListView.builder(
+        shrinkWrap: true,
+        physics: NeverScrollableScrollPhysics(),
+        itemCount: model?.editions?.length,
+        itemBuilder: (context, index) {
+          return EditionCard(model?.editions[index]);
+        },
+      )
+    ]);
   }
 }
 
