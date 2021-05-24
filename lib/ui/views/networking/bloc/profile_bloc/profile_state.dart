@@ -15,11 +15,17 @@ class ProfileLoadingFinished extends ProfileState {
   final ResponseResult<PostForReturn> globalPosts;
   final UserSocialSummary userSocialSummary;
   final bool isSelfProfile;
-  ProfileLoadingFinished(
-      this.globalPosts, this.userSocialSummary, this.isSelfProfile);
+  final List<UserBrief> blockUsers;
+  final String currentUserId;
+  ProfileLoadingFinished(this.globalPosts, this.userSocialSummary,
+      this.isSelfProfile, this.blockUsers, this.currentUserId);
 }
 
 class FollowingUserFinished extends ProfileState {}
+
+class UserBlocked extends ProfileState {}
+
+class UserUnblocked extends ProfileState {}
 
 class Error extends ProfileState {
   final String errorMessage;

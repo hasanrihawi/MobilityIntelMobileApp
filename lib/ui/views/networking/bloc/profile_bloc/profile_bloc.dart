@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/post.dart';
+import 'package:MobilityIntelMobileApp/models/userBrief.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
@@ -29,7 +30,11 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
               SearchCriteria(
                   take: 100, skip: 0, userReferenceId: myUserInfo.referenceId));
           var userSocialSummury = await RestApiService().getUserSocialSummury();
-          yield ProfileLoadingFinished(globalPosts, userSocialSummury, true);
+
+          List<UserBrief> blockUsers = await RestApiService().getBlockUsers();
+          var currentUser = await UserService().getUser();
+          yield ProfileLoadingFinished(globalPosts, userSocialSummury, true,
+              blockUsers, currentUser.referenceId);
         } else {
           var globalPosts = await new RestApiService().getGlobalPosts(
               SearchCriteria(
@@ -37,10 +42,18 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           var userSocialSummury =
               await RestApiService().getOtherUserSocialSummury(event.userId);
           var myUserInfo = await UserService().getUser();
+
           bool isSelfProfile = true;
           if (myUserInfo.referenceId != event.userId) isSelfProfile = false;
-          yield ProfileLoadingFinished(
-              globalPosts, userSocialSummury, isSelfProfile);
+
+          List<UserBrief> blockUsers = List.empty();
+          if (isSelfProfile) {
+            blockUsers = await RestApiService().getBlockUsers();
+          }
+          var currentUser = await UserService().getUser();
+
+          yield ProfileLoadingFinished(globalPosts, userSocialSummury,
+              isSelfProfile, blockUsers, currentUser.referenceId);
         }
       } on Exception catch (ex) {
         yield Error(ErrorConstants.defaultError);
@@ -57,6 +70,20 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       try {
         await RestApiService().unfollowUser(event.userId);
         // yield FollowingUserFinished();
+      } catch (e) {
+        yield Error(ErrorConstants.defaultError);
+      }
+    } else if (event is BlockUserDataEvent) {
+      try {
+        // yield UserBlocked();
+        await RestApiService().blockUser(event.userId);
+      } catch (e) {
+        yield Error(ErrorConstants.defaultError);
+      }
+    } else if (event is UnblockUserDataEvent) {
+      try {
+        // yield UserUnblocked();
+        await RestApiService().unblockUser(event.userId);
       } catch (e) {
         yield Error(ErrorConstants.defaultError);
       }

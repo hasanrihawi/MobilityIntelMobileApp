@@ -7,6 +7,8 @@ abstract class PostdetailsEvent extends Equatable {
   List<Object> get props => [];
 }
 
+class LoadPostdetailsEvent extends PostdetailsEvent {}
+
 class SaveNewCommentEvent extends PostdetailsEvent {
   final CommentForAdd commentForAdd;
   SaveNewCommentEvent(this.commentForAdd);

@@ -3,6 +3,7 @@ import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/postDetails/post
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/commentCard.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postCard.dart';
+import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,7 +21,7 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
   PostDetailsBloc postDetailsBloc;
   PostCardBloc postCardBloc;
   bool postButtonActive = false;
-
+  String currentUserId;
   ScrollController scrollController = ScrollController();
   TextEditingController _commentController = TextEditingController();
 
@@ -28,6 +29,7 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
   void initState() {
     postDetailsBloc = PostDetailsBloc();
     postCardBloc = PostCardBloc();
+
     super.initState();
   }
 
@@ -56,7 +58,9 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
     return BlocConsumer<PostDetailsBloc, PostDetailsState>(
         listener: (context, state) {
           EasyLoading.dismiss();
-          if (state is Error) {
+          if (state is PostdetailsLoaded) {
+            currentUserId = state.currentUserId;
+          } else if (state is Error) {
             EasyLoading.showError(state.errorMessage,
                 duration: Duration(seconds: 5));
           } else if (state is CommentAdding) {
@@ -100,8 +104,8 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
                     reverse: true,
                     child: Column(
                       children: [
-                        PostCard(widget.postForReturn, true, false,
-                            widget.postForReturn.user.referenceId),
+                        PostCard(
+                            widget.postForReturn, true, false, currentUserId),
                         ListView.builder(
                           shrinkWrap: true,
                           physics: NeverScrollableScrollPhysics(),

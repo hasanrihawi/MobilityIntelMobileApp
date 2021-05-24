@@ -24,3 +24,15 @@ class UnfollowUserDataEvent extends ProfileEvent {
 
   UnfollowUserDataEvent(this.userId);
 }
+
+class BlockUserDataEvent extends ProfileEvent {
+  final String userId;
+
+  BlockUserDataEvent(this.userId);
+}
+
+class UnblockUserDataEvent extends ProfileEvent {
+  final String userId;
+
+  UnblockUserDataEvent(this.userId);
+}

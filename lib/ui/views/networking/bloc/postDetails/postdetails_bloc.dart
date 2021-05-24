@@ -11,13 +11,19 @@ part 'postdetails_event.dart';
 part 'postdetails_state.dart';
 
 class PostDetailsBloc extends Bloc<PostdetailsEvent, PostDetailsState> {
-  PostDetailsBloc() : super(PostdetailsInitial());
+  PostDetailsBloc() : super(PostdetailsInitial()) {
+    LoadPostdetailsEvent event = LoadPostdetailsEvent();
+    this.add(event);
+  }
 
   @override
   Stream<PostDetailsState> mapEventToState(
     PostdetailsEvent event,
   ) async* {
-    if (event is SaveNewCommentEvent) {
+    if (event is LoadPostdetailsEvent) {
+      var currentUser = await UserService().getUser();
+      yield PostdetailsLoaded(currentUser.referenceId);
+    } else if (event is SaveNewCommentEvent) {
       yield CommentAdding();
 
       try {

@@ -7,6 +7,7 @@ import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
 import 'package:MobilityIntelMobileApp/models/comment.dart';
 import 'package:MobilityIntelMobileApp/models/editionForReturn.dart';
+import 'package:MobilityIntelMobileApp/models/userBrief.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/models/userTopics.dart';
 import 'package:dio/dio.dart';
@@ -309,6 +310,27 @@ class RestApiService {
     HashTagSummary result = HashTagSummary();
     if (response.statusCode == HttpStatus.ok) {
       result = HashTagSummary.fromMap(response.data);
+    }
+    return result;
+  }
+
+  Future blockUser(String userId) async {
+    return await _dio
+        .post(ApiPath.userBlock.replaceFirst("{referenceId}", userId));
+  }
+
+  Future unblockUser(String userId) async {
+    return await _dio
+        .delete(ApiPath.userBlock.replaceFirst("{referenceId}", userId));
+  }
+
+  Future getBlockUsers() async {
+    final response = await _dio.get(ApiPath.userBlock);
+
+    List<UserBrief> result = [];
+
+    if (response.statusCode == HttpStatus.ok) {
+      result = UserBrief.listFromJson(response.data);
     }
     return result;
   }

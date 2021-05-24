@@ -3,6 +3,7 @@ import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/response_result.dart';
 import 'package:MobilityIntelMobileApp/models/post.dart';
+import 'package:MobilityIntelMobileApp/models/userBrief.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/networking_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
@@ -31,7 +32,8 @@ class _ProfileState extends State<NetworkProfile> {
   ResponseResult<PostForReturn> userPosts;
   UserSocialSummary userSocialSummary;
   bool followedByMe = false;
-
+  List<UserBrief> blockedUsers;
+  String currentUserId;
   _ProfileState(this.userId);
 
   @override
@@ -67,6 +69,12 @@ class _ProfileState extends State<NetworkProfile> {
             isSelfProfile = state.isSelfProfile;
             userSocialSummary = state.userSocialSummary;
             followedByMe = state.userSocialSummary.followedByMe;
+            blockedUsers = state.blockUsers;
+            currentUserId = state.currentUserId;
+          } else if (state is UserBlocked) {
+            userSocialSummary.blockByMe = true;
+          } else if (state is UserUnblocked) {
+            userSocialSummary.blockByMe = false;
           }
         },
         builder: (context, state) => buildScaffold(context, state),
@@ -126,12 +134,13 @@ class _ProfileState extends State<NetworkProfile> {
 
                 buildActionBox(context, state, isSelfProfile),
 
-                profile(context, userSocialSummary),
+                profile(
+                    context, userSocialSummary, isSelfProfile, blockedUsers),
               ],
             ),
             if (isSelfProfile)
               NewPostBox(userSocialSummary, NetworkingBloc(), profileBloc),
-            postsWidget(context, userPosts, userSocialSummary)
+            postsWidget(context, userPosts, userSocialSummary, currentUserId)
           ],
         ),
       ),
@@ -292,7 +301,8 @@ class SendMessageWidget extends StatelessWidget {
 Widget postsWidget(
     BuildContext context,
     ResponseResult<PostForReturn> userPosts,
-    UserSocialSummary userSocialSummary) {
+    UserSocialSummary userSocialSummary,
+    String currentUserId) {
   if (userPosts != null)
     return ListView.builder(
       padding: EdgeInsets.zero,
@@ -300,8 +310,7 @@ Widget postsWidget(
       physics: NeverScrollableScrollPhysics(),
       itemCount: userPosts.result.length,
       itemBuilder: (context, index) {
-        return PostCard(userPosts.result[index], false, true,
-            userSocialSummary.user.referenceId);
+        return PostCard(userPosts.result[index], false, true, currentUserId);
       },
     );
   else
@@ -452,7 +461,8 @@ Widget _triangle(double top, left) {
 ///
 /// Create profile widget
 ///
-Widget profile(BuildContext context, UserSocialSummary userInfo) {
+Widget profile(BuildContext context, UserSocialSummary userInfo,
+    bool isSelfProfile, List<UserBrief> blockedUsers) {
   return Row(
     children: [
       Padding(
@@ -556,8 +566,222 @@ Widget profile(BuildContext context, UserSocialSummary userInfo) {
           ],
         ),
       ),
+      Flexible(fit: FlexFit.tight, child: SizedBox()),
+      Padding(
+        padding: const EdgeInsets.only(left: 15.0, top: 40.0),
+        child: _trailingBuild(context, userInfo, isSelfProfile, blockedUsers),
+      )
     ],
   );
+}
+
+Widget _trailingBuild(BuildContext context, UserSocialSummary userInfo,
+    bool isSelfProfile, List<UserBrief> blockedUsers) {
+  return PopupMenuButton(
+    onSelected: (newValue) {
+      // add this property
+      switch (newValue) {
+        case 1:
+          _blockUser(context, userInfo);
+          break;
+        case 2:
+          _unblockUser(context, userInfo);
+          break;
+        case 3:
+          _blockList(context, userInfo, blockedUsers);
+          break;
+        default:
+      }
+    },
+    icon: Icon(
+      CupertinoIcons.ellipsis,
+      size: 20,
+    ),
+    itemBuilder: (_) => _buildMenu(_, userInfo, isSelfProfile),
+  );
+}
+
+List<PopupMenuEntry<int>> _buildMenu(
+    BuildContext context, UserSocialSummary userInfo, bool isSelfProfile) {
+  if (userInfo == null) {
+    return [
+      PopupMenuItem(
+        child: Text("Loading..."),
+        enabled: false,
+        value: 0,
+      ),
+    ];
+  } else if (isSelfProfile) {
+    return [
+      PopupMenuItem(
+        child: Text("Blocked contacts"),
+        value: 3,
+      ),
+    ];
+  } else {
+    if (userInfo.blockByMe)
+      return [
+        PopupMenuItem(
+          child: Text("Unblock"),
+          value: 2,
+        ),
+      ];
+    else
+      return [
+        PopupMenuItem(
+          child: Text("Block"),
+          value: 1,
+        ),
+      ];
+  }
+}
+
+_blockUser(BuildContext context, UserSocialSummary userInfo) {
+  userInfo.blockByMe = true;
+  final bloc = BlocProvider.of<ProfileBloc>(context);
+  var event = BlockUserDataEvent(userInfo.user.referenceId);
+  bloc.add(event);
+}
+
+_unblockUser(BuildContext context, UserSocialSummary userInfo) {
+  userInfo.blockByMe = false;
+  final bloc = BlocProvider.of<ProfileBloc>(context);
+  var event = UnblockUserDataEvent(userInfo.user.referenceId);
+  bloc.add(event);
+}
+
+_blockList(BuildContext context, UserSocialSummary userInfo,
+    List<UserBrief> blockedUsers) {
+  showModalBottomSheet(
+      context: context,
+      enableDrag: false,
+      builder: (context) {
+        return BlockedUserBottomSheet(model: blockedUsers);
+      });
+}
+
+class BlockedUserBottomSheet extends StatelessWidget {
+  final List<UserBrief> model;
+
+  const BlockedUserBottomSheet({Key key, this.model}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final lableStyle = TextStyle(fontSize: 19, fontWeight: FontWeight.bold);
+    return ListView(children: [
+      Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Text(
+          "Blocked Contacts",
+          style: lableStyle,
+        ),
+      ),
+      if (model == null || model.isEmpty)
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Text("Empty list"),
+        )
+      else
+        ListView.builder(
+          shrinkWrap: true,
+          physics: NeverScrollableScrollPhysics(),
+          itemCount: model?.length,
+          itemBuilder: (context, index) {
+            return _buildBlockedUser(context, model[index]);
+          },
+        )
+    ]);
+  }
+
+  Widget _buildBlockedUser(BuildContext context, UserBrief user) {
+    return ListTile(
+      leading: Container(
+        width: 50,
+        height: 50,
+        child: GestureDetector(
+          child: CachedNetworkImage(
+            imageUrl: user.imageUrl ?? "",
+            imageBuilder: (context, imageProvider) => Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                image: DecorationImage(
+                  image: imageProvider,
+                  fit: BoxFit.fill,
+                ),
+              ),
+            ),
+            placeholder: (context, url) => CircularProgressIndicator(),
+            errorWidget: (context, url, error) => CircleAvatar(
+              foregroundColor: Theme.of(context).textSelectionColor,
+              backgroundColor: Theme.of(context).accentColor.withOpacity(0.4),
+              child: Text(
+                user.fullName[0],
+                style: TextStyle(fontSize: 25),
+              ),
+            ),
+          ),
+          onTap: () async {
+            await Application.router.navigateTo(
+              context,
+              Routes.networkingProfile,
+              routeSettings: RouteSettings(
+                arguments: user.referenceId,
+              ),
+            );
+          },
+        ),
+      ),
+      title: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          GestureDetector(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: 140),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  user.fullName,
+                  style: TextStyle(fontWeight: FontWeight.w900),
+                ),
+              ),
+            ),
+            onTap: () async {
+              await Application.router.navigateTo(
+                context,
+                Routes.networkingProfile,
+                routeSettings: RouteSettings(
+                  arguments: user.referenceId,
+                ),
+              );
+            },
+          ),
+          SizedBox(
+            width: 2,
+          ),
+          GestureDetector(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: 80),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  '@' + user.businessName ?? "",
+                  style: TextStyle(fontSize: 11),
+                ),
+              ),
+            ),
+            onTap: () async {
+              // if (!widget.isNavigationEnabled) return;
+              var businessName = user?.businessName ?? "";
+              if (businessName == null || businessName.isEmpty) return;
+
+              Application.router.navigateTo(context,
+                  Routes.businessProfile.replaceFirst(":name", businessName));
+            },
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 ///
