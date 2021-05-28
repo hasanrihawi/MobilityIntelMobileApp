@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:MobilityIntelMobileApp/constants/api_path.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
+import 'package:MobilityIntelMobileApp/models/postReportRequest.dart';
 import 'package:MobilityIntelMobileApp/models/userBrief.dart';
 import 'package:MobilityIntelMobileApp/models/userTopics.dart';
 import 'package:MobilityIntelMobileApp/utils/services/interceptors_wrapper.dart';
@@ -23,7 +24,6 @@ class NetworkingService {
   Future<List<UserBrief>> getMentionNames(String name) async {
     var url = ApiPath.usersAsMention + '/' + name;
     final response = await _dio.get(url);
-    log('call service for $name');
 
     List<UserBrief> result = [];
     if (response.statusCode == HttpStatus.ok) {
@@ -37,8 +37,11 @@ class NetworkingService {
   Future<List<String>> getHashtagNames(String name) async {
     final response =
         await _dio.get(ApiPath.productsAsHashtag + '?tagName=$name');
-    log('call service for $name');
     return List<String>.from(response.data);
     // return UsersForMention.listFromJson(response.data);
+  }
+
+  Future postPostReport(PostReportRequest postInfo) async {
+    return await _dio.post(ApiPath.reportPost, data: postInfo.toJson());
   }
 }

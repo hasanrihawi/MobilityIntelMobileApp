@@ -439,7 +439,35 @@ class _CompleteRegistrationScreenState extends State<CompleteRegistrationScreen>
                                                             "https://mobilityintel.com/#/privacy")) {
                                                           await launch(
                                                             "https://mobilityintel.com/#/privacy",
-                                                            forceSafariVC: true,
+                                                            forceSafariVC:
+                                                                false,
+                                                          );
+                                                        }
+                                                      }),
+                                            TextSpan(
+                                                text: ",",
+                                                style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontFamily: "RedHatText",
+                                                  fontSize: 20,
+                                                  fontWeight: FontWeight.normal,
+                                                )),
+                                            TextSpan(
+                                                text: " EULA terms ",
+                                                style: TextStyle(
+                                                  fontFamily: "RedHatText",
+                                                  fontSize: 20,
+                                                  fontWeight: FontWeight.normal,
+                                                ),
+                                                recognizer:
+                                                    new TapGestureRecognizer()
+                                                      ..onTap = () async {
+                                                        if (await canLaunch(
+                                                            "https://mobilityintel.com/#/EULA")) {
+                                                          await launch(
+                                                            "https://mobilityintel.com/#/EULA",
+                                                            forceSafariVC:
+                                                                false,
                                                           );
                                                         }
                                                       }),

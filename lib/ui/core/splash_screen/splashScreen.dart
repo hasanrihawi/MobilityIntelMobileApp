@@ -46,8 +46,20 @@ class _SplashScreenState extends State<SplashScreen> {
         width: double.infinity,
         decoration: BoxDecoration(color: DarkColors.background),
         child: Center(
-          child: CircularProgressIndicator(
-            backgroundColor: DarkColors.background,
+          child: Container(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text("Satellites are moving in position, Please wait"),
+                ),
+                CircularProgressIndicator(
+                  backgroundColor: DarkColors.background,
+                ),
+              ],
+            ),
           ),
         ),
       ),

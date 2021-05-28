@@ -40,3 +40,15 @@ class PostCardDeleted extends PostCardState {
 
   PostCardDeleted(this.referenceId);
 }
+
+class PostCardReporting extends PostCardState {
+  final String referenceId;
+
+  PostCardReporting(this.referenceId);
+}
+
+class PostCardReported extends PostCardState {
+  final String referenceId;
+
+  PostCardReported(this.referenceId);
+}
