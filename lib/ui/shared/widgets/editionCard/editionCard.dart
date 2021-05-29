@@ -102,20 +102,34 @@ class _EditionCardState extends State<EditionCard> {
               },
             ),
           ),
-          // Container(
-          //   padding: EdgeInsets.fromLTRB(5, 5, 5, 5),
-          //   child: IconSlideAction(
-          //     caption: 'Delete',
-          //     color: Theme.of(context)
-          //         .backgroundColor
-          //         .withOpacity(0.3),
-          //     icon: Icons.delete,
-          //     onTap: () => {},
-          //   ),
-          // ),
+          Container(
+            padding: EdgeInsets.fromLTRB(5, 5, 0, 5),
+            child: IconSlideAction(
+              caption: 'Add to watch List',
+              color: Theme.of(context).backgroundColor.withOpacity(0.3),
+              icon: Icons.add,
+              onTap: () {
+                _addToWatchList();
+              },
+            ),
+          ),
+          Container(
+            padding: EdgeInsets.fromLTRB(5, 5, 0, 5),
+            child: IconSlideAction(
+              caption: 'Remove from watch List',
+              color: Theme.of(context).backgroundColor.withOpacity(0.3),
+              icon: Icons.remove,
+              onTap: () {
+                _addToWatchList();
+              },
+            ),
+          )
         ],
       );
   }
+
+  _addToWatchList() {}
+  _removeFromWatchList() {}
 
   Widget _buildChip(String label1, String label2, Color color) {
     return Chip(

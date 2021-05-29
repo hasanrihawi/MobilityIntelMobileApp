@@ -23,6 +23,7 @@ class Routes {
   static String hashTag = "/hashTag/:tagName";
   static String networking = "/networking";
   static String productDetails = "/pricing/productDetails/:referenceId";
+  static String watchList = "/watchList";
 
   static void configureRoutes(FluroRouter router) {
     router.notFoundHandler = Handler(
@@ -52,5 +53,6 @@ class Routes {
     router.define(hashTag, handler: hashTagHandler);
     router.define(networking, handler: networkingHandler);
     router.define(productDetails, handler: productDetailsHandler);
+    router.define(watchList, handler: watchListHandler);
   }
 }

@@ -1,7 +1,7 @@
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/hash_tag_bloc/hash_tag_bloc.dart';
-import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/editionCard.dart';
+import 'package:MobilityIntelMobileApp/ui/shared/widgets/editionCard/editionCard.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/ui_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
