@@ -110,35 +110,6 @@ class _DrawerLayoutState extends State<DrawerLayout> {
                         "Account Info", context)),
                 InkWell(
                     onTap: () {
-<<<<<<< HEAD
-                      // iPhone_7_PLUS
-
-                      Application.router.navigateTo(
-                          context,
-                          Routes.hashTag
-                              .replaceFirst(":tagName", "iPhone_6_Plus"));
-
-                      // Application.router.navigateTo(
-                      //     context,
-                      //     Routes.productDetails.replaceFirst(":referenceId",
-                      //         "11a200ab-53b5-4690-8827-2f015e794fce"));
-                    },
-                    child: itemDrawer(
-                        AppCustomIcons.contactus, 25.0, "Contact Us", context)),
-                InkWell(
-                    onTap: () {
-                      Application.router.navigateTo(context, Routes.watchList);
-                    },
-                    child: itemDrawer(
-                        AppCustomIcons.rateus, 15.0, "Rate Us", context)),
-                InkWell(
-                    onTap: () {},
-                    child: itemDrawer(AppCustomIcons.changepassword, 25.0,
-                        "Change Password", context)),
-                InkWell(
-                    onTap: () {
-=======
->>>>>>> 978f0ab61a5056e204322a14c2060d33e8db44be
                       BlocProvider.of<AuthenticationBloc>(context)
                           .add(LoggedOut());
                     },
