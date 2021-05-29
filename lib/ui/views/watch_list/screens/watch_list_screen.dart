@@ -1,5 +1,5 @@
 import 'package:MobilityIntelMobileApp/models/editionForReturn.dart';
-import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/editionCard.dart';
+import 'package:MobilityIntelMobileApp/ui/shared/widgets/editionCard/editionCard.dart';
 import 'package:MobilityIntelMobileApp/ui/views/watch_list/bloc/watch_list_bloc/watch_list_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

@@ -4,7 +4,7 @@ import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
 import 'package:MobilityIntelMobileApp/models/editionForReturn.dart';
 import 'package:MobilityIntelMobileApp/models/response_result.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
-import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/editionCard.dart';
+import 'package:MobilityIntelMobileApp/ui/shared/widgets/editionCard/editionCard.dart';
 import 'package:MobilityIntelMobileApp/ui/views/pricing/bloc/pricing_bloc.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/searchBar/search_bar.dart';
 import 'package:flutter/cupertino.dart';
