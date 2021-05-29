@@ -38,7 +38,7 @@ class AppInterceptors extends InterceptorsWrapper {
     print(err);
 
     super.onError(err, handler);
-    if (err.response.statusCode == 401) {
+    if (err.response.statusCode == 401 || err.response.statusCode == 403) {
       AuthService authservice = new AuthService();
       authservice.logout();
       locator<NavigationService>().navigateTo(Routes.root);
