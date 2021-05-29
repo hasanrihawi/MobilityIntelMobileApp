@@ -21,3 +21,9 @@ class DeletePostCardEvent extends PostCardEvent {
   final String referenceId;
   DeletePostCardEvent(this.referenceId);
 }
+
+class ReportPostCardEvent extends PostCardEvent {
+  final String referenceId;
+  final int reportType;
+  ReportPostCardEvent(this.referenceId, this.reportType);
+}

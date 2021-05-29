@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:MobilityIntelMobileApp/models/userTopics.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/authService.dart';
 import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
@@ -28,12 +29,18 @@ class AuthenticationBloc
         print('Auth Bloc init token');
         await authservice.initAction();
         var isRegesterationCompleated = await authservice.getBusinessName();
-        var userTopicsList = await new RestApiService().getUserTopics();
+        var userTopics = <UserTopics>[];
+        userTopics = [];
+        try {
+          userTopics = await new RestApiService().getUserTopics();
+        } catch (e) {
+          yield AuthenticationUnauthenticated();
+        }
         print('Business name is ' + isRegesterationCompleated.toString());
         if (isRegesterationCompleated == null) {
           print('AuthenticationAuthenticatedNeedInformation');
           yield AuthenticationAuthenticatedNeedInformation();
-        } else if (userTopicsList.length == 0) {
+        } else if (userTopics.length == 0) {
           yield AuthenticationAuthenticatedNeedTags();
         } else
           yield AuthenticationAuthenticated();
@@ -51,8 +58,18 @@ class AuthenticationBloc
         print('Auth Bloc isAuthenticated');
         var isRegesterationCompleated = await authservice.getBusinessName();
         print('Business name is ' + isRegesterationCompleated.toString());
+        var userTopics = <UserTopics>[];
+        userTopics = [];
+        try {
+          userTopics = await new RestApiService().getUserTopics();
+        } catch (e) {
+          yield AuthenticationUnauthenticated();
+        }
+
         if (isRegesterationCompleated == null) {
           yield AuthenticationAuthenticatedNeedInformation();
+        } else if (userTopics.length == 0) {
+          yield AuthenticationAuthenticatedNeedTags();
         } else
           yield AuthenticationAuthenticated();
       } else {

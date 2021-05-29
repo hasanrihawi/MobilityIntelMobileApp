@@ -2,6 +2,7 @@ import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/reportPost.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
@@ -306,17 +307,36 @@ class _PostCardState extends State<PostCard> {
     bloc.add(event);
   }
 
+  _reportPressed(BuildContext context) {
+    showModalBottomSheet(
+        context: context,
+        enableDrag: false,
+        builder: (context) {
+          return ReportPostBottomSheet(
+            postId: widget.item.referenceId,
+          );
+        });
+  }
+  // _reportPressed(String postId, String reportType) {
+  //   final bloc = BlocProvider.of<PostCardBloc>(context);
+  //   var event = ReportPostCardEvent(postId, reportType);
+  //   bloc.add(event);
+  // }
+
   _trailingBuild(BuildContext context) {
     if (isDeleting) {
       return SizedBox(
           width: 20, height: 20, child: new CircularProgressIndicator());
-    } else if (widget.userReferenceId == widget.item.user.referenceId)
+    } else //if (widget.userReferenceId == widget.item.user.referenceId)
       return PopupMenuButton(
           onSelected: (newValue) {
             // add this property
             switch (newValue) {
               case 1:
                 _deletePressed(context);
+                break;
+              case 2:
+                _reportPressed(context);
                 break;
               default:
             }
@@ -338,15 +358,21 @@ class _PostCardState extends State<PostCard> {
   }
 
   List<PopupMenuEntry<int>> _buildMenu(BuildContext context) {
+    var menu = <PopupMenuEntry<int>>[];
+    menu = [];
+    if (widget.userReferenceId != widget.item.user.referenceId)
+      menu.add(PopupMenuItem(
+        child: Text("Report"),
+        value: 2,
+      ));
     if (widget.userReferenceId == widget.item.user.referenceId)
-      return [
-        PopupMenuItem(
-          child: Text("Delete"),
-          value: 1,
-        ),
-      ];
-    else
-      return List<PopupMenuEntry<int>>.empty();
+      menu.add(PopupMenuItem(
+        child: Text("Delete"),
+        value: 1,
+      ));
+    return menu;
+    // else
+    //   return List<PopupMenuEntry<int>>.empty();
   }
 
   Future<void> _displayCommentsPressed(

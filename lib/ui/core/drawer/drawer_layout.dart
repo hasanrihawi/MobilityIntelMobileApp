@@ -110,6 +110,7 @@ class _DrawerLayoutState extends State<DrawerLayout> {
                         "Account Info", context)),
                 InkWell(
                     onTap: () {
+<<<<<<< HEAD
                       // iPhone_7_PLUS
 
                       Application.router.navigateTo(
@@ -136,6 +137,8 @@ class _DrawerLayoutState extends State<DrawerLayout> {
                         "Change Password", context)),
                 InkWell(
                     onTap: () {
+=======
+>>>>>>> 978f0ab61a5056e204322a14c2060d33e8db44be
                       BlocProvider.of<AuthenticationBloc>(context)
                           .add(LoggedOut());
                     },
