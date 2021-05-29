@@ -14,39 +14,45 @@ class EditionForReturn {
   final double open;
   final double close;
   final List<String> gradeAverage;
+  bool isExistInWatchList;
 
-  EditionForReturn({
-    this.referenceId,
-    this.name,
-    this.productName,
-    this.brandName,
-    this.categoryName,
-    this.attributes,
-    this.currentAverage,
-    this.ratio,
-    this.highest,
-    this.lowest,
-    this.open,
-    this.close,
-    this.gradeAverage,
-  });
+  EditionForReturn(
+      {this.referenceId,
+      this.name,
+      this.productName,
+      this.brandName,
+      this.categoryName,
+      this.attributes,
+      this.currentAverage,
+      this.ratio,
+      this.highest,
+      this.lowest,
+      this.open,
+      this.close,
+      this.gradeAverage,
+      this.isExistInWatchList});
 
   double get ratioValue {
     return double.parse(((ratio / 100) * currentAverage).toStringAsFixed(2));
   }
 
   static fromMap(Map<String, dynamic> map) => EditionForReturn(
-      referenceId: map['referenceId'],
-      name: map['name'],
-      productName: map['productName'],
-      brandName: map['brandName'],
-      categoryName: map['categoryName'],
-      attributes: AttributeKeyValue.listFromJson(map['attributes']),
-      currentAverage: map['currentAverage'] as double,
-      ratio: map['ratio'] as double,
-      highest: map['highest'] as double,
-      lowest: map['lowest'] as double,
-      open: map['open'] as double,
-      close: map['close'] as double,
-      gradeAverage: (map['gradeAverage'] as List<dynamic>).cast<String>());
+        referenceId: map['referenceId'],
+        name: map['name'],
+        productName: map['productName'],
+        brandName: map['brandName'],
+        categoryName: map['categoryName'],
+        attributes: AttributeKeyValue.listFromJson(map['attributes']),
+        currentAverage: map['currentAverage'] as double,
+        ratio: map['ratio'] as double,
+        highest: map['highest'] as double,
+        lowest: map['lowest'] as double,
+        open: map['open'] as double,
+        close: map['close'] as double,
+        gradeAverage: (map['gradeAverage'] as List<dynamic>).cast<String>(),
+        isExistInWatchList: map['isExistInWatchList'] as bool,
+      );
+
+  static List<EditionForReturn> listFromJson(dynamic str) =>
+      List<EditionForReturn>.from(str.map((x) => fromMap(x)));
 }

@@ -125,7 +125,9 @@ class _DrawerLayoutState extends State<DrawerLayout> {
                     child: itemDrawer(
                         AppCustomIcons.contactus, 25.0, "Contact Us", context)),
                 InkWell(
-                    onTap: () {},
+                    onTap: () {
+                      Application.router.navigateTo(context, Routes.watchList);
+                    },
                     child: itemDrawer(
                         AppCustomIcons.rateus, 15.0, "Rate Us", context)),
                 InkWell(

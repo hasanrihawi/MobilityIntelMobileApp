@@ -28,6 +28,6 @@ class ApiPath {
   static const String hashTagSummary = "/Topics/summary/{topicName}";
   static const String editions = "/Editions";
   static const String editions_Daily = "/EditionsDaily";
-
+  static const String watchList = "/WatchList";
   static const String userBlock = "/userBlock?referenceId={referenceId}";
 }
