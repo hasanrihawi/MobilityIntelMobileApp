@@ -52,7 +52,7 @@ class _EditionCardState extends State<EditionCard> {
         padding: const EdgeInsets.all(8.0),
         child: Row(
           children: [
-            Text("This product has been revoved. "),
+            Text("This product has been removed. "),
             GestureDetector(
                 child: Text("Undo", style: TextStyle(color: Colors.blue)),
                 onTap: () {
