@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
+import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
@@ -13,6 +15,30 @@ class EditioncardBloc extends Bloc<EditioncardEvent, EditioncardState> {
   Stream<EditioncardState> mapEventToState(
     EditioncardEvent event,
   ) async* {
-    // TODO: implement mapEventToState
+    if (event is AddToWatchList) {
+      yield AddingToWatchList();
+
+      try {
+        var result =
+            await new RestApiService().addToWatchList(event.editionReferenceId);
+
+        yield AddedToWatchList();
+      } on Exception catch (ex) {
+        yield Error(ErrorConstants.defaultError);
+        return;
+      }
+    } else if (event is RemoveFromWatchList) {
+      yield RevmoingToWatchList();
+
+      try {
+        var result = await new RestApiService()
+            .removeFromWatchList(event.editionReferenceId);
+
+        yield RemovedToWatchList();
+      } on Exception catch (ex) {
+        yield Error(ErrorConstants.defaultError);
+        return;
+      }
+    }
   }
 }

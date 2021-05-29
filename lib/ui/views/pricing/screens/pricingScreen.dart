@@ -145,7 +145,9 @@ class PricingScreenState extends State<PricingScreen> {
                         physics: NeverScrollableScrollPhysics(),
                         itemCount: editions?.result?.length,
                         itemBuilder: (context, index) {
-                          return EditionCard(editions.result[index]);
+                          return EditionCard(
+                              item: editions.result[index],
+                              parent: editionCardContainer.pricing);
                         },
                       )
                     else

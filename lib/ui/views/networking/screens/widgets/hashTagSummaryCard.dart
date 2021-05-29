@@ -231,7 +231,9 @@ class EditionListBottomSheet extends StatelessWidget {
         physics: NeverScrollableScrollPhysics(),
         itemCount: model?.editions?.length,
         itemBuilder: (context, index) {
-          return EditionCard(model?.editions[index]);
+          return EditionCard(
+              item: model?.editions[index],
+              parent: editionCardContainer.hashTag);
         },
       )
     ]);
