@@ -174,27 +174,32 @@ class HashTagSummaryCard extends StatelessWidget {
   }
 
   Widget _follow(BuildContext context) {
-    var text = "";
+    Widget widget;
     double fontSize = 11;
+
     if (model.isFollowing) {
       fontSize = 11;
-      text = "Remove";
+      widget = Icon(
+        Icons.check,
+        color: SharedColors.successColor,
+        size: 30,
+      );
     } else {
       fontSize = 11;
-      text = "Follow";
+      widget = Text(
+        "Follow",
+        style: TextStyle(
+            color: SharedColors.successColor,
+            fontWeight: FontWeight.w900,
+            fontSize: fontSize),
+      );
     }
 
     return InkWell(
       onTap: () => _interactiveFollow(context),
       child: Container(
         alignment: Alignment.center,
-        child: Text(
-          text,
-          style: TextStyle(
-              color: SharedColors.successColor,
-              fontWeight: FontWeight.w900,
-              fontSize: fontSize),
-        ),
+        child: widget,
       ),
     );
   }
