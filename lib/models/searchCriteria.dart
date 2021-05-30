@@ -5,9 +5,11 @@ class SearchCriteria {
   final String postDescription;
   final List<String> brandNames;
   final List<String> categoryNames;
+  final List<AttributeCriteria> attributeCriteria;
   final String editionName;
-
+  final List<String> topicName;
   String referenceId;
+
   SearchCriteria(
       {this.skip,
       this.take,
@@ -16,8 +18,8 @@ class SearchCriteria {
       this.topicName,
       this.brandNames,
       this.categoryNames,
-      this.editionName});
-  final List<String> topicName;
+      this.editionName,
+      this.attributeCriteria});
 
   Map<String, dynamic> toJson() => {
         'skip': skip,
@@ -29,5 +31,22 @@ class SearchCriteria {
         'categoryNames': categoryNames,
         'editionName': editionName,
         'referenceId': referenceId,
+        'attributeCriteria': AttributeCriteria.listToJson(attributeCriteria),
       };
+}
+
+class AttributeCriteria {
+  final String attributeKey;
+  final List<String> attributeValues;
+  AttributeCriteria({this.attributeKey, this.attributeValues});
+
+  Map<String, dynamic> toJson() => {
+        'attributeKey': attributeKey,
+        'attributeValues': attributeValues,
+      };
+
+  static dynamic listToJson(List<AttributeCriteria> str) {
+    if (str == null) return null;
+    return List<dynamic>.from(str.map((x) => x.toJson()));
+  }
 }
