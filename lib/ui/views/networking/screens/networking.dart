@@ -192,7 +192,7 @@ Widget postsWidget(
                       child: Align(
                           alignment: Alignment.center,
                           child: Text(
-                            "ops, no data to display currently!",
+                            "Oops, no data to display currently!",
                             style: TextStyle(fontSize: 18),
                           )),
                     ),
@@ -390,7 +390,7 @@ Widget marketRatioWidget(BuildContext context, NetworkingState state,
           child: Align(
               alignment: Alignment.center,
               child: Text(
-                "ops, no data to display currently!",
+                "Oops, no data to display currently!",
                 style: TextStyle(fontSize: 18),
               )),
         ),
