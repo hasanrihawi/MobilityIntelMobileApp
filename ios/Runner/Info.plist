@@ -45,6 +45,8 @@
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>This app required access to camera for adding new posts, take photos for user profile</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>This app required access to the microphone for adding new posts, take videos with sound</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app required access to camera for adding new posts, take photos for user profile</string>
 	<key>UILaunchStoryboardName</key>
