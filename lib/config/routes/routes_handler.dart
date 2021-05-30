@@ -18,6 +18,7 @@ import 'package:MobilityIntelMobileApp/ui/views/business_profile/screens/busines
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/postDetails.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/profile.dart';
 import 'package:MobilityIntelMobileApp/ui/views/pricing/screens/productDetails.dart';
+import 'package:MobilityIntelMobileApp/ui/views/watch_list/screens/watch_list_screen.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
 
@@ -139,4 +140,9 @@ var productDetailsHandler = Handler(handlerFunc: (context, params) {
   final referenceId = params["referenceId"][0];
 
   return ProductDetailsScreen(referenceId);
+});
+
+var watchListHandler = Handler(
+    handlerFunc: (BuildContext context, Map<String, List<String>> params) {
+  return WatchListScreen();
 });

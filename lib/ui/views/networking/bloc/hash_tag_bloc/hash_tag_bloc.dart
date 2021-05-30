@@ -57,16 +57,16 @@ class HashTagBloc extends Bloc<HashTagEvent, HashTagState> {
       }
     } else if (event is FollowHashTag) {
       try {
-        await RestApiService().followHashTag(event.tagName);
         yield FollowingHashTag();
+        await RestApiService().followHashTag(event.tagName);
       } on Exception catch (ex) {
         yield HashTagError(ErrorConstants.defaultError);
         return;
       }
     } else if (event is UnfollowHashTag) {
       try {
-        await RestApiService().unfollowHashTag(event.tagName);
         yield UnfollowingHashTag();
+        await RestApiService().unfollowHashTag(event.tagName);
       } on Exception catch (ex) {
         yield HashTagError(ErrorConstants.defaultError);
         return;

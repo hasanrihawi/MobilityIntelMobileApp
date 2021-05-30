@@ -1,7 +1,7 @@
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/hash_tag_bloc/hash_tag_bloc.dart';
-import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/editionCard.dart';
+import 'package:MobilityIntelMobileApp/ui/shared/widgets/editionCard/editionCard.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/ui_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -174,27 +174,32 @@ class HashTagSummaryCard extends StatelessWidget {
   }
 
   Widget _follow(BuildContext context) {
-    var text = "";
+    Widget widget;
     double fontSize = 11;
+
     if (model.isFollowing) {
       fontSize = 11;
-      text = "Remove";
+      widget = Icon(
+        Icons.check,
+        color: SharedColors.successColor,
+        size: 30,
+      );
     } else {
       fontSize = 11;
-      text = "Follow";
+      widget = Text(
+        "Follow",
+        style: TextStyle(
+            color: SharedColors.successColor,
+            fontWeight: FontWeight.w900,
+            fontSize: fontSize),
+      );
     }
 
     return InkWell(
       onTap: () => _interactiveFollow(context),
       child: Container(
         alignment: Alignment.center,
-        child: Text(
-          text,
-          style: TextStyle(
-              color: SharedColors.successColor,
-              fontWeight: FontWeight.w900,
-              fontSize: fontSize),
-        ),
+        child: widget,
       ),
     );
   }
@@ -231,7 +236,9 @@ class EditionListBottomSheet extends StatelessWidget {
         physics: NeverScrollableScrollPhysics(),
         itemCount: model?.editions?.length,
         itemBuilder: (context, index) {
-          return EditionCard(model?.editions[index]);
+          return EditionCard(
+              item: model?.editions[index],
+              parent: editionCardContainer.hashTag);
         },
       )
     ]);

@@ -1,14 +1,19 @@
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
+import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/models/editionForReturn.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_bloc/post_bloc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
+
+import 'bloc/editioncard_bloc.dart';
 
 class EditionCard extends StatefulWidget {
   final EditionForReturn item;
-
-  const EditionCard(this.item);
+  final editionCardContainer parent;
+  const EditionCard({this.item, this.parent});
 
   @override
   _EditionCardState createState() => _EditionCardState();
@@ -18,15 +23,44 @@ class _EditionCardState extends State<EditionCard> {
   bool loading = false;
   bool isDeleted = false;
   bool isDeleting = false;
+  EditioncardBloc bloc;
+  @override
+  void initState() {
+    bloc = EditioncardBloc();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return _buildBody(context);
+    return BlocProvider(
+        create: (context) => bloc,
+        child: BlocConsumer<EditioncardBloc, EditioncardState>(
+          listener: (context, state) {
+            // TODO: implement listener
+          },
+          builder: (context, state) {
+            return _buildBody(context);
+          },
+        ));
   }
 
   Widget _buildBody(BuildContext context) {
-    if (isDeleted) {
-      return Container();
+    if (widget.parent == editionCardContainer.watchList &&
+        !widget.item.isExistInWatchList) {
+      return Container(
+          child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Row(
+          children: [
+            Text("This product has been removed. "),
+            GestureDetector(
+                child: Text("Undo", style: TextStyle(color: Colors.blue)),
+                onTap: () {
+                  _addToWatchList();
+                })
+          ],
+        ),
+      ));
     } else
       return Slidable(
         actionPane: SlidableDrawerActionPane(),
@@ -38,7 +72,7 @@ class _EditionCardState extends State<EditionCard> {
             tileColor: Theme.of(context).cardColor,
             isThreeLine: true,
             title: Padding(
-              padding: const EdgeInsets.only(top: 10),
+              padding: const EdgeInsets.only(top: 5),
               child: Text(
                 widget.item.productName,
                 style: TextStyle(
@@ -48,25 +82,25 @@ class _EditionCardState extends State<EditionCard> {
               ),
             ),
             trailing: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(
-                  "Price",
-                  style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: Theme.of(context).accentColor),
-                ),
+                // Text(
+                //   "Price",
+                //   style: TextStyle(
+                //       fontSize: 12,
+                //       fontWeight: FontWeight.w600,
+                //       color: Theme.of(context).accentColor),
+                // ),
                 Text(
                   '\$' + widget.item.currentAverage.toString(),
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
                 ),
-                // InkWell(
-                //     child: Icon(
-                //       Icons.star,
-                //       color: SharedColors.yellowColor,
-                //       size: 30,
-                //     ),
-                //     onTap: () {}),
+                if (widget.item.isExistInWatchList)
+                  Icon(
+                    Icons.star,
+                    color: SharedColors.yellowColor,
+                  ),
               ],
             ),
             subtitle: Container(
@@ -102,19 +136,50 @@ class _EditionCardState extends State<EditionCard> {
               },
             ),
           ),
-          // Container(
-          //   padding: EdgeInsets.fromLTRB(5, 5, 5, 5),
-          //   child: IconSlideAction(
-          //     caption: 'Delete',
-          //     color: Theme.of(context)
-          //         .backgroundColor
-          //         .withOpacity(0.3),
-          //     icon: Icons.delete,
-          //     onTap: () => {},
-          //   ),
-          // ),
+          if (!widget.item.isExistInWatchList)
+            Container(
+              padding: EdgeInsets.fromLTRB(5, 5, 0, 5),
+              child: IconSlideAction(
+                caption: 'Add to watch List',
+                color: Theme.of(context).backgroundColor.withOpacity(0.3),
+                icon: Icons.add,
+                onTap: () {
+                  _addToWatchList();
+                },
+              ),
+            )
+          else
+            Container(
+              padding: EdgeInsets.fromLTRB(5, 5, 0, 5),
+              child: IconSlideAction(
+                caption: 'Remove from watch List',
+                color: Theme.of(context).backgroundColor.withOpacity(0.3),
+                icon: Icons.remove,
+                onTap: () {
+                  _removeFromWatchList();
+                },
+              ),
+            )
         ],
       );
+  }
+
+  _addToWatchList() {
+    //final bloc = BlocProvider.of<EditioncardBloc>(context);
+    var event = AddToWatchList(widget.item.referenceId);
+    bloc.add(event);
+    setState(() {
+      widget.item.isExistInWatchList = true;
+    });
+  }
+
+  _removeFromWatchList() {
+    //final bloc = BlocProvider.of<EditioncardBloc>(context);
+    var event = RemoveFromWatchList(widget.item.referenceId);
+    bloc.add(event);
+    setState(() {
+      widget.item.isExistInWatchList = false;
+    });
   }
 
   Widget _buildChip(String label1, String label2, Color color) {
@@ -145,3 +210,5 @@ class _EditionCardState extends State<EditionCard> {
     );
   }
 }
+
+enum editionCardContainer { pricing, watchList, hashTag }

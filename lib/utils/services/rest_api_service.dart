@@ -3,6 +3,7 @@
 
 import 'dart:io';
 import 'package:MobilityIntelMobileApp/constants/api_path.dart';
+import 'package:MobilityIntelMobileApp/models/WatchListForReturn.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
 import 'package:MobilityIntelMobileApp/models/comment.dart';
@@ -333,6 +334,22 @@ class RestApiService {
       result = UserBrief.listFromJson(response.data);
     }
     return result;
+  }
+
+  Future addToWatchList(String editionReferenceId) async {
+    return await _dio.post(ApiPath.watchList_Action
+        .replaceFirst("{referenceId}", editionReferenceId));
+  }
+
+  Future removeFromWatchList(String editionReferenceId) async {
+    return await _dio.delete(ApiPath.watchList_Action
+        .replaceFirst("{referenceId}", editionReferenceId));
+  }
+
+  Future<ResponseResult<WatchListForReturn>> getWatchList() async {
+    final response = await _dio.get(ApiPath.watchList);
+    return _convertToModel<WatchListForReturn>(
+        response, WatchListForReturn.fromMap);
   }
 
   Future<List<EditionDailyForReturn>> getEditionsChart(
