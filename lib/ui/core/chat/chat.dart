@@ -97,10 +97,10 @@ class LoginScreenState extends State<LoginScreen> {
         await prefs.setString('photoUrl', currentUser.photoURL);
       } else {
         // Write data to local
-        await prefs.setString('id', documents[0].data()['id']);
-        await prefs.setString('nickname', documents[0].data()['nickname']);
-        await prefs.setString('photoUrl', documents[0].data()['photoUrl']);
-        await prefs.setString('aboutMe', documents[0].data()['aboutMe']);
+        // await prefs.setString('id', documents[0].data()['id']);
+        ///  await prefs.setString('nickname', documents[0].data()['nickname']);
+        // await prefs.setString('photoUrl', documents[0].data()['photoUrl']);
+        //  await prefs.setString('aboutMe', documents[0].data()['aboutMe']);
       }
       // Fluttertoast.showToast(msg: "Sign in success");
       this.setState(() {
