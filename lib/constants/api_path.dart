@@ -31,4 +31,6 @@ class ApiPath {
   static const String editions_Daily = "/EditionsDaily";
   static const String watchList = "/WatchList";
   static const String userBlock = "/userBlock?referenceId={referenceId}";
+
+  static const String watchList_Action = "/WatchList/{referenceId}";
 }

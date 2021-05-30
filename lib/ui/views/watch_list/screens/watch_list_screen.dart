@@ -47,7 +47,9 @@ class _WatchListScreenState extends State<WatchListScreen> {
               physics: NeverScrollableScrollPhysics(),
               itemCount: editions?.length,
               itemBuilder: (context, index) {
-                return EditionCard(editions[index]);
+                return EditionCard(
+                    item: editions[index],
+                    parent: editionCardContainer.watchList);
               },
             )
           else
@@ -113,7 +115,10 @@ class _WatchListScreenState extends State<WatchListScreen> {
         ),
       ),
       leading: IconButton(
-        icon: Icon(Icons.arrow_back),
+        icon: Icon(
+          Icons.arrow_back,
+          color: Theme.of(context).textSelectionColor,
+        ),
         onPressed: () => Navigator.of(context).pop(),
       ),
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,

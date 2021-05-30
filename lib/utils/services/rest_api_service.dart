@@ -336,6 +336,16 @@ class RestApiService {
     return result;
   }
 
+  Future addToWatchList(String editionReferenceId) async {
+    return await _dio.post(ApiPath.watchList_Action
+        .replaceFirst("{referenceId}", editionReferenceId));
+  }
+
+  Future removeFromWatchList(String editionReferenceId) async {
+    return await _dio.delete(ApiPath.watchList_Action
+        .replaceFirst("{referenceId}", editionReferenceId));
+  }
+
   Future<ResponseResult<WatchListForReturn>> getWatchList() async {
     final response = await _dio.get(ApiPath.watchList);
     return _convertToModel<WatchListForReturn>(
