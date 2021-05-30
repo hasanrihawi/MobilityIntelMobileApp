@@ -52,7 +52,7 @@ dependencies:
   cupertino_icons: ^1.0.0
   timeago:
   cached_network_image: ^3.0.0
-  image_picker: ^0.7.4
+  image_picker: ^0.7.5+3
   path_provider: 
   video_thumbnail: ^0.3.1
   easy_mask: ^1.1.5
