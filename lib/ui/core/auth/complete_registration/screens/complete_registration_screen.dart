@@ -244,6 +244,12 @@ class _CompleteRegistrationScreenState extends State<CompleteRegistrationScreen>
                                           keyboardType: TextInputType.name,
                                           autocorrect: false,
                                           autofocus: false,
+                                          textCapitalization:
+                                              TextCapitalization.words,
+                                          inputFormatters: [
+                                            FilteringTextInputFormatter.allow(
+                                                RegExp(r'[A-Za-z\s]+'))
+                                          ],
                                           decoration: InputDecoration(
                                               border: InputBorder.none,
                                               contentPadding:
