@@ -24,7 +24,10 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         var brandsDailyList = await RestApiService().getBrandsDaily();
         var userTopicsList = await RestApiService().getUserTopics();
-        yield DashboardLoadingFinished(brandsDailyList, userTopicsList);
+        var headerImagesUrls = await Firebaseservice().getHeaderImagesUrls();
+
+        yield DashboardLoadingFinished(
+            brandsDailyList, userTopicsList, headerImagesUrls);
       } on Exception catch (ex) {
         yield Error(ErrorConstants.defaultError);
         return;
