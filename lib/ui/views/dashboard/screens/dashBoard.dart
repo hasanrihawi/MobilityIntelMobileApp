@@ -192,7 +192,7 @@ Widget marketRationWidget(BuildContext context, DashboardState state) {
           child: Align(
               alignment: Alignment.center,
               child: Text(
-                "ops, no data to display currently!",
+                "Oops, no data to display currently!",
                 style: TextStyle(fontSize: 18),
               )),
         ),

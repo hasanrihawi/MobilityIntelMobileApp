@@ -347,7 +347,7 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
                       SizedBox(
                         height: 20.0,
                       ),
-                      Text("Establish Year"),
+                      Text("Year Established"),
                       TextFormField(
                         controller: yearEstablishController,
                         autovalidateMode: AutovalidateMode.always,
@@ -366,7 +366,7 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
                       SizedBox(
                         height: 20.0,
                       ),
-                      Text("EIN/Vat Number"),
+                      Text("EIN/VAT Number"),
                       TextFormField(
                         controller: einOrVatNumberController,
                         decoration: InputDecoration(
