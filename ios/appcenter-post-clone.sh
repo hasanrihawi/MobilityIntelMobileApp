@@ -7,7 +7,7 @@ set -e
 set -x
 
 sudo gem uninstall cocoapods
-sudo gem install cocoapods --pre
+sudo gem install -n /usr/local/bin cocoapods
 pod setup
 
 cd ..
