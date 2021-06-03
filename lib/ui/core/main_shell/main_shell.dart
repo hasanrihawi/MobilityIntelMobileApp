@@ -95,10 +95,10 @@ class BottomNavBarState extends State<MainShell> {
          return FullScreenImage();
 
         // return MainChats();
-        return Homescreen(
-          chatmodels: chatmodels,
-          sourchat: sourceChat,
-        );
+       // //return Homescreen(
+       //   chatmodels: chatmodels,
+      //    sourchat: sourceChat,
+      //  );
 
         //return new news();
         break;
