@@ -1,5 +1,4 @@
 import 'package:MobilityIntelMobileApp/constants/ReportPostType.dart';
-import 'package:MobilityIntelMobileApp/ui/core/account_info/bloc/account_info_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/flatRoundedButton.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
 import 'package:flutter/material.dart';
@@ -8,12 +7,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class ReportPostBottomSheet extends StatefulWidget {
   final String postId;
   ReportPostBottomSheet({Key key, @required this.postId}) : super(key: key);
-  // List<ReportPostType> reportPostType;
   @override
   ReportPostBottomState createState() => ReportPostBottomState();
 }
 
-// const ReportPostBottomSheet({Key key, this.postId}) : super(key: key);
 class ReportPostBottomState extends State<ReportPostBottomSheet> {
   ReportPostType selectedUser;
   int selectedRadio;

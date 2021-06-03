@@ -37,7 +37,8 @@ class PricingBloc extends Bloc<PricingEvent, PricingState> {
             take: event.take,
             brandNames: event.selectedBrands,
             categoryNames: event.selectedCategories,
-            editionName: event.keyword));
+            editionName: event.keyword,
+            attributeCriteria: event.attributeCriteria));
         yield LoadMoreDataFinished(editions);
       } on Exception catch (ex) {
         yield Error(ErrorConstants.defaultError);
@@ -52,7 +53,8 @@ class PricingBloc extends Bloc<PricingEvent, PricingState> {
             take: event.take,
             brandNames: event.selectedBrands,
             categoryNames: event.selectedCategories,
-            editionName: event.keyword));
+            editionName: event.keyword,
+            attributeCriteria: event.attributeCriteria));
         yield FilterDataFinished(editions);
       } on Exception catch (ex) {
         yield Error(ErrorConstants.defaultError);

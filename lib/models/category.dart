@@ -30,18 +30,36 @@ class Category {
 
 class Attribute {
   final String name;
-  final List<String> values;
+  final List<AttributeValue> values;
+  List<String> selectedValues = <String>[];
   final bool isEditionAttribute;
+  bool isSelected = false;
+  String currentName;
 
-  Attribute({this.values, this.isEditionAttribute, this.name});
+  Attribute(
+      {this.values, this.isEditionAttribute, this.name, this.currentName});
 
   static fromMap(Map<String, dynamic> map) => Attribute(
-      isEditionAttribute: map['isEditionAttribute'] as bool,
-      values: new List<String>.from(map['values']),
-      name: map['name']);
+        isEditionAttribute: map['isEditionAttribute'] as bool,
+        values: List<String>.from(map['values'])
+            .map((e) => AttributeValue(value: e))
+            .toList(),
+        name: map['name'],
+        currentName: map['name'],
+      );
+
+  void setIsSelected(bool isSelected) {
+    this.isSelected = isSelected;
+  }
 
   @override
   String toString() {
     return this.name;
   }
+}
+
+class AttributeValue {
+  final String value;
+  bool isSelected = false;
+  AttributeValue({this.value});
 }

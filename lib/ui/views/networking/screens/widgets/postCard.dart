@@ -190,8 +190,8 @@ class _PostCardState extends State<PostCard> {
                     child: GestureDetector(
                         child: Hero(
                           tag: widget.item.referenceId,
-                          child: Image.network(
-                            widget.item.attachments == null ||
+                          child: CachedNetworkImage(
+                            imageUrl: widget.item.attachments == null ||
                                     widget.item.attachments.length == 0
                                 ? ""
                                 : widget.item.attachments[0].thumbUrl,

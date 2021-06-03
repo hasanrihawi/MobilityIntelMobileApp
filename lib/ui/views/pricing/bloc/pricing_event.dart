@@ -20,8 +20,10 @@ class LoadMoreDataEvent extends PricingEvent {
   final List<String> selectedBrands;
   final List<String> selectedCategories;
   final String keyword;
+  final List<AttributeCriteria> attributeCriteria;
+
   LoadMoreDataEvent(this.skip, this.take, this.selectedBrands,
-      this.selectedCategories, this.keyword);
+      this.selectedCategories, this.keyword, this.attributeCriteria);
 }
 
 class FilterDataEvent extends PricingEvent {
@@ -30,6 +32,8 @@ class FilterDataEvent extends PricingEvent {
   final List<String> selectedBrands;
   final List<String> selectedCategories;
   final String keyword;
+  final List<AttributeCriteria> attributeCriteria;
+
   FilterDataEvent(this.skip, this.take, this.selectedBrands,
-      this.selectedCategories, this.keyword);
+      this.selectedCategories, this.keyword, this.attributeCriteria);
 }

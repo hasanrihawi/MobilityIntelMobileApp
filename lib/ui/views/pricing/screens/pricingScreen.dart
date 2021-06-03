@@ -6,6 +6,7 @@ import 'package:MobilityIntelMobileApp/models/response_result.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/editionCard/editionCard.dart';
 import 'package:MobilityIntelMobileApp/ui/views/pricing/bloc/pricing_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/views/pricing/screens/widgets/filterByAttributesWidget.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/searchBar/search_bar.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -33,7 +34,10 @@ class PricingScreenState extends State<PricingScreen> {
   SearchBar searchBar;
   String searchKeyword;
   List<String> selectedBrands;
-  List<String> selectedCategories;
+  List<String> selectedCategoryNames;
+  List<Attribute> currentCategoriesAttributes = <Attribute>[];
+
+  List<AttributeCriteria> attributeCriteria;
 
   Future loadMore() async {
     if (skip >= totalItems) return;
@@ -43,15 +47,17 @@ class PricingScreenState extends State<PricingScreen> {
     skip += 20;
 
     // widget.take += 20;
-    pricingBloc.add(LoadMoreDataEvent(
-        skip, take, selectedBrands, selectedCategories, searchKeyword));
+    pricingBloc.add(LoadMoreDataEvent(skip, take, selectedBrands,
+        selectedCategoryNames, searchKeyword, attributeCriteria));
   }
 
   Future<void> pullRefresh() async {
     skip = 0;
     take = 20;
     selectedBrands = <String>[];
-    selectedCategories = <String>[];
+    selectedCategoryNames = <String>[];
+    currentCategoriesAttributes = <Attribute>[];
+    attributeCriteria = null;
     pricingBloc.add(LoadScreenDataEvent(skip, take, searchKeyword));
   }
 
@@ -65,12 +71,18 @@ class PricingScreenState extends State<PricingScreen> {
         .where((element) => element.isSelected == true)
         .map((e) => e.name)
         .toList();
-    selectedCategories = categories.result
+    selectedCategoryNames = categories.result
         .where((element) => element.isSelected == true)
         .map((e) => e.name)
         .toList();
-    pricingBloc.add(FilterDataEvent(
-        skip, take, selectedBrands, selectedCategories, searchKeyword));
+
+    attributeCriteria = currentCategoriesAttributes
+        .where((element) => element.isSelected == true)
+        .map((e) => AttributeCriteria(
+            attributeKey: e.name, attributeValues: e.selectedValues))
+        .toList();
+    pricingBloc.add(FilterDataEvent(skip, take, selectedBrands,
+        selectedCategoryNames, searchKeyword, attributeCriteria));
   }
 
   @override
@@ -156,7 +168,7 @@ class PricingScreenState extends State<PricingScreen> {
                         child: Align(
                             alignment: Alignment.center,
                             child: Text(
-                              "ops, no data to display currently!",
+                              "Oops, no data to display currently!",
                               style: TextStyle(fontSize: 18),
                             )),
                       ),
@@ -248,7 +260,17 @@ class PricingScreenState extends State<PricingScreen> {
                     scrollDirection: Axis.horizontal,
                     itemCount: 6,
                     itemBuilder: (context, index) => Container(),
-                  ))
+                  )),
+            if (currentCategoriesAttributes.length > 0)
+              ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: 30),
+                child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: currentCategoriesAttributes.length,
+                    itemBuilder: (context, index) => _buildAttributeChip(
+                        currentCategoriesAttributes[index],
+                        SharedColors.textLightBlueColor.withOpacity(0.3))),
+              )
           ],
         ),
       ],
@@ -275,11 +297,57 @@ class PricingScreenState extends State<PricingScreen> {
           setState(() {
             obj.setIsSelected(value);
           });
+          if (obj is Category) {
+            currentCategoriesAttributes = categories.result
+                .where((element) => element.isSelected == true)
+                .expand((e) => e.attributes)
+                .toList();
+          }
           filterEditions();
         },
         materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
         elevation: 2.0,
         shadowColor: Colors.grey[60],
+      ),
+    );
+  }
+
+  Widget _buildAttributeChip(Attribute attribute, Color color) {
+    return Padding(
+      padding: EdgeInsets.only(left: 5),
+      child: InputChip(
+        labelPadding: EdgeInsets.all(0),
+        padding: EdgeInsets.only(left: 10, right: 10),
+        visualDensity: VisualDensity(horizontal: 0.0, vertical: -4),
+        selectedColor: Theme.of(context).accentColor.withOpacity(0.7),
+        selected: attribute.isSelected,
+        label: Text(
+          attribute.currentName,
+          style: TextStyle(
+            color: Theme.of(context).textSelectionColor,
+            fontSize: 12,
+          ),
+        ),
+        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        elevation: 2.0,
+        shadowColor: Colors.grey[60],
+        onPressed: () {
+          showModalBottomSheet(
+              context: context,
+              enableDrag: false,
+              builder: (context) {
+                return FilterByAttributesWidget(
+                  attribute: attribute,
+                );
+              }).then((value) => applyFiltering(value, attribute));
+        },
+        // onDeleted: attribute.isSelected == true
+        //     ? () {
+        //         setState(() {
+        //           attribute.isSelected = false;
+        //         });
+        //       }
+        //     : null,
       ),
     );
   }
@@ -348,6 +416,37 @@ class PricingScreenState extends State<PricingScreen> {
       elevation: 0,
       actions: [searchBar.getSearchAction(context)],
     );
+  }
+
+  applyFiltering(value, Attribute attribute) {
+    if (value.toString() == "Filter") {
+      attribute.selectedValues = attribute.values
+          .where((element) => element.isSelected == true)
+          .map((e) => e.value)
+          .toList();
+      if (attribute.selectedValues.length > 0) {
+        setState(() {
+          attribute.currentName =
+              "${attribute.name} : ${attribute.selectedValues.length}";
+          attribute.isSelected = true;
+        });
+      } else {
+        setState(() {
+          attribute.isSelected = false;
+          attribute.currentName = attribute.name;
+        });
+      }
+      filterEditions();
+    } else if (value.toString() == "Clear") {
+      if (attribute.selectedValues.length > 0) {
+        attribute.selectedValues = <String>[];
+        filterEditions();
+      }
+      setState(() {
+        attribute.isSelected = false;
+        attribute.currentName = attribute.name;
+      });
+    }
   }
 }
 

@@ -102,6 +102,9 @@ var imagePreviewHandler = Handler(
       post.attachments == null || post.attachments.length == 0
           ? ""
           : post.attachments[0].url,
+      post.attachments == null || post.attachments.length == 0
+          ? ""
+          : post.attachments[0].thumbUrl,
     );
   },
 );
