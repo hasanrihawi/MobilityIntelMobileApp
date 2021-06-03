@@ -47,14 +47,14 @@ Widget _HomepageWords(BuildContext context) {
                 ),
               ),
               Text(
-                "This page is",
+                "In Application Chat",
                 style: TextStyle(
-                    fontSize: 24,
+                    fontSize: 22,
                     fontWeight: FontWeight.bold,
                     color: Colors.white),
               ),
               Text(
-                "Under Construction",
+                "Coming Soon",
                 style: TextStyle(
                     fontSize: 30,
                     fontWeight: FontWeight.bold,
