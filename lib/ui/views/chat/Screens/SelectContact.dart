@@ -1,7 +1,9 @@
 import 'package:MobilityIntelMobileApp/ui/views/chat/CustomUI/ButtonCard.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/CustomUI/ContactCard.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Model/ChatModel.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/bloc/chatUsers_bloc/chatUsers_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SelectContact extends StatefulWidget {
   SelectContact({Key key}) : super(key: key);
@@ -11,22 +13,43 @@ class SelectContact extends StatefulWidget {
 }
 
 class _SelectContactState extends State<SelectContact> {
+  bool loading = true;
+  List<ChatModel> contacts = [ChatModel()];
+  ChatUsersBloc bloc;
+
+  @override
+  void initState() {
+    super.initState();
+    var event = GetChatUsers();
+    bloc = ChatUsersBloc();
+    bloc.add(event);
+  }
+
   @override
   Widget build(BuildContext context) {
-    List<ChatModel> contacts = [
-      ChatModel(name: "Dev Stack", status: "A full stack developer"),
-      ChatModel(name: "Balram", status: "Flutter Developer..........."),
-      ChatModel(name: "Saket", status: "Web developer..."),
-      ChatModel(name: "Bhanu Dev", status: "App developer...."),
-      ChatModel(name: "Collins", status: "Raect developer.."),
-      ChatModel(name: "Kishor", status: "Full Stack Web"),
-      ChatModel(name: "Testing1", status: "Example work"),
-      ChatModel(name: "Testing2", status: "Sharing is caring"),
-      ChatModel(name: "Divyanshu", status: "....."),
-      ChatModel(name: "Helper", status: "Love you Mom Dad"),
-      ChatModel(name: "Tester", status: "I find the bugs"),
-    ];
+    return BlocProvider<ChatUsersBloc>(
+        create: (context) => bloc,
+        child: BlocConsumer<ChatUsersBloc, ChatUsersState>(
+            listener: (context, state) {
+              loading = false;
+              if (state is GettingChatUsers) {
+                loading = true;
+              }
+              if (state is ChatUsersArrived) {
+                loading = false;
+                contacts = state.users
+                    .map((e) => ChatModel(
+                        id: e.referenceId.toString(),
+                        name: e.fullName,
+                        icon: e.imageUrl,
+                        businessName: e.businessName))
+                    .toList();
+              }
+            },
+            builder: (context, state) => _buildPage(context, state)));
+  }
 
+  _buildPage(BuildContext context, ChatUsersState state) {
     return Scaffold(
         appBar: AppBar(
           title: Column(
@@ -40,72 +63,55 @@ class _SelectContactState extends State<SelectContact> {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              Text(
-                "256 contacts",
-                style: TextStyle(
-                  fontSize: 13,
-                ),
-              )
+              // Text(
+              //   "256 contacts",
+              //   style: TextStyle(
+              //     fontSize: 13,
+              //   ),
+              // )
             ],
           ),
           actions: [
-            IconButton(
-                icon: Icon(
-                  Icons.search,
-                  size: 26,
-                ),
-                onPressed: () {}),
-            PopupMenuButton<String>(
-              padding: EdgeInsets.all(0),
-              onSelected: (value) {
-                print(value);
-              },
-              itemBuilder: (BuildContext contesxt) {
-                return [
-                  PopupMenuItem(
-                    child: Text("Invite a friend"),
-                    value: "Invite a friend",
-                  ),
-                  PopupMenuItem(
-                    child: Text("Contacts"),
-                    value: "Contacts",
-                  ),
-                  PopupMenuItem(
-                    child: Text("Refresh"),
-                    value: "Refresh",
-                  ),
-                  PopupMenuItem(
-                    child: Text("Help"),
-                    value: "Help",
-                  ),
-                ];
-              },
-            ),
+            // IconButton(
+            //     icon: Icon(
+            //       Icons.search,
+            //       size: 26,
+            //     ),
+            //     onPressed: () {}),
           ],
         ),
-        body: ListView.builder(
-            itemCount: contacts.length + 2,
-            itemBuilder: (context, index) {
-              if (index == 0) {
-                return InkWell(
-                  onTap: () {
-                    // Navigator.push(context,
-                    //     MaterialPageRoute(builder: (builder) => CreateGroup()));
-                  },
-                  child: ButtonCard(
-                    icon: Icons.group,
-                    name: "New group",
-                  ),
-                );
-              } else if (index == 1) {
-                return ButtonCard(
-                  icon: Icons.person_add,
-                  name: "New contact",
-                );
-              }
-              return ContactCard(
-                contact: contacts[index - 2],
+        body: buildContactCards(state));
+  }
+
+  Widget buildContactCards(ChatUsersState state) {
+    if (state is GettingChatUsers)
+      return Center(
+        child: CircularProgressIndicator(),
+      );
+    if (state is ChatUsersArrived)
+      return ListView.builder(
+          itemCount: contacts.length + 2,
+          itemBuilder: (context, index) {
+            if (index == 0) {
+              return InkWell(
+                onTap: () {
+                  // Navigator.push(context,
+                  //     MaterialPageRoute(builder: (builder) => CreateGroup()));
+                },
+                child: ButtonCard(
+                  icon: Icons.group,
+                  name: "New group",
+                ),
               );
-            }));
+            } else if (index == 1) {
+              return ButtonCard(
+                icon: Icons.person_add,
+                name: "New contact",
+              );
+            }
+            return ContactCard(
+              contact: contacts[index - 2],
+            );
+          });
   }
 }

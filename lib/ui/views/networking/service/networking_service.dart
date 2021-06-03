@@ -34,6 +34,17 @@ class NetworkingService {
     // return UsersForMention.listFromJson(response.data);
   }
 
+  Future<List<UserBrief>> getUserFollowers() async {
+    var url = ApiPath.usersAsMention;
+    final response = await _dio.get(url);
+
+    List<UserBrief> result = [];
+    if (response.statusCode == HttpStatus.ok) {
+      result = UserBrief.listFromJson(response.data);
+    }
+    return result;
+  }
+
   Future<List<String>> getHashtagNames(String name) async {
     final response =
         await _dio.get(ApiPath.productsAsHashtag + '?tagName=$name');

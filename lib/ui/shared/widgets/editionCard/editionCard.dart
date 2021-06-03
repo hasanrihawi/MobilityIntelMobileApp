@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
@@ -20,14 +22,36 @@ class EditionCard extends StatefulWidget {
 }
 
 class _EditionCardState extends State<EditionCard> {
+  SlidableController slidableController;
+
   bool loading = false;
   bool isDeleted = false;
   bool isDeleting = false;
   EditioncardBloc bloc;
   @override
   void initState() {
+    slidableController = SlidableController(
+      onSlideAnimationChanged: handleSlideAnimationChanged,
+      onSlideIsOpenChanged: handleSlideIsOpenChanged,
+    );
     bloc = EditioncardBloc();
+
     super.initState();
+  }
+
+  Animation<double> _rotationAnimation;
+  Color _fabColor = Colors.blue;
+
+  void handleSlideAnimationChanged(Animation<double> slideAnimation) {
+    setState(() {
+      _rotationAnimation = slideAnimation;
+    });
+  }
+
+  void handleSlideIsOpenChanged(bool isOpen) {
+    setState(() {
+      _fabColor = isOpen ? Colors.green : Colors.blue;
+    });
   }
 
   @override
@@ -52,6 +76,12 @@ class _EditionCardState extends State<EditionCard> {
         padding: const EdgeInsets.all(8.0),
         child: Row(
           children: [
+            IconButton(
+              icon: Icon(Icons.more_vert),
+              iconSize: 20.0,
+              onPressed: () => Slidable.of(context)
+                  .open(actionType: SlideActionType.secondary),
+            ),
             Text("This product has been removed. "),
             GestureDetector(
                 child: Text("Undo", style: TextStyle(color: Colors.blue)),
@@ -63,6 +93,7 @@ class _EditionCardState extends State<EditionCard> {
       ));
     } else
       return Slidable(
+        controller: slidableController,
         actionPane: SlidableDrawerActionPane(),
         actionExtentRatio: 0.25,
         child: Card(

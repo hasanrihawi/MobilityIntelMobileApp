@@ -1,9 +1,6 @@
-import 'package:MobilityIntelMobileApp/ui/core/chat/register.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Model/ChatModel.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Pages/ChatPage.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';
 // import 'package:pubnub/pubnub.dart';
 
 class Homescreen extends StatefulWidget {
@@ -46,44 +43,14 @@ class _HomescreenState extends State<Homescreen>
         ),
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         actions: [
-          IconButton(
-            icon: Icon(Icons.search),
-            onPressed: () async {
-              // var rr = await ChatRegistration.pubnub
-              //     .publish('test', {'message': 'My message!'});
-            },
-            color: Theme.of(context).textSelectionColor,
-          ),
-          PopupMenuButton<String>(
-            icon: Icon(Icons.menu, color: Theme.of(context).textSelectionColor),
-            onSelected: (value) {
-              print(value);
-            },
-            itemBuilder: (BuildContext contesxt) {
-              return [
-                PopupMenuItem(
-                  child: Text("New group"),
-                  value: "New group",
-                ),
-                PopupMenuItem(
-                  child: Text("New broadcast"),
-                  value: "New broadcast",
-                ),
-                PopupMenuItem(
-                  child: Text("Whatsapp Web"),
-                  value: "Whatsapp Web",
-                ),
-                PopupMenuItem(
-                  child: Text("Starred messages"),
-                  value: "Starred messages",
-                ),
-                PopupMenuItem(
-                  child: Text("Settings"),
-                  value: "Settings",
-                ),
-              ];
-            },
-          )
+          // IconButton(
+          //   icon: Icon(Icons.search),
+          //   onPressed: () async {
+          //     // var rr = await ChatRegistration.pubnub
+          //     //     .publish('test', {'message': 'My message!'});
+          //   },
+          //   color: Theme.of(context).textSelectionColor,
+          // ),
         ],
         bottom: TabBar(
           controller: _controller,

@@ -34,7 +34,7 @@ class BottomNavBarState extends State<MainShell> {
       currentMessage: "Hi Everyone",
       time: "4:00",
       icon: "person.svg",
-      id: 1,
+      id: "1",
     ),
     ChatModel(
       name: "Kishor",
@@ -42,7 +42,7 @@ class BottomNavBarState extends State<MainShell> {
       currentMessage: "Hi Kishor",
       time: "13:00",
       icon: "person.svg",
-      id: 2,
+      id: "2",
     ),
 
     ChatModel(
@@ -51,7 +51,7 @@ class BottomNavBarState extends State<MainShell> {
       currentMessage: "Hi Dev Stack",
       time: "8:00",
       icon: "person.svg",
-      id: 3,
+      id: "3",
     ),
 
     ChatModel(
@@ -60,7 +60,7 @@ class BottomNavBarState extends State<MainShell> {
       currentMessage: "Hi Dev Stack",
       time: "2:00",
       icon: "person.svg",
-      id: 4,
+      id: "4",
     ),
 
     // ChatModel(

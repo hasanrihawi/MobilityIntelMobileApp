@@ -8,7 +8,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 class AuthService {
   final FlutterAppAuth appAuth = FlutterAppAuth();
   Future<SharedPreferences> _prefs = SharedPreferences.getInstance();
-
   Map<String, dynamic> parseToken(String token) {
     final parts = token.split(r'.');
     assert(parts.length == 3);

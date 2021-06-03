@@ -20,7 +20,7 @@ class RestApiService {
   RestApiService() {
     _dio.options.baseUrl = ApiPath.base_Url;
     //_dio.options.connectTimeout = 5000; //5s
-    _dio.options.receiveTimeout = 3000;
+    _dio.options.receiveTimeout = 30000;
     _dio.interceptors.add(AppInterceptors());
   }
 
