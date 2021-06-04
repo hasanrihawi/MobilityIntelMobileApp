@@ -1,22 +1,20 @@
 class ChatMessage {
-  String _conversationId;
-  final String receiverid;
-  final String senderMessage;
-  final String receiverMessage;
+  final String id;
+  final String message;
+  final DateTime timestamp;
+  final String fromId;
 
   ChatMessage({
-    this.receiverid,
-    this.senderMessage,
-    this.receiverMessage,
+    this.id,
+    this.message,
+    this.timestamp,
+    this.fromId,
   });
-  setConversationId(String conversationIdl) {
-    _conversationId = conversationIdl;
-  }
 
   Map<String, dynamic> toJson() => {
-        'conversationId': _conversationId,
-        'receiverid': receiverid,
-        'senderMessage': senderMessage,
-        'receiverMessage': receiverMessage,
+        'id': id,
+        'message': message,
+        'timestamp': timestamp.toString(),
+        'fromId': fromId,
       };
 }

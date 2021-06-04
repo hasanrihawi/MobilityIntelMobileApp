@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:MobilityIntelMobileApp/constants/api_path.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
-import 'package:MobilityIntelMobileApp/models/chatMessage.dart';
+import 'package:MobilityIntelMobileApp/models/chatMessageRequest.dart';
 import 'package:MobilityIntelMobileApp/models/postReportRequest.dart';
 import 'package:MobilityIntelMobileApp/models/userBrief.dart';
 import 'package:MobilityIntelMobileApp/models/userTopics.dart';
@@ -39,7 +39,7 @@ class ChatService {
     return result;
   }
 
-  Future<dynamic> sendMessage(ChatMessage message) async {
+  Future<dynamic> sendMessage(ChatMessageRequest message) async {
     final SharedPreferences prefs = await _prefs;
     message.setConversationId(prefs.getString("conversationId"));
     return await _dio.post(ApiPath.conversationId, data: message.toJson());

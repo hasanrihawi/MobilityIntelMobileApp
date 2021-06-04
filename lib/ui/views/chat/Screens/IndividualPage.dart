@@ -1,12 +1,17 @@
 // import 'package:camera/camera.dart';
 // import 'package:chatapp/CustomUI/CameraUI.dart';
+import 'dart:ffi';
+
 import 'package:MobilityIntelMobileApp/models/chatMessage.dart';
+import 'package:MobilityIntelMobileApp/models/chatMessageRequest.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/CustomUI/OwnMessgaeCrad.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/CustomUI/ReplyCard.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Model/ChatModel.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Model/MessageModel.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/bloc/chat_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/service/chatService.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/service/firebaseInstance.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/service/localChatService.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
@@ -26,14 +31,24 @@ class _IndividualPageState extends State<IndividualPage> {
   // IO.Socket socket;
   bool sendButton = false;
   List<MessageModel> messages = [];
-
   TextEditingController _controller = TextEditingController();
+  FirebaseInstance fb;
+  List<ChatMessage> messagesToShow = [];
+  @override
+  void dispose() {
+    _controller.dispose();
+    fb.dispose();
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
     var event = GetConversationId();
     bloc = ChatBloc();
     bloc.add(event);
+    fb = new FirebaseInstance(widget.sourchat.id);
+    fb.run();
     focusNode.addListener(() {
       if (focusNode.hasFocus) {
         setState(() {
@@ -46,11 +61,11 @@ class _IndividualPageState extends State<IndividualPage> {
   Future<void> sendMessage(String message) async {
     if (message == null || message.trim() == "" || message == "") return;
 
-    var messageModel =
-        MessageModel(type: "Self", message: message, time: DateTime.now());
-    messages.add(messageModel);
+    // var messageModel =
+    // MessageModel(type: "Self", message: message, time: DateTime.now());
+    // messages.add(messageModel);
     var service = new ChatService();
-    var messageToSend = new ChatMessage(
+    var messageToSend = new ChatMessageRequest(
         receiverid: widget.sourchat.id,
         receiverMessage: message,
         senderMessage: message);
@@ -77,9 +92,11 @@ class _IndividualPageState extends State<IndividualPage> {
   }
 
   _buildPage(BuildContext context, ChatState state) {
+    var localChatService = new LocalChatService();
+
     if (state is StartConversation)
       return StreamBuilder(
-          stream: null,
+          stream: LocalChatService.stream,
           //  FirebaseFirestore.instance
           //     .collection(conversationId)
           //     .doc(widget.sourchat.id)
@@ -87,22 +104,37 @@ class _IndividualPageState extends State<IndividualPage> {
           //     .orderBy('SenderDate', descending: true)
           //     .snapshots(),
           builder: (context, snapshot) {
-            if (!snapshot.hasData) {
-              return Center(
-                child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xfff5a623)),
-                ),
-              );
-            } else {
+            // if (!snapshot.hasData) {
+            //   return Center(
+            //     child: CircularProgressIndicator(
+            //       valueColor: AlwaysStoppedAnimation<Color>(Color(0xfff5a623)),
+            //     ),
+            //   );
+            // } else
+            {
               messages = [];
-              for (var i = 0; i < snapshot.data.docs.length; i++) {
-                var item = snapshot.data.docs[i] as DocumentSnapshot;
+              messagesToShow = LocalChatService.messageList
+                  .where((element) => element.fromId == widget.sourchat.id)
+                  .toList();
+              // for (var i = 0; i < snapshot.data.docs.length; i++) {
+              //   var item = snapshot.data.docs[i] as DocumentSnapshot;
+
+              //   MessageModel messageModel = MessageModel(
+              //       type: item.get("Source"),
+              //       message: item.get("Message"),
+              //       time: DateTime.parse(
+              //           item.get("SenderDate").toDate().toString()));
+              //   messages.add(messageModel);
+              // }
+
+              for (var i = 0; i < messagesToShow.length; i++) {
+                var item = messagesToShow[i];
 
                 MessageModel messageModel = MessageModel(
-                    type: item.get("Source"),
-                    message: item.get("Message"),
-                    time: DateTime.parse(
-                        item.get("SenderDate").toDate().toString()));
+                    type: item.fromId,
+                    message: item.message,
+                    time: DateTime.parse(item.timestamp.toString()));
+
                 messages.add(messageModel);
               }
               return Stack(
@@ -274,6 +306,13 @@ class _IndividualPageState extends State<IndividualPage> {
                                               color: Colors.white,
                                             ),
                                             onPressed: () async {
+                                              localChatService.sendMessage(
+                                                  new ChatMessage(
+                                                      id: _controller.text,
+                                                      message: _controller.text,
+                                                      timestamp: DateTime.now(),
+                                                      fromId:
+                                                          widget.sourchat.id));
                                               await sendMessage(
                                                   _controller.text);
                                               _controller.clear();

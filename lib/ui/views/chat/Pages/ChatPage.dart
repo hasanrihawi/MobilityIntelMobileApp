@@ -34,9 +34,7 @@ class _ChatPageState extends State<ChatPage> {
   void initState() {
     var event = GetConversationId();
     bloc = ChatBloc();
-    bloc2 = new FirebaseBloc();
-    var event2 = StartStreaming();
-    bloc2.add(event2);
+
     bloc.add(event);
     super.initState();
     // listScrollController.addListener(scrollListener);
@@ -131,13 +129,12 @@ class _ChatPageState extends State<ChatPage> {
                         // setState(() {
                         //   stream = null;
                         // });
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (contex) => IndividualPage(
-                                      sourchat: new ChatModel(
-                                          id: doc.id, name: "gg", icon: ""),
-                                    )));
+                        // Navigator.push(
+                        //     context,
+                        //     MaterialPageRoute(
+                        //         builder: (contex) => IndividualPage(
+                        //               sourchat: new ChatModel(id: doc.id),
+                        //             )));
                       },
                       child: CustomCard(
                         chatModel: doc,

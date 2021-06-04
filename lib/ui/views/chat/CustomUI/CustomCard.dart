@@ -73,8 +73,6 @@ class _CustomCardState extends State<CustomCard> {
       );
     }
     if (state is UserInfoArrived) {
-      print(state.users.user.fullName);
-
       sourchat = new ChatModel(
           id: state.users.user.referenceId,
           name: state.users.user.fullName,
@@ -82,6 +80,14 @@ class _CustomCardState extends State<CustomCard> {
           businessName: state.users.user.businessName ?? "");
 
       return InkWell(
+        onTap: () {
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (contex) => IndividualPage(
+                        sourchat: sourchat,
+                      )));
+        },
         child: Column(
           children: [
             ListTile(
