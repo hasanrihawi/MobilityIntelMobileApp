@@ -3,6 +3,7 @@ import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/models/editionForReturn.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_bloc/post_bloc.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,10 +25,28 @@ class _EditionCardState extends State<EditionCard> {
   bool isDeleted = false;
   bool isDeleting = false;
   EditioncardBloc bloc;
+  Animation<double> _rotationAnimation;
+
+  SlidableController slidableController;
+  void handleSlideAnimationChanged(Animation<double> slideAnimation) {
+    var slid = Slidable.of(context);
+
+    setState(() {
+      _rotationAnimation = slideAnimation;
+    });
+  }
+
+  handleSlideIsOpenChanged(bool isOpen) {}
+
   @override
   void initState() {
     bloc = EditioncardBloc();
     super.initState();
+
+    slidableController = SlidableController(
+      onSlideAnimationChanged: handleSlideAnimationChanged,
+      onSlideIsOpenChanged: handleSlideIsOpenChanged,
+    );
   }
 
   @override
@@ -64,63 +83,9 @@ class _EditionCardState extends State<EditionCard> {
     } else
       return Slidable(
         actionPane: SlidableDrawerActionPane(),
+        controller: slidableController,
         actionExtentRatio: 0.25,
-        child: Card(
-          elevation: 5,
-          margin: EdgeInsets.fromLTRB(5, 5, 5, 5),
-          child: ListTile(
-            tileColor: Theme.of(context).cardColor,
-            isThreeLine: true,
-            title: Padding(
-              padding: const EdgeInsets.only(top: 5),
-              child: Text(
-                widget.item.productName,
-                style: TextStyle(
-                    color: Theme.of(context).textSelectionColor,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 20),
-              ),
-            ),
-            trailing: Column(
-              mainAxisAlignment: MainAxisAlignment.end,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                // Text(
-                //   "Price",
-                //   style: TextStyle(
-                //       fontSize: 12,
-                //       fontWeight: FontWeight.w600,
-                //       color: Theme.of(context).accentColor),
-                // ),
-                Text(
-                  '\$' + widget.item.currentAverage.toString(),
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
-                ),
-                if (widget.item.isExistInWatchList)
-                  Icon(
-                    Icons.star,
-                    color: SharedColors.yellowColor,
-                  ),
-              ],
-            ),
-            subtitle: Container(
-              padding: EdgeInsets.fromLTRB(0, 10, 0, 15),
-              child: Wrap(
-                spacing: 5,
-                runAlignment: WrapAlignment.start,
-                runSpacing: 5,
-                crossAxisAlignment: WrapCrossAlignment.start,
-                children: List<Widget>.generate(widget.item.attributes.length,
-                    (int index) {
-                  return _buildChip(
-                      widget.item.attributes[index].attributeName,
-                      widget.item.attributes[index].attributeValue,
-                      Theme.of(context).accentColor.withOpacity(0.3));
-                }),
-              ),
-            ),
-          ),
-        ),
+        child: NewCard(item: widget.item),
         secondaryActions: <Widget>[
           Container(
             padding: EdgeInsets.fromLTRB(5, 5, 0, 5),
@@ -129,6 +94,7 @@ class _EditionCardState extends State<EditionCard> {
               color: Theme.of(context).backgroundColor.withOpacity(0.3),
               icon: Icons.info,
               onTap: () {
+                var slid = Slidable.of(context);
                 Application.router.navigateTo(
                     context,
                     Routes.productDetails
@@ -180,6 +146,90 @@ class _EditionCardState extends State<EditionCard> {
     setState(() {
       widget.item.isExistInWatchList = false;
     });
+  }
+}
+
+class NewCard extends StatefulWidget {
+  final EditionForReturn item;
+
+  const NewCard({Key key, this.item}) : super(key: key);
+  @override
+  _NewCardState createState() => _NewCardState();
+}
+
+class _NewCardState extends State<NewCard> {
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // var slid = Slidable.of(context);
+    // slid.open();
+    // Future.delayed(Duration(seconds: 4), () {
+    //   setState(() {});
+    // });
+    return Card(
+      elevation: 5,
+      margin: EdgeInsets.fromLTRB(5, 5, 5, 5),
+      child: ListTile(
+        onTap: () {
+          var slid = Slidable.of(context);
+          slid.open(actionType: SlideActionType.secondary);
+        },
+        tileColor: Theme.of(context).cardColor,
+        isThreeLine: true,
+        title: Padding(
+          padding: const EdgeInsets.only(top: 5),
+          child: Text(
+            widget.item.productName,
+            style: TextStyle(
+                color: Theme.of(context).textSelectionColor,
+                fontWeight: FontWeight.w600,
+                fontSize: 20),
+          ),
+        ),
+        trailing: Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            // Text(
+            //   "Price",
+            //   style: TextStyle(
+            //       fontSize: 12,
+            //       fontWeight: FontWeight.w600,
+            //       color: Theme.of(context).accentColor),
+            // ),
+            Text(
+              '\$' + widget.item.currentAverage.toString(),
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
+            ),
+            if (widget.item.isExistInWatchList)
+              Icon(
+                Icons.star,
+                color: SharedColors.yellowColor,
+              ),
+          ],
+        ),
+        subtitle: Container(
+          padding: EdgeInsets.fromLTRB(0, 10, 0, 15),
+          child: Wrap(
+            spacing: 5,
+            runAlignment: WrapAlignment.start,
+            runSpacing: 5,
+            crossAxisAlignment: WrapCrossAlignment.start,
+            children: List<Widget>.generate(widget.item.attributes.length,
+                (int index) {
+              return _buildChip(
+                  widget.item.attributes[index].attributeName,
+                  widget.item.attributes[index].attributeValue,
+                  Theme.of(context).accentColor.withOpacity(0.3));
+            }),
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _buildChip(String label1, String label2, Color color) {
