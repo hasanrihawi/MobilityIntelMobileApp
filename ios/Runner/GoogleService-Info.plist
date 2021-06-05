@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>725970400079-u6mo2k4ll1ahvpu77888rmms2khko5vj.apps.googleusercontent.com</string>
+	<string>725970400079-0of911ub7sle4j0qdj6ekfkhrc8vkfgl.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.725970400079-u6mo2k4ll1ahvpu77888rmms2khko5vj</string>
+	<string>com.googleusercontent.apps.725970400079-0of911ub7sle4j0qdj6ekfkhrc8vkfgl</string>
 	<key>API_KEY</key>
 	<string>AIzaSyCoYVaeWSEgPjetp-L84wiLJmm0e_WVEr4</string>
 	<key>GCM_SENDER_ID</key>
@@ -13,7 +13,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.mobilityintel.app</string>
+	<string>com.mobilityintel.appv2</string>
 	<key>PROJECT_ID</key>
 	<string>mobilityintelchats</string>
 	<key>STORAGE_BUCKET</key>
@@ -29,6 +29,8 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:725970400079:ios:df1ae3ab95a506461c4b3a</string>
+	<string>1:725970400079:ios:033eace8b72376251c4b3a</string>
+	<key>DATABASE_URL</key>
+	<string>https://mobilityintelchats-default-rtdb.firebaseio.com</string>
 </dict>
 </plist>

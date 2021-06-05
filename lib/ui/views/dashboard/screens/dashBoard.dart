@@ -8,6 +8,7 @@ import 'package:MobilityIntelMobileApp/models/userTopics.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/FlatRoundedButton.dart';
 import 'package:MobilityIntelMobileApp/ui/views/dashboard/bloc/dashboard_bloc.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/app_dialogs.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_pro/carousel_pro.dart';
@@ -57,28 +58,51 @@ class DashBoardState extends State<DashBoard> {
             ///
             /// Header image slider
             ///
-            SizedBox(
-                height: 210.0,
-                width: double.infinity,
-                child: new Carousel(
-                  boxFit: BoxFit.cover,
-                  dotColor: Colors.white.withOpacity(0.8),
-                  dotSize: 5.5,
-                  dotSpacing: 16.0,
-                  dotBgColor: Colors.transparent,
-                  showIndicator: true,
-                  overlayShadow: true,
-                  overlayShadowColors: Theme.of(context)
-                      .scaffoldBackgroundColor
-                      .withOpacity(0.9),
-                  overlayShadowSize: 0.25,
-                  images: [
-                    AssetImage(AssetPath.banner1),
-                    AssetImage(AssetPath.banner2),
-                    AssetImage(AssetPath.banner3),
-                    AssetImage(AssetPath.banner4),
-                  ],
-                )),
+            if (state is DashboardLoadingFinished)
+              SizedBox(
+                  height: 210.0,
+                  width: double.infinity,
+                  child: new Carousel(
+                    boxFit: BoxFit.cover,
+                    dotColor: Colors.white.withOpacity(0.8),
+                    dotSize: 5.5,
+                    dotSpacing: 16.0,
+                    dotBgColor: Colors.transparent,
+                    showIndicator: true,
+                    overlayShadow: true,
+                    overlayShadowColors: Theme.of(context)
+                        .scaffoldBackgroundColor
+                        .withOpacity(0.9),
+                    overlayShadowSize: 0.25,
+                    images: [
+                      for (int i = 0; i < state.headerImagesUrls.length; i++)
+                        CachedNetworkImage(
+                          imageUrl: state.headerImagesUrls[i],
+                          placeholder: (context, url) =>
+                              Center(child: CircularProgressIndicator()),
+                        )
+                    ],
+                  ))
+            else
+              SizedBox(
+                  height: 210.0,
+                  width: double.infinity,
+                  child: new Carousel(
+                    boxFit: BoxFit.cover,
+                    dotColor: Colors.white.withOpacity(0.8),
+                    dotSize: 5.5,
+                    dotSpacing: 16.0,
+                    dotBgColor: Colors.transparent,
+                    showIndicator: true,
+                    overlayShadow: true,
+                    overlayShadowColors: Theme.of(context)
+                        .scaffoldBackgroundColor
+                        .withOpacity(0.9),
+                    overlayShadowSize: 0.25,
+                    images: [
+                      AssetImage(AssetPath.banner4),
+                    ],
+                  )),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.center,
