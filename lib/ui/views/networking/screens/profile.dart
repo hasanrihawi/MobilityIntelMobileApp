@@ -8,6 +8,7 @@ import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/networking_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/profile_bloc/profile_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/screens/followersScreen.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/NewPostBox.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postCard.dart';
 import 'package:MobilityIntelMobileApp/utils/ui/ui_utils.dart';
@@ -214,11 +215,13 @@ class _ProfileState extends State<NetworkProfile> {
             else
               CircularInfoCardLoading(),
             if (state is ProfileLoadingFinished)
-              CircularInfoCard("Following", userSocialSummary.followingCount)
+              CircularInfoCard(
+                  "Following", userSocialSummary.followingCount, isSelfProfile)
             else
               CircularInfoCardLoading(),
             if (state is ProfileLoadingFinished)
-              CircularInfoCard("Followers", userSocialSummary.followersCount)
+              CircularInfoCard(
+                  "Followers", userSocialSummary.followersCount, isSelfProfile)
             else
               CircularInfoCardLoading(),
           ],
@@ -879,35 +882,52 @@ class CircularInfoCardLoading extends StatelessWidget {
 class CircularInfoCard extends StatelessWidget {
   final String title;
   final int count;
-  CircularInfoCard(this.title, this.count);
+  final bool navigationIsActive;
+  CircularInfoCard(this.title, this.count, this.navigationIsActive);
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: <Widget>[
-        Container(
-          height: 47.0,
-          width: 47.0,
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(50.0)),
-              color: Color(0xFFFAF9FC)),
-          child: Center(
-            child: Text(
-              count.toString(),
-              style: TextStyle(
-                  color: Theme.of(context).accentColor,
-                  fontWeight: FontWeight.w600),
+    return InkWell(
+      onTap: () async {
+        if (navigationIsActive) {
+          FollowersTab tab = FollowersTab.Following;
+
+          if (title == "Followers") tab = FollowersTab.Followers;
+          await Application.router.navigateTo(
+            context,
+            Routes.followers,
+            routeSettings: RouteSettings(
+              arguments: tab,
+            ),
+          );
+        }
+      },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          Container(
+            height: 47.0,
+            width: 47.0,
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.circular(50.0)),
+                color: Color(0xFFFAF9FC)),
+            child: Center(
+              child: Text(
+                count.toString(),
+                style: TextStyle(
+                    color: Theme.of(context).accentColor,
+                    fontWeight: FontWeight.w600),
+              ),
             ),
           ),
-        ),
-        SizedBox(
-          height: 7.0,
-        ),
-        Text(title,
-            style:
-                TextStyle(color: Colors.black87, fontWeight: FontWeight.w600))
-      ],
+          SizedBox(
+            height: 7.0,
+          ),
+          Text(title,
+              style:
+                  TextStyle(color: Colors.black87, fontWeight: FontWeight.w600))
+        ],
+      ),
     );
   }
 }

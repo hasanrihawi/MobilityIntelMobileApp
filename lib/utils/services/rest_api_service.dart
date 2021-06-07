@@ -352,6 +352,26 @@ class RestApiService {
         response, WatchListForReturn.fromMap);
   }
 
+  Future<List<UserBrief>> getFollowers() async {
+    final response = await _dio.get(ApiPath.followers);
+    List<UserBrief> result = [];
+
+    if (response.statusCode == HttpStatus.ok) {
+      result = UserBrief.listFromJson(response.data);
+    }
+    return result;
+  }
+
+  Future<List<UserBrief>> getFollowing() async {
+    final response = await _dio.get(ApiPath.following);
+    List<UserBrief> result = [];
+
+    if (response.statusCode == HttpStatus.ok) {
+      result = UserBrief.listFromJson(response.data);
+    }
+    return result;
+  }
+
   Future<List<EditionDailyForReturn>> getEditionsChart(
       String referenceId, DailyTimeFrameEnum dailyTimeFrameEnum) async {
     final response = await _dio.get(ApiPath.editions_Daily,

@@ -22,6 +22,7 @@ class Routes {
   static String networkingProfile = "/networkingProfile";
   static String hashTag = "/hashTag/:tagName";
   static String networking = "/networking";
+  static String followers = "/networking/followers";
   static String productDetails = "/pricing/productDetails/:referenceId";
   static String watchList = "/watchList";
 
@@ -54,5 +55,6 @@ class Routes {
     router.define(networking, handler: networkingHandler);
     router.define(productDetails, handler: productDetailsHandler);
     router.define(watchList, handler: watchListHandler);
+    router.define(followers, handler: followersScreenHandler);
   }
 }
