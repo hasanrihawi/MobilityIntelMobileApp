@@ -39,8 +39,8 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           var globalPosts = await new RestApiService().getGlobalPosts(
               SearchCriteria(
                   take: 100, skip: 0, userReferenceId: event.userId));
-          var userSocialSummury =
-              await RestApiService().getOtherUserSocialSummury(event.userId);
+          var userSocialSummury = await RestApiService()
+              .getOtherUserSocialSummury(event.userId, false);
           var myUserInfo = await UserService().getUser();
 
           bool isSelfProfile = true;

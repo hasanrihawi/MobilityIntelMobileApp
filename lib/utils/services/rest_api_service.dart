@@ -173,14 +173,22 @@ class RestApiService {
     return result;
   }
 
+  static List<UserSocialSummary> userSocialSummaryCache = <UserSocialSummary>[];
   Future<UserSocialSummary> getOtherUserSocialSummury(
-      String userReferenceId) async {
+      String userReferenceId, bool useCache) async {
+    var cachedItem = userSocialSummaryCache
+        .where((element) => element.user.referenceId == userReferenceId)
+        .toList();
+    if (cachedItem.length > 0) {
+      return cachedItem[0];
+    }
     final response = await _dio.get(ApiPath.otherUserSocialSummary
         .replaceFirst("{referenceId}", userReferenceId));
     UserSocialSummary result;
     if (response.statusCode == HttpStatus.ok) {
       result = UserSocialSummary.fromMap(response.data);
     }
+    userSocialSummaryCache.add(result);
     return result;
   }
 

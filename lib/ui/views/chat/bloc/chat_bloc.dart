@@ -21,11 +21,6 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
       var chatService = new ChatService();
       var conversationId = await chatService.getConversationId();
       yield StartConversation(conversationId);
-    } else if (event is GetUserInfo) {
-      yield GettingUserInfo();
-      var service = new RestApiService();
-      var user = await service.getOtherUserSocialSummury(event.userId);
-      yield UserInfoArrived(user);
     }
   }
 }

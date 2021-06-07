@@ -84,34 +84,34 @@ class _SelectContactState extends State<SelectContact> {
   }
 
   Widget buildContactCards(ChatUsersState state) {
-    if (state is GettingChatUsers)
-      return Center(
-        child: CircularProgressIndicator(),
-      );
-    if (state is ChatUsersArrived)
-      return ListView.builder(
-          itemCount: contacts.length + 2,
-          itemBuilder: (context, index) {
-            if (index == 0) {
-              return InkWell(
-                onTap: () {
-                  // Navigator.push(context,
-                  //     MaterialPageRoute(builder: (builder) => CreateGroup()));
-                },
-                child: ButtonCard(
-                  icon: Icons.group,
-                  name: "New group",
-                ),
+    if (state is ChatUsersArrived) {
+      if (state.users.length == 0) {
+        return Container(
+          padding: EdgeInsets.only(
+              top: 20,
+              bottom: 10,
+              left: MediaQuery.of(context).size.width / 8,
+              right: MediaQuery.of(context).size.width / 8),
+          child: Text(
+            "You are not following any user yet, start following the member you want to talk to.",
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                color: Theme.of(context).textSelectionColor,
+                fontWeight: FontWeight.w500,
+                fontSize: 18),
+          ),
+        );
+      } else
+        return ListView.builder(
+            itemCount: contacts.length,
+            itemBuilder: (context, index) {
+              return ContactCard(
+                contact: contacts[index],
               );
-            } else if (index == 1) {
-              return ButtonCard(
-                icon: Icons.person_add,
-                name: "New contact",
-              );
-            }
-            return ContactCard(
-              contact: contacts[index - 2],
-            );
-          });
+            });
+    }
+    return Center(
+      child: CircularProgressIndicator(),
+    );
   }
 }

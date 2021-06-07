@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Model/ChatModel.dart';
@@ -23,15 +25,15 @@ class _CustomCardState extends State<CustomCard> {
 
   @override
   void initState() {
-    super.initState();
     sourchat = new ChatModel();
     bloc = new ChatUsersBloc();
-    var event = GetUserInfo(widget.chatModel.id);
-    bloc.add(event);
+    super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
+    var event = GetUserInfo(widget.chatModel.id);
+    bloc.add(event);
     return BlocProvider<ChatUsersBloc>(
         create: (context) => bloc,
         child: BlocConsumer<ChatUsersBloc, ChatUsersState>(
@@ -71,8 +73,7 @@ class _CustomCardState extends State<CustomCard> {
           ),
         ),
       );
-    }
-    if (state is UserInfoArrived) {
+    } else if (state is UserInfoArrived) {
       sourchat = new ChatModel(
           id: state.users.user.referenceId,
           name: state.users.user.fullName,
@@ -148,18 +149,34 @@ class _CustomCardState extends State<CustomCard> {
                   ),
                 ],
               ),
-              trailing: Text(DateFormat.Hm()
-                  .format(widget.chatModel.get("time").toDate())),
+              trailing: messageDate(),
             ),
             Padding(
               padding: const EdgeInsets.only(right: 20, left: 80),
               child: Divider(
+                color: Colors.grey.withOpacity(0.5),
                 thickness: 1,
               ),
             ),
           ],
         ),
       );
+    }
+  }
+
+  Text messageDate() {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final yesterday = DateTime(now.year, now.month, now.day - 1);
+    var date = widget.chatModel.get("time").toDate();
+    final aDate = DateTime(date.year, date.month, date.day);
+    if (aDate == today) {
+      return Text(
+          DateFormat.Hm().format(widget.chatModel.get("time").toDate()));
+    } else if (aDate == yesterday) {
+      return Text("yesterday");
+    } else {
+      return Text(DateFormat.yMEd().format(aDate));
     }
   }
 }

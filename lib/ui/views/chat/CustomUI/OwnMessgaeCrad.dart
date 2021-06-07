@@ -22,7 +22,7 @@ class OwnMessageCard extends StatelessWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.only(
-                  left: 10,
+                  left: 30,
                   right: 30,
                   top: 5,
                   bottom: 20,
@@ -33,14 +33,14 @@ class OwnMessageCard extends StatelessWidget {
                 ),
               ),
               Positioned(
-                bottom: 4,
+                bottom: 5,
                 right: 10,
                 child: Row(
                   children: [
                     Text(
                       time,
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 10,
                         color: Colors.white,
                       ),
                     ),

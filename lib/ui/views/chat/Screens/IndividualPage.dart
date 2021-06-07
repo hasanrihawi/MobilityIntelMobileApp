@@ -1,5 +1,6 @@
 // import 'package:camera/camera.dart';
 // import 'package:chatapp/CustomUI/CameraUI.dart';
+import 'dart:developer';
 import 'dart:ffi';
 
 import 'package:MobilityIntelMobileApp/models/chatMessage.dart';
@@ -37,6 +38,8 @@ class _IndividualPageState extends State<IndividualPage> {
   @override
   void dispose() {
     _controller.dispose();
+
+    _scrollController.dispose();
     fb.dispose();
     super.dispose();
   }
@@ -44,11 +47,23 @@ class _IndividualPageState extends State<IndividualPage> {
   @override
   void initState() {
     super.initState();
+
+    _scrollController = ScrollController()
+      ..addListener(() {
+        setState(() {
+          if (_scrollController.offset >= 400) {
+            _showBackToTopButton = true; // show the back-to-top button
+          } else {
+            _showBackToTopButton = false; // hide the back-to-top button
+          }
+        });
+      });
     var event = GetConversationId();
     bloc = ChatBloc();
     bloc.add(event);
     fb = new FirebaseInstance(widget.sourchat.id);
     fb.run();
+
     focusNode.addListener(() {
       if (focusNode.hasFocus) {
         setState(() {
@@ -56,6 +71,11 @@ class _IndividualPageState extends State<IndividualPage> {
         });
       }
     });
+  }
+
+  void _scrollToTop() {
+    _scrollController.animateTo(0,
+        duration: Duration(seconds: 1), curve: Curves.linear);
   }
 
   Future<void> sendMessage(String message) async {
@@ -75,6 +95,8 @@ class _IndividualPageState extends State<IndividualPage> {
     //     {"message": message, "sourceId": sourceId, "targetId": targetId});
   }
 
+  bool _showBackToTopButton = false;
+  ScrollController _scrollController;
   String conversationId = "init";
   ChatBloc bloc;
 
@@ -91,166 +113,181 @@ class _IndividualPageState extends State<IndividualPage> {
             builder: (context, state) => _buildPage(context, state)));
   }
 
+  String messageDate(DateTime date) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final yesterday = DateTime(now.year, now.month, now.day - 1);
+    final aDate = DateTime(date.year, date.month, date.day);
+    if (aDate == today) {
+      return DateFormat.Hm().format(date);
+    } else if (aDate == yesterday) {
+      return "yesterday";
+    } else {
+      return DateFormat.MMMd().format(aDate) +
+          " " +
+          DateFormat.Hm().format(date);
+    }
+  }
+
   _buildPage(BuildContext context, ChatState state) {
     var localChatService = new LocalChatService();
 
     if (state is StartConversation)
-      return StreamBuilder(
-          stream: LocalChatService.stream,
-          //  FirebaseFirestore.instance
-          //     .collection(conversationId)
-          //     .doc(widget.sourchat.id)
-          //     .collection("Messages")
-          //     .orderBy('SenderDate', descending: true)
-          //     .snapshots(),
-          builder: (context, snapshot) {
-            // if (!snapshot.hasData) {
-            //   return Center(
-            //     child: CircularProgressIndicator(
-            //       valueColor: AlwaysStoppedAnimation<Color>(Color(0xfff5a623)),
-            //     ),
-            //   );
-            // } else
-            {
-              messages = [];
-              messagesToShow = LocalChatService.messageList
-                  .where((element) => element.fromId == widget.sourchat.id)
-                  .toList();
-              // for (var i = 0; i < snapshot.data.docs.length; i++) {
-              //   var item = snapshot.data.docs[i] as DocumentSnapshot;
-
-              //   MessageModel messageModel = MessageModel(
-              //       type: item.get("Source"),
-              //       message: item.get("Message"),
-              //       time: DateTime.parse(
-              //           item.get("SenderDate").toDate().toString()));
-              //   messages.add(messageModel);
-              // }
-
-              for (var i = 0; i < messagesToShow.length; i++) {
-                var item = messagesToShow[i];
-
-                MessageModel messageModel = MessageModel(
-                    type: item.fromId,
-                    message: item.message,
-                    time: DateTime.parse(item.timestamp.toString()));
-
-                messages.add(messageModel);
-              }
-              return Stack(
-                children: [
-                  Image.asset(
-                    "assets/whatsapp_Back.png",
-                    height: MediaQuery.of(context).size.height,
-                    width: MediaQuery.of(context).size.width,
-                    fit: BoxFit.cover,
-                  ),
-                  Scaffold(
-                    backgroundColor: Colors.transparent,
-                    appBar: PreferredSize(
-                      preferredSize: Size.fromHeight(60),
-                      child: AppBar(
-                        leadingWidth: 70,
-                        titleSpacing: 0,
-                        leading: InkWell(
-                          onTap: () {
-                            Navigator.pop(context);
-                          },
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.arrow_back,
-                                size: 24,
-                                color: Theme.of(context).textSelectionColor,
-                              ),
-                              Container(
-                                  width: 40,
-                                  height: 40,
-                                  child: GestureDetector(
-                                      child: CachedNetworkImage(
-                                    imageUrl: widget.sourchat.icon ?? "",
-                                    imageBuilder: (context, imageProvider) =>
-                                        Container(
-                                            decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      image: DecorationImage(
-                                        image: imageProvider,
-                                        fit: BoxFit.fill,
-                                      ),
-                                    )),
-                                    placeholder: (context, url) =>
-                                        CircularProgressIndicator(),
-                                    errorWidget: (context, url, error) =>
-                                        CircleAvatar(
-                                      foregroundColor:
-                                          Theme.of(context).textSelectionColor,
-                                      backgroundColor: Theme.of(context)
-                                          .accentColor
-                                          .withOpacity(0.4),
-                                      child: Text(
-                                        widget.sourchat.name[0],
-                                        style: TextStyle(fontSize: 25),
-                                      ),
-                                    ),
-                                  )))
-                            ],
-                          ),
-                        ),
-                        title: InkWell(
-                          onTap: () {},
-                          child: Container(
-                            margin: EdgeInsets.all(6),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  widget.sourchat.name,
-                                  style: TextStyle(
-                                      fontSize: 18.5,
-                                      fontWeight: FontWeight.bold,
-                                      color:
-                                          Theme.of(context).textSelectionColor),
-                                ),
-                                // Text(
-                                //   "last seen today at 12:05",
-                                //   style: TextStyle(
-                                //     fontSize: 13,
-                                //   ),
-                                // )
-                              ],
-                            ),
-                          ),
-                        ),
-                        backgroundColor:
-                            Theme.of(context).scaffoldBackgroundColor,
+      return Stack(
+        children: [
+          Image.asset(
+            "assets/whatsapp_Back.png",
+            height: MediaQuery.of(context).size.height,
+            width: MediaQuery.of(context).size.width,
+            fit: BoxFit.cover,
+          ),
+          Scaffold(
+            backgroundColor: Colors.transparent,
+            appBar: PreferredSize(
+              preferredSize: Size.fromHeight(60),
+              child: AppBar(
+                leadingWidth: 70,
+                titleSpacing: 0,
+                leading: InkWell(
+                  onTap: () {
+                    Navigator.pop(context);
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.arrow_back,
+                        size: 24,
+                        color: Theme.of(context).textSelectionColor,
                       ),
+                      Container(
+                          width: 40,
+                          height: 40,
+                          child: GestureDetector(
+                              child: CachedNetworkImage(
+                            imageUrl: widget.sourchat.icon ?? "",
+                            imageBuilder: (context, imageProvider) => Container(
+                                decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              image: DecorationImage(
+                                image: imageProvider,
+                                fit: BoxFit.fill,
+                              ),
+                            )),
+                            placeholder: (context, url) =>
+                                CircularProgressIndicator(),
+                            errorWidget: (context, url, error) => CircleAvatar(
+                              foregroundColor:
+                                  Theme.of(context).textSelectionColor,
+                              backgroundColor: Theme.of(context)
+                                  .accentColor
+                                  .withOpacity(0.4),
+                              child: Text(
+                                widget.sourchat.name[0],
+                                style: TextStyle(fontSize: 25),
+                              ),
+                            ),
+                          )))
+                    ],
+                  ),
+                ),
+                title: InkWell(
+                  onTap: () {},
+                  child: Container(
+                    margin: EdgeInsets.all(6),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          widget.sourchat.name,
+                          style: TextStyle(
+                              fontSize: 18.5,
+                              fontWeight: FontWeight.bold,
+                              color: Theme.of(context).textSelectionColor),
+                        ),
+                        // Text(
+                        //   "last seen today at 12:05",
+                        //   style: TextStyle(
+                        //     fontSize: 13,
+                        //   ),
+                        // )
+                      ],
                     ),
-                    body: Container(
+                  ),
+                ),
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+              ),
+            ),
+            body: StreamBuilder(
+                stream: LocalChatService.stream,
+                //  FirebaseFirestore.instance
+                //     .collection(conversationId)
+                //     .doc(widget.sourchat.id)
+                //     .collection("Messages")
+                //     .orderBy('SenderDate', descending: true)
+                //     .snapshots(),
+                builder: (context, snapshot) {
+                  // if (!snapshot.hasData) {
+                  //   return Center(
+                  //     child: CircularProgressIndicator(
+                  //       valueColor: AlwaysStoppedAnimation<Color>(Color(0xfff5a623)),
+                  //     ),
+                  //   );
+                  // } else
+                  {
+                    messages = [];
+                    messagesToShow = LocalChatService.messageList
+                        .where(
+                            (element) => element.fromId == widget.sourchat.id)
+                        .toList();
+                    // for (var i = 0; i < snapshot.data.docs.length; i++) {
+                    //   var item = snapshot.data.docs[i] as DocumentSnapshot;
+
+                    //   MessageModel messageModel = MessageModel(
+                    //       type: item.get("Source"),
+                    //       message: item.get("Message"),
+                    //       time: DateTime.parse(
+                    //           item.get("SenderDate").toDate().toString()));
+                    //   messages.add(messageModel);
+                    // }
+
+                    for (var i = 0; i < messagesToShow.length; i++) {
+                      var item = messagesToShow[i];
+
+                      MessageModel messageModel = MessageModel(
+                          type: item.fromId,
+                          message: item.message,
+                          selfMessage: item.selfMessage,
+                          time: DateTime.parse(item.timestamp.toString()));
+
+                      messages.add(messageModel);
+                    }
+                    return Container(
                       height: MediaQuery.of(context).size.height,
                       width: MediaQuery.of(context).size.width,
                       child: Stack(
                         children: [
                           Padding(
-                            padding: const EdgeInsets.only(bottom: 100),
+                            padding: const EdgeInsets.only(bottom: 70),
                             child: Container(
                               height: MediaQuery.of(context).size.height - 150,
                               child: ListView.builder(
+                                controller: _scrollController,
                                 reverse: true,
                                 shrinkWrap: true,
                                 itemCount: messages.length,
                                 itemBuilder: (context, index) {
-                                  if (messages[index].type == "Self") {
+                                  if (messages[index].selfMessage) {
                                     return OwnMessageCard(
                                       message: messages[index].message,
-                                      time: DateFormat.Hm()
-                                          .format(messages[index].time),
+                                      time: messageDate(messages[index].time),
                                     );
                                   } else {
                                     return ReplyCard(
-                                      message: messages[index].message,
-                                    );
+                                        message: messages[index].message,
+                                        time:
+                                            messageDate(messages[index].time));
                                   }
                                 },
                               ),
@@ -275,6 +312,7 @@ class _IndividualPageState extends State<IndividualPage> {
                                         ),
                                         child: TextFormField(
                                           controller: _controller,
+                                          enableInteractiveSelection: true,
                                           focusNode: focusNode,
                                           textAlignVertical:
                                               TextAlignVertical.center,
@@ -310,6 +348,8 @@ class _IndividualPageState extends State<IndividualPage> {
                                                   new ChatMessage(
                                                       id: _controller.text,
                                                       message: _controller.text,
+                                                      selfMessage: true,
+                                                      showTemporary: true,
                                                       timestamp: DateTime.now(),
                                                       fromId:
                                                           widget.sourchat.id));
@@ -326,11 +366,27 @@ class _IndividualPageState extends State<IndividualPage> {
                           ),
                         ],
                       ),
-                    ),
+                    );
+                  }
+                }),
+            floatingActionButtonLocation:
+                FloatingActionButtonLocation.startDocked,
+            floatingActionButton: _showBackToTopButton == false
+                ? null
+                : Container(
+                    margin: const EdgeInsets.only(bottom: 50.0),
+                    child: SizedBox(
+                        height: 40.0,
+                        width: 40.0,
+                        child: FittedBox(
+                          child: FloatingActionButton(
+                            child: Icon(Icons.arrow_downward),
+                            onPressed: _scrollToTop,
+                          ),
+                        )),
                   ),
-                ],
-              );
-            }
-          });
+          ),
+        ],
+      );
   }
 }

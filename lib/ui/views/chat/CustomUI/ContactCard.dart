@@ -16,6 +16,15 @@ class ContactCard extends StatelessWidget {
       return Container();
     } else
       return ListTile(
+        onTap: () async {
+          Navigator.pop(context);
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (contex) => IndividualPage(
+                        sourchat: contact,
+                      )));
+        },
         leading: Container(
           width: 50,
           height: 50,

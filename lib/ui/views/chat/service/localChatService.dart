@@ -23,37 +23,44 @@ class LocalChatService {
   static Stream stream;
   LocalChatService() {
     controller = StreamController.broadcast();
-    //  messageList = [];
+    // messageList = [];
     controller.stream.listen((p) {
-      var isMessageExist =
-          messageList.where((element) => element.id == p.id).toList();
+      var isMessageExist = messageList
+          .where((element) =>
+              element.fromId == p.fromId &&
+              (element.id == p.id || element.showTemporary == true))
+          .toList();
       if (isMessageExist.length > 0) {
         if (isMessageExist[0].message != p.message) {
           messageList.removeWhere((element) => element.id == p.id);
           messageList.add(p);
-          messageList.sort((a, b) {
-            var adate = a.timestamp;
-            //  DateTime.parse(a.timestamp); //before -> var adate = a.expiry;
-            var bdate = b.timestamp;
-            //    DateTime.parse(b.timestamp); //before -> var bdate = b.expiry;
-            return bdate.compareTo(
-                adate); //to get the order other way just switch `adate & bdate`
-          });
+          sortList();
+        } else if (isMessageExist[0].showTemporary &&
+            isMessageExist[0].message == p.message) {
+          messageList.removeWhere((element) =>
+              element.showTemporary == true && element.message == p.message);
+          messageList.add(p);
+          sortList();
         }
         return;
       }
+
       messageList.add(p);
-      messageList.sort((a, b) {
-        var adate = a.timestamp;
-        //  DateTime.parse(a.timestamp); //before -> var adate = a.expiry;
-        var bdate = b.timestamp;
-        //   DateTime.parse(b.timestamp); //before -> var bdate = b.expiry;
-        return bdate.compareTo(
-            adate); //to get the order other way just switch `adate & bdate`
-      });
+      sortList();
       // messageList.sort((a, b) => a.timestamp.compareTo(b.timestamp));
     });
     stream = controller.stream;
+  }
+
+  void sortList() {
+    messageList.sort((a, b) {
+      var adate = a.timestamp;
+      //  DateTime.parse(a.timestamp); //before -> var adate = a.expiry;
+      var bdate = b.timestamp;
+      //    DateTime.parse(b.timestamp); //before -> var bdate = b.expiry;
+      return bdate.compareTo(
+          adate); //to get the order other way just switch `adate & bdate`
+    });
   }
 
   Future<void> sendMessage(ChatMessage chatMessage) async {

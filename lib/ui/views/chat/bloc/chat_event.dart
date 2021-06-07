@@ -10,8 +10,3 @@ abstract class ChatEvent extends Equatable {
 class GetConversationId extends ChatEvent {
   GetConversationId() : super();
 }
-
-class GetUserInfo extends ChatEvent {
-  final String userId;
-  GetUserInfo(this.userId) : super();
-}

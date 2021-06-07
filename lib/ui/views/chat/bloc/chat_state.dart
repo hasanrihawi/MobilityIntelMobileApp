@@ -15,10 +15,3 @@ class StartConversation extends ChatState {
   final String conversationId;
   StartConversation(this.conversationId);
 }
-
-class GettingUserInfo extends ChatState {}
-
-class UserInfoArrived extends ChatState {
-  final UserSocialSummary users;
-  UserInfoArrived(this.users);
-}
