@@ -11,6 +11,7 @@ import 'package:MobilityIntelMobileApp/ui/core/main_shell/main_shell.dart';
 import 'package:MobilityIntelMobileApp/ui/core/splash_screen/splashScreen.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/img-preview.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/video-preview/video-preview.dart';
+import 'package:MobilityIntelMobileApp/ui/views/networking/screens/followersScreen.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/hashTag.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/networking.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/post.dart';
@@ -148,4 +149,10 @@ var productDetailsHandler = Handler(handlerFunc: (context, params) {
 var watchListHandler = Handler(
     handlerFunc: (BuildContext context, Map<String, List<String>> params) {
   return WatchListScreen();
+});
+
+var followersScreenHandler = Handler(handlerFunc: (context, params) {
+  final tab = context.settings.arguments as FollowersTab;
+
+  return FollowersScreen(tab: tab);
 });
