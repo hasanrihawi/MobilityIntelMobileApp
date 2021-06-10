@@ -1,7 +1,7 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
-import 'package:MobilityIntelMobileApp/ui/core/chat/register.dart';
 import 'package:MobilityIntelMobileApp/ui/core/register-services.dart';
 import 'package:MobilityIntelMobileApp/utils/services/logging_service.dart';
 import 'package:MobilityIntelMobileApp/utils/services/navigation_service.dart';
@@ -25,6 +25,7 @@ import 'package:flutter_mentions/flutter_mentions.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  HttpOverrides.global = new MyHttpOverrides();
   await Firebase.initializeApp();
   setupLogging();
 
@@ -44,6 +45,15 @@ void main() async {
       ),
     );
   }, FirebaseCrashlytics.instance.recordError);
+}
+
+class MyHttpOverrides extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext context) {
+    return super.createHttpClient(context)
+      ..badCertificateCallback =
+          (X509Certificate cert, String host, int port) => true;
+  }
 }
 
 class MyApp extends StatefulWidget {
@@ -76,6 +86,7 @@ class _MyAppState extends State<MyApp> {
     //force logout
     // BlocProvider.of<AuthenticationBloc>(context).add(LoggedOut());
     FirebaseAnalytics analytics = FirebaseAnalytics();
+
     return BlocBuilder<ThemeBloc, ThemeState>(
       builder: (context, state) {
         return FutureBuilder<String>(

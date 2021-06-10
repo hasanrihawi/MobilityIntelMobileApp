@@ -25,6 +25,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
         var brandsDailyList = await RestApiService().getBrandsDaily();
         var userTopicsList = await RestApiService().getUserTopics();
         var headerImagesUrls = await Firebaseservice().getHeaderImagesUrls();
+        Firebaseservice.registerDeviceTokenWithFCM();
 
         yield DashboardLoadingFinished(
             brandsDailyList, userTopicsList, headerImagesUrls);
