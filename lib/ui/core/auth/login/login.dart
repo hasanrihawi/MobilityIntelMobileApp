@@ -186,7 +186,7 @@ class LoginState extends State<Login> with TickerProviderStateMixin {
       body: Center(
         child: Stack(
           children: <Widget>[
-            _getVideoBackground(),
+            // _getVideoBackground(),
             FadeTransition(
                 opacity: animationController
                     .drive(CurveTween(curve: Curves.easeOut)),
