@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/core/register-services.dart';
 import 'package:MobilityIntelMobileApp/utils/services/navigation_service.dart';
@@ -19,6 +21,7 @@ import 'package:flutter_mentions/flutter_mentions.dart';
 void main() {
   setupLocator();
   WidgetsFlutterBinding.ensureInitialized();
+  HttpOverrides.global = new MyHttpOverrides();
   runApp(
     MultiBlocProvider(
       providers: [
@@ -32,6 +35,15 @@ void main() {
       child: MyApp(),
     ),
   );
+}
+
+class MyHttpOverrides extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext context) {
+    return super.createHttpClient(context)
+      ..badCertificateCallback =
+          (X509Certificate cert, String host, int port) => true;
+  }
 }
 
 class MyApp extends StatefulWidget {
