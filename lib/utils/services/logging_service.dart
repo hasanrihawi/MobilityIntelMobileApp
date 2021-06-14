@@ -20,6 +20,8 @@ Future<void> setupLogging() async {
 
   var user = await UserService().getUser();
   await AnalyticsService().analytics.setUserId(user.referenceId);
+
+  FirebaseCrashlytics.instance.setCustomKey('referenceId', user.referenceId);
   await AnalyticsService().analytics.logEvent(name: "startup");
 }
 

@@ -124,11 +124,6 @@ var videoPreviewHandler = Handler(
 var networkingProfileHandler = Handler(handlerFunc: (context, params) {
   final userId = context.settings.arguments as String;
 
-  AnalyticsService().analytics.setCurrentScreen(
-        screenName: 'Analytics Demo',
-        screenClassOverride: 'AnalyticsDemo',
-      );
-
   return NetworkProfile(userId);
 });
 
