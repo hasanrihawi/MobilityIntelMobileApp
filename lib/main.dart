@@ -3,8 +3,10 @@ import 'dart:io';
 
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/core/register-services.dart';
+import 'package:MobilityIntelMobileApp/utils/services/analytics_service.dart';
 import 'package:MobilityIntelMobileApp/utils/services/logging_service.dart';
 import 'package:MobilityIntelMobileApp/utils/services/navigation_service.dart';
+import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_analytics/observer.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -76,6 +78,10 @@ class _MyAppState extends State<MyApp> {
     super.initState();
   }
 
+  // static FirebaseAnalytics analytics = FirebaseAnalytics();
+  // static FirebaseAnalyticsObserver observer =
+  //     FirebaseAnalyticsObserver(analytics: analytics);
+
   @override
   Widget build(BuildContext context) {
     /// To set orientation always portrait
@@ -85,7 +91,6 @@ class _MyAppState extends State<MyApp> {
     ]);
     //force logout
     // BlocProvider.of<AuthenticationBloc>(context).add(LoggedOut());
-    FirebaseAnalytics analytics = FirebaseAnalytics();
 
     return BlocBuilder<ThemeBloc, ThemeState>(
       builder: (context, state) {
@@ -94,7 +99,8 @@ class _MyAppState extends State<MyApp> {
             builder: (context, snapshot) {
               return MaterialApp(
                 navigatorObservers: [
-                  FirebaseAnalyticsObserver(analytics: analytics),
+                  FirebaseAnalyticsObserver(
+                      analytics: AnalyticsService().analytics),
                 ],
                 title: 'Mobility Intel',
                 theme: state.themeData,

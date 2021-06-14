@@ -20,6 +20,7 @@ import 'package:MobilityIntelMobileApp/ui/views/networking/screens/postDetails.d
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/profile.dart';
 import 'package:MobilityIntelMobileApp/ui/views/pricing/screens/productDetails.dart';
 import 'package:MobilityIntelMobileApp/ui/views/watch_list/screens/watch_list_screen.dart';
+import 'package:MobilityIntelMobileApp/utils/services/analytics_service.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
 
@@ -122,6 +123,11 @@ var videoPreviewHandler = Handler(
 
 var networkingProfileHandler = Handler(handlerFunc: (context, params) {
   final userId = context.settings.arguments as String;
+
+  AnalyticsService().analytics.setCurrentScreen(
+        screenName: 'Analytics Demo',
+        screenClassOverride: 'AnalyticsDemo',
+      );
 
   return NetworkProfile(userId);
 });

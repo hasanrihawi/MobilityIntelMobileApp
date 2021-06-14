@@ -5,6 +5,8 @@ import 'package:logging/logging.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 
+import 'analytics_service.dart';
+
 Future<void> setupLogging() async {
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
 
@@ -15,7 +17,9 @@ Future<void> setupLogging() async {
   Logger.root.level = Level.ALL;
   Logger.root.onRecord.listen(logging);
 
-  FirebaseCrashlytics.instance.log("setupLogging");
+  var user = await UserService().getUser();
+  await AnalyticsService().analytics.setUserId(user.referenceId);
+  await AnalyticsService().analytics.logEvent(name: "startup");
 }
 
 logging(LogRecord rec) async {
