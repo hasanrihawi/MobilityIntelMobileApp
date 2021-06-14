@@ -4,15 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:uuid/uuid.dart';
+import 'package:uuid/uuid_util.dart';
 
 import 'analytics_service.dart';
 
 Future<void> setupLogging() async {
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
 
-  var correlationId = UniqueKey();
-  FirebaseCrashlytics.instance
-      .setCustomKey('correlationId', correlationId.toString());
+  var uuid = Uuid();
+  FirebaseCrashlytics.instance.setCustomKey('correlationId', uuid.v4());
 
   Logger.root.level = Level.ALL;
   Logger.root.onRecord.listen(logging);
