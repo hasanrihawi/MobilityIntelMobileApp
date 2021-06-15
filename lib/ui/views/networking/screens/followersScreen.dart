@@ -95,14 +95,12 @@ class _FollowersScreenState extends State<FollowersScreen> {
     } else if (followers == null) {
       return _buildLabel(context, "List is empty!!");
     } else
-      return Container(
-        child: ListView.builder(
-          padding: EdgeInsets.only(top: 10),
-          itemCount: followers.length,
-          itemBuilder: (BuildContext context, int index) {
-            return _buildUser(context, followers[index]);
-          },
-        ),
+      return ListView.builder(
+        padding: EdgeInsets.only(top: 10),
+        itemCount: followers.length,
+        itemBuilder: (BuildContext context, int index) {
+          return _buildUser(context, followers[index]);
+        },
       );
   }
 
@@ -112,14 +110,12 @@ class _FollowersScreenState extends State<FollowersScreen> {
     } else if (following == null) {
       return _buildLabel(context, "List is empty!!");
     } else
-      return Container(
-        child: ListView.builder(
-          padding: EdgeInsets.only(top: 10),
-          itemCount: following.length,
-          itemBuilder: (BuildContext context, int index) {
-            return _buildUser(context, following[index]);
-          },
-        ),
+      return ListView.builder(
+        padding: EdgeInsets.only(top: 10),
+        itemCount: following.length,
+        itemBuilder: (BuildContext context, int index) {
+          return _buildUser(context, following[index]);
+        },
       );
   }
 
