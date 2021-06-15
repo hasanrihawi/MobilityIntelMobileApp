@@ -35,5 +35,5 @@ class ApiPath {
   static const String watchList_Action = "/WatchList/{referenceId}";
 
   static const String followers = "/UserFollowing/Followers";
-  static const String following = "/UserFollowing1/Following";
+  static const String following = "/UserFollowing/Following";
 }
