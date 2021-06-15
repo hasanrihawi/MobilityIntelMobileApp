@@ -115,6 +115,13 @@ class _DrawerLayoutState extends State<DrawerLayout> {
                     child: itemDrawer(Icons.star, 25.0, "Watch List", context)),
                 InkWell(
                     onTap: () {
+                      Application.router
+                          .navigateTo(context, Routes.contactUs);
+                    },
+                    child: itemDrawer(
+                        AppCustomIcons.contactus, 25.0, "Contact Us", context)),
+                InkWell(
+                    onTap: () {
                       BlocProvider.of<AuthenticationBloc>(context)
                           .add(LoggedOut());
                     },

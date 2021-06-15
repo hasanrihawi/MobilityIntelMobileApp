@@ -7,6 +7,7 @@ import 'package:MobilityIntelMobileApp/ui/core/auth/initial_tags/screens/initial
 import 'package:MobilityIntelMobileApp/ui/core/auth/login/login.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/signup.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/verify_phone/screens/verify_phone_screen.dart';
+import 'package:MobilityIntelMobileApp/ui/core/contact_us/screens/contact_us_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/main_shell/main_shell.dart';
 import 'package:MobilityIntelMobileApp/ui/core/splash_screen/splashScreen.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/img-preview.dart';
@@ -68,6 +69,11 @@ var accountInfoHandler = Handler(
     handlerFunc: (BuildContext context, Map<String, List<String>> params) {
   return AccountInfoScreen();
 });
+
+var contactUsHandler = Handler(
+    handlerFunc: (BuildContext context, Map<String, List<String>> params) {
+      return ContactUsScreen();
+    });
 
 var postHandler = Handler(
   handlerFunc: (context, params) {

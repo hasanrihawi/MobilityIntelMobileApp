@@ -7,6 +7,7 @@ import 'package:MobilityIntelMobileApp/models/WatchListForReturn.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
 import 'package:MobilityIntelMobileApp/models/comment.dart';
+import 'package:MobilityIntelMobileApp/models/contactForm.dart';
 import 'package:MobilityIntelMobileApp/models/editionForReturn.dart';
 import 'package:MobilityIntelMobileApp/models/userBrief.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
@@ -15,6 +16,7 @@ import 'package:MobilityIntelMobileApp/utils/services/dio_retry/retry_intercepto
 import 'package:dio/dio.dart';
 import 'dio_retry/options.dart';
 import 'interceptors_wrapper.dart';
+import 'dart:developer';
 
 class RestApiService {
   final _dio = Dio();
@@ -142,6 +144,11 @@ class RestApiService {
 
   Future updateProfile(Profile model) async {
     return await _dio.put(ApiPath.profile, data: model.toJson());
+  }
+
+  Future sendContactForm(ContactForm model) async {
+    log(model.toJson().toString());
+    // return await _dio.post(ApiPath.post_contact, data: model.toJson());
   }
 
   Future<Profile> updateProfileImage(File file) async {

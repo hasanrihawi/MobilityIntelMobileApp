@@ -14,6 +14,7 @@ class Routes {
   static String completeRegistration = "/auth/completeRegistration";
   static String initialTags = "/auth/initialTags";
   static String accountInfo = "/accountInfo";
+  static String contactUs = "/contactUs";
   static String post = "/post";
   static String postDetails = "/postDetails";
   static String businessProfile = "/businessProfile/:name";
@@ -45,6 +46,7 @@ class Routes {
     router.define(verifyPhone, handler: verifyPhoneHandler);
     router.define(initialTags, handler: initialTagsHandler);
     router.define(accountInfo, handler: accountInfoHandler);
+    router.define(contactUs, handler: contactUsHandler);
     router.define(post, handler: postHandler);
     router.define(postDetails, handler: postDetailsHandler);
     router.define(businessProfile, handler: businessProfileHandler);

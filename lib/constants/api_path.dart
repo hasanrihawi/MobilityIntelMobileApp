@@ -36,4 +36,5 @@ class ApiPath {
 
   static const String followers = "/UserFollowing/Followers";
   static const String following = "/UserFollowing/Following";
+  static const String post_contact = "/LandingPage/Contact";
 }
