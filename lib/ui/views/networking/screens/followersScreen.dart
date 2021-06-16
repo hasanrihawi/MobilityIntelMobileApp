@@ -192,7 +192,7 @@ class _FollowersScreenState extends State<FollowersScreen> {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
-                  '@' + user.businessName ?? "",
+                  bussinessName(user),
                   style: TextStyle(fontSize: 11),
                 ),
               ),
@@ -209,6 +209,13 @@ class _FollowersScreenState extends State<FollowersScreen> {
         ],
       ),
     );
+  }
+
+  String bussinessName(UserBrief user) {
+    if (user?.businessName == null)
+      return " ";
+    else
+      return "@" + user?.businessName;
   }
 
   Widget _buildLabel(BuildContext context, String label) {

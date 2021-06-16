@@ -24,13 +24,13 @@ class RestApiService {
     //_dio.options.connectTimeout = 5000; //5s
     _dio.options.receiveTimeout = 3000;
     _dio.interceptors.add(AppInterceptors());
-    _dio.interceptors.add(RetryInterceptor(
-        options: const RetryOptions(
-          retries: 3, // Number of retries before a failure
-          retryInterval:
-              const Duration(seconds: 1), // Interval between each retry
-        ),
-        dio: _dio));
+    // _dio.interceptors.add(RetryInterceptor(
+    //     options: const RetryOptions(
+    //       retries: 3, // Number of retries before a failure
+    //       retryInterval:
+    //           const Duration(seconds: 1), // Interval between each retry
+    //     ),
+    //     dio: _dio));
   }
 
   Future<ResponseResult<Brand>> getBrands() async {
