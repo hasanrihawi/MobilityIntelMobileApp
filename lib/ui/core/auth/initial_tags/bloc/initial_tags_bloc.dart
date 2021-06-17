@@ -1,15 +1,16 @@
+import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/initial_tags/model/option.dart';
 import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:logging/logging.dart';
 import 'initial_tags_bloc_public.dart';
-import 'package:MobilityIntelMobileApp/models/_index.dart';
 
 class InitialTagsBloc extends Bloc<InitialTagsEvent, InitialTagsState> {
   InitialTagsBloc(InitialTagsState initialState) : super(initialState) {
     InitialTagsLoadOptions event = InitialTagsLoadOptions();
     this.add(event);
   }
-
+  final logger = Logger("CompleteRegistrationBloc");
   @override
   Stream<InitialTagsState> mapEventToState(InitialTagsEvent event) async* {
     if (event is InitialTagsLoadOptions) {
@@ -25,8 +26,8 @@ class InitialTagsBloc extends Bloc<InitialTagsEvent, InitialTagsState> {
 
         yield InitialTagsOptionsLoaded(brandList, categoryList);
       } on Exception catch (ex) {
-        yield InitialTagsError("An error has been occurred, please try again");
-        return;
+        yield InitialTagsError(ErrorConstants.defaultError);
+        logger.severe(ex);
       }
     }
 
@@ -38,7 +39,7 @@ class InitialTagsBloc extends Bloc<InitialTagsEvent, InitialTagsState> {
         yield InitialTagsSubmited();
       } on Exception catch (ex) {
         yield InitialTagsError("An error has been occurred, please try again");
-        return;
+        logger.severe(ex);
       }
     }
   }

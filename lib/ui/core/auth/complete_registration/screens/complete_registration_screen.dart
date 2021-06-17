@@ -40,22 +40,22 @@ class _CompleteRegistrationScreenState extends State<CompleteRegistrationScreen>
 
   @override
   void initState() {
-    void handler(status) {
-      if (status == AnimationStatus.completed) {
-        _animation.removeStatusListener(handler);
-        _controller.reset();
-        _animation = Tween(begin: 1.0, end: 0).animate(CurvedAnimation(
-          parent: _controller,
-          curve: Curves.fastLinearToSlowEaseIn,
-        ))
-          ..addStatusListener((status) {
-            if (status == AnimationStatus.completed) {
-              Navigator.pop(context);
-            }
-          });
-        _controller.forward();
-      }
-    }
+    // void handler(status) {
+    //   if (status == AnimationStatus.completed) {
+    //     _animation.removeStatusListener(handler);
+    //     _controller.reset();
+    //     _animation = Tween(begin: 1.0, end: 0).animate(CurvedAnimation(
+    //       parent: _controller,
+    //       curve: Curves.fastLinearToSlowEaseIn,
+    //     ))
+    //       ..addStatusListener((status) {
+    //         if (status == AnimationStatus.completed) {
+    //           Navigator.pop(context);
+    //         }
+    //       });
+    //     _controller.forward();
+    //   }
+    // }
 
     super.initState();
 
@@ -234,7 +234,8 @@ class _CompleteRegistrationScreenState extends State<CompleteRegistrationScreen>
                                           validator: (input) {
                                             if (input.isEmpty) {
                                               return 'Please type full name';
-                                            }
+                                            } else
+                                              return null;
                                           },
                                           onSaved: (input) => _fullName = input,
                                           style: new TextStyle(
@@ -303,7 +304,8 @@ class _CompleteRegistrationScreenState extends State<CompleteRegistrationScreen>
                                           validator: (input) {
                                             if (input.isEmpty) {
                                               return 'Please type business name';
-                                            }
+                                            } else
+                                              return null;
                                           },
                                           onSaved: (input) =>
                                               _businessName = input,
@@ -367,7 +369,8 @@ class _CompleteRegistrationScreenState extends State<CompleteRegistrationScreen>
                                           validator: (input) {
                                             if (input.isEmpty) {
                                               return 'Please type phone number';
-                                            }
+                                            } else
+                                              return null;
                                           },
                                           onSaved: (input) =>
                                               _phoneNumber = input,
@@ -521,8 +524,9 @@ class _CompleteRegistrationScreenState extends State<CompleteRegistrationScreen>
                                       //     )),
                                     ],
                                   ),
-                                  checkColor:
-                                      Theme.of(context).textSelectionColor,
+                                  checkColor: Theme.of(context)
+                                      .textSelectionTheme
+                                      .selectionColor,
                                   subtitle: Text(
                                     state.errorText ?? '',
                                     style: TextStyle(

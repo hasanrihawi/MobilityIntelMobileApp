@@ -6,8 +6,6 @@ import 'package:MobilityIntelMobileApp/ui/core/register-services.dart';
 import 'package:MobilityIntelMobileApp/utils/services/analytics_service.dart';
 import 'package:MobilityIntelMobileApp/utils/services/logging_service.dart';
 import 'package:MobilityIntelMobileApp/utils/services/navigation_service.dart';
-import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
-import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_analytics/observer.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';

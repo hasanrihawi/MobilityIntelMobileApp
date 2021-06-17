@@ -4,7 +4,6 @@ import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/initial_tags/bloc/initial_tags_bloc_public.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/initial_tags/model/option.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/flatRoundedButton.dart';
-import 'package:MobilityIntelMobileApp/utils/ui/app_dialogs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';

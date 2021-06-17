@@ -5,13 +5,14 @@ import 'package:MobilityIntelMobileApp/models/userBrief.dart';
 import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:logging/logging.dart';
 
 part 'followers_event.dart';
 part 'followers_state.dart';
 
 class FollowersBloc extends Bloc<FollowersEvent, FollowersState> {
   FollowersBloc() : super(FollowersInitial());
-
+  final logger = Logger("FollowersBloc");
   @override
   Stream<FollowersState> mapEventToState(
     FollowersEvent event,
@@ -25,6 +26,7 @@ class FollowersBloc extends Bloc<FollowersEvent, FollowersState> {
         yield SecreenLoaded(followers: followers, following: following);
       } on Exception catch (ex) {
         yield Error(ErrorConstants.defaultError);
+        logger.severe(ex);
         return;
       }
     }

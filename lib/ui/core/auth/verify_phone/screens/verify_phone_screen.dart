@@ -1,10 +1,8 @@
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
-
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/verify_phone/bloc/verify_phone_bloc_public.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/flatRoundedButton.dart';
-import 'package:MobilityIntelMobileApp/utils/ui/app_dialogs.dart';
 import 'package:easy_mask/easy_mask.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -17,14 +15,13 @@ class VerifyPhoneScreen extends StatefulWidget {
 }
 
 class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
-  @override
   final TextEditingController _CodeController = TextEditingController();
 
   bool isLoading = false;
   String _code;
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-
+  @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => VerifyPhoneBloc(),
@@ -165,7 +162,8 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                                     validator: (input) {
                                       if (input.isEmpty) {
                                         return 'Please type code';
-                                      }
+                                      } else
+                                        return null;
                                     },
                                     onSaved: (input) => _code = input,
                                     style: new TextStyle(

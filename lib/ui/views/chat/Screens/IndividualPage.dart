@@ -1,8 +1,5 @@
-// import 'package:camera/camera.dart';
-// import 'package:chatapp/CustomUI/CameraUI.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/CustomUI/OwnMessgaeCrad.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/CustomUI/ReplyCard.dart';
-import 'package:MobilityIntelMobileApp/ui/views/chat/Model/ChatModel.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Model/MessageModel.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
@@ -123,7 +120,9 @@ class _IndividualPageState extends State<IndividualPage> {
                             Icon(
                               Icons.arrow_back,
                               size: 24,
-                              color: Theme.of(context).textSelectionColor,
+                              color: Theme.of(context)
+                                  .textSelectionTheme
+                                  .selectionColor,
                             ),
                             CircleAvatar(
                               child: SvgPicture.asset(
@@ -151,8 +150,9 @@ class _IndividualPageState extends State<IndividualPage> {
                                 style: TextStyle(
                                     fontSize: 18.5,
                                     fontWeight: FontWeight.bold,
-                                    color:
-                                        Theme.of(context).textSelectionColor),
+                                    color: Theme.of(context)
+                                        .textSelectionTheme
+                                        .selectionColor),
                               ),
                               // Text(
                               //   "last seen today at 12:05",

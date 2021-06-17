@@ -12,9 +12,11 @@ class ForgetPassword extends StatefulWidget {
 
 class ForgetPasswordState extends State<ForgetPassword> {
   ForgetPasswordState();
-  @override
+
   final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
+  //final TextEditingController _passwordController = TextEditingController();
+
+  @override
   Widget build(BuildContext context) {
     MediaQueryData mediaQuery = MediaQuery.of(context);
     return Scaffold(
@@ -152,7 +154,6 @@ class ForgetPasswordState extends State<ForgetPassword> {
     TextEditingController controller,
     TextInputType keyboardType,
     bool obscure,
-    String icon,
     TextAlign textAlign,
     Widget widgetIcon,
   }) {

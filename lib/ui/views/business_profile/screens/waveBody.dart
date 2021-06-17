@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:vector_math/vector_math.dart' as Vector;
 
-class waveBody extends StatefulWidget {
+class WaveBody extends StatefulWidget {
   final Size size;
   final int xOffset;
   final int yOffset;
@@ -11,10 +11,10 @@ class waveBody extends StatefulWidget {
   final String title;
   final String subTitle;
 
-  waveBody(
+  WaveBody(
       {Key key,
       @required this.title,
-      @required this.subTitle,
+      this.subTitle,
       @required this.size,
       this.xOffset,
       this.yOffset,
@@ -23,11 +23,11 @@ class waveBody extends StatefulWidget {
 
   @override
   State<StatefulWidget> createState() {
-    return new _waveBodyState();
+    return new _WaveBodyState();
   }
 }
 
-class _waveBodyState extends State<waveBody> with TickerProviderStateMixin {
+class _WaveBodyState extends State<WaveBody> with TickerProviderStateMixin {
   AnimationController animationController;
   List<Offset> animList1 = [];
 

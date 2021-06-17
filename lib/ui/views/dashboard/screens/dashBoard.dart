@@ -38,7 +38,7 @@ class DashBoardState extends State<DashBoard> {
   }
 
   Widget build(BuildContext context) {
-    final ScrollController _scrollController = ScrollController();
+    //final ScrollController _scrollController = ScrollController();
     return BlocProvider(
       create: (context) => dashboardBloc,
       child: BlocConsumer<DashboardBloc, DashboardState>(
@@ -147,7 +147,7 @@ class DashBoardState extends State<DashBoard> {
                 "Want to find price information for any product?",
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                    color: Theme.of(context).textSelectionColor,
+                    color: Theme.of(context).textSelectionTheme.selectionColor,
                     fontWeight: FontWeight.w500,
                     fontSize: 18),
               ),
@@ -259,7 +259,9 @@ Column userTopicsWidget(BuildContext context, DashboardState state) {
                       "Your Preferred Topics To Listen on:",
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                          color: Theme.of(context).textSelectionColor,
+                          color: Theme.of(context)
+                              .textSelectionTheme
+                              .selectionColor,
                           fontWeight: FontWeight.w500,
                           fontSize: 11),
                     ),
@@ -391,7 +393,9 @@ class CircularInfoCard extends StatelessWidget {
                         "New Discussion",
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                            color: Theme.of(context).textSelectionColor,
+                            color: Theme.of(context)
+                                .textSelectionTheme
+                                .selectionColor,
                             fontWeight: FontWeight.w500,
                             fontSize: 10),
                       ),
@@ -408,7 +412,7 @@ class CircularInfoCard extends StatelessWidget {
                 item.name,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                    color: Theme.of(context).textSelectionColor,
+                    color: Theme.of(context).textSelectionTheme.selectionColor,
                     fontWeight: FontWeight.w500,
                     fontSize: 14),
               ),
@@ -461,7 +465,9 @@ class RatioCard extends StatelessWidget {
                         item.brandName,
                         textAlign: TextAlign.start,
                         style: TextStyle(
-                            color: Theme.of(context).textSelectionColor,
+                            color: Theme.of(context)
+                                .textSelectionTheme
+                                .selectionColor,
                             fontWeight: FontWeight.w500,
                             fontSize: 20),
                       ),

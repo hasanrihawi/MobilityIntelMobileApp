@@ -178,7 +178,7 @@ Widget itemDrawer(
               Text(
                 txt,
                 style: TextStyle(
-                    color: Theme.of(context).textSelectionColor,
+                    color: Theme.of(context).textSelectionTheme.selectionColor,
                     fontSize: 15.5),
               ),
               Padding(

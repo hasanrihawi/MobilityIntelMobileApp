@@ -8,13 +8,14 @@ import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:logging/logging.dart';
 
 part 'hash_tag_event.dart';
 part 'hash_tag_state.dart';
 
 class HashTagBloc extends Bloc<HashTagEvent, HashTagState> {
   final String hashTag;
-
+  final logger = Logger("HashTagBloc");
   HashTagBloc(this.hashTag) : super(HashTagInitial()) {
     HashTagLoad event = HashTagLoad(hashTag);
     this.add(event);
@@ -53,6 +54,7 @@ class HashTagBloc extends Bloc<HashTagEvent, HashTagState> {
         yield LoadMoreDataFinished(globalPosts);
       } on Exception catch (ex) {
         yield HashTagError(ErrorConstants.defaultError);
+        logger.severe(ex);
         return;
       }
     } else if (event is FollowHashTag) {
@@ -61,6 +63,7 @@ class HashTagBloc extends Bloc<HashTagEvent, HashTagState> {
         await RestApiService().followHashTag(event.tagName);
       } on Exception catch (ex) {
         yield HashTagError(ErrorConstants.defaultError);
+        logger.severe(ex);
         return;
       }
     } else if (event is UnfollowHashTag) {
@@ -69,6 +72,7 @@ class HashTagBloc extends Bloc<HashTagEvent, HashTagState> {
         await RestApiService().unfollowHashTag(event.tagName);
       } on Exception catch (ex) {
         yield HashTagError(ErrorConstants.defaultError);
+        logger.severe(ex);
         return;
       }
     }

@@ -129,7 +129,7 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
           showTitles: true,
           reservedSize: 22,
           getTextStyles: (value) => TextStyle(
-            color: Theme.of(context).textSelectionColor,
+            color: Theme.of(context).textSelectionTheme.selectionColor,
             fontWeight: FontWeight.w100,
             fontSize: 11,
           ),
@@ -150,7 +150,7 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
         leftTitles: SideTitles(
           showTitles: true,
           getTextStyles: (value) => TextStyle(
-            color: Theme.of(context).textSelectionColor,
+            color: Theme.of(context).textSelectionTheme.selectionColor,
             fontWeight: FontWeight.w100,
             fontSize: 14,
           ),
@@ -166,7 +166,7 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
         show: true,
         border: Border(
           bottom: BorderSide(
-            color: Theme.of(context).textSelectionColor,
+            color: Theme.of(context).textSelectionTheme.selectionColor,
             width: 1,
           ),
           left: BorderSide(

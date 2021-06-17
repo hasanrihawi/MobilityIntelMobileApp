@@ -9,13 +9,14 @@ import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:logging/logging.dart';
 
 part 'profile_event.dart';
 part 'profile_state.dart';
 
 class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   ProfileBloc() : super(ProfileInitial());
-
+  final logger = Logger("ProfileBloc");
   @override
   Stream<ProfileState> mapEventToState(
     ProfileEvent event,
@@ -57,6 +58,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         }
       } on Exception catch (ex) {
         yield Error(ErrorConstants.defaultError);
+        logger.severe(ex);
         return;
       }
     } else if (event is FollowUserDataEvent) {
@@ -65,6 +67,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         // yield FollowingUserFinished();
       } catch (e) {
         yield Error(ErrorConstants.defaultError);
+        logger.severe(e);
       }
     } else if (event is UnfollowUserDataEvent) {
       try {
@@ -72,6 +75,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         // yield FollowingUserFinished();
       } catch (e) {
         yield Error(ErrorConstants.defaultError);
+        logger.severe(e);
       }
     } else if (event is BlockUserDataEvent) {
       try {
@@ -79,6 +83,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         await RestApiService().blockUser(event.userId);
       } catch (e) {
         yield Error(ErrorConstants.defaultError);
+        logger.severe(e);
       }
     } else if (event is UnblockUserDataEvent) {
       try {
@@ -86,6 +91,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         await RestApiService().unblockUser(event.userId);
       } catch (e) {
         yield Error(ErrorConstants.defaultError);
+        logger.severe(e);
       }
     }
   }

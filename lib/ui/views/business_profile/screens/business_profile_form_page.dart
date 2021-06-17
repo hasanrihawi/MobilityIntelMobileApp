@@ -91,7 +91,7 @@ class BusinessProfileFormPage extends StatelessWidget {
             ///
             /// Create wave header
             ///
-            waveBody(
+            WaveBody(
                 title: model.name,
                 size: size,
                 xOffset: 0,
@@ -99,7 +99,7 @@ class BusinessProfileFormPage extends StatelessWidget {
                 color: Colors.red),
             Opacity(
               opacity: 0.9,
-              child: waveBody(
+              child: WaveBody(
                 title: model.name,
                 size: size,
                 xOffset: 60,

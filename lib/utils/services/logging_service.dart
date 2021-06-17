@@ -1,11 +1,8 @@
 import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
-import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:uuid/uuid.dart';
-import 'package:uuid/uuid_util.dart';
 
 import 'analytics_service.dart';
 

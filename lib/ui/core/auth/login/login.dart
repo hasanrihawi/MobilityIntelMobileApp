@@ -15,7 +15,7 @@ class LoginState extends State<Login> with TickerProviderStateMixin {
 
   @override
   void dispose() {
-    _introShow = false;
+    //_introShow = false;
     animationController.dispose();
     super.dispose();
   }
@@ -39,11 +39,11 @@ class LoginState extends State<Login> with TickerProviderStateMixin {
     animationController.forward();
   }
 
-  bool _introShow;
+  //bool _introShow;
   double widget1Opacity = 0.0;
-  String _email, _pass;
-  bool _visible = true;
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  //String _email, _pass;
+  //bool _visible = true;
+  //final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   _getVideoBackground() {
     double screenHeight = MediaQuery.of(context).size.height;
     double screenWidth = MediaQuery.of(context).size.width;

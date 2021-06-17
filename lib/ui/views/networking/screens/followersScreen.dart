@@ -75,7 +75,7 @@ class _FollowersScreenState extends State<FollowersScreen> {
             leading: IconButton(
               icon: Icon(
                 Icons.arrow_back,
-                color: Theme.of(context).textSelectionColor,
+                color: Theme.of(context).textSelectionTheme.selectionColor,
               ),
               onPressed: () => Navigator.of(context).pop(),
             ),
@@ -138,7 +138,8 @@ class _FollowersScreenState extends State<FollowersScreen> {
             ),
             placeholder: (context, url) => CircularProgressIndicator(),
             errorWidget: (context, url, error) => CircleAvatar(
-              foregroundColor: Theme.of(context).textSelectionColor,
+              foregroundColor:
+                  Theme.of(context).textSelectionTheme.selectionColor,
               backgroundColor: Theme.of(context).accentColor.withOpacity(0.4),
               child: Text(
                 user.fullName[0],
@@ -224,7 +225,8 @@ class _FollowersScreenState extends State<FollowersScreen> {
         padding: EdgeInsets.only(top: 10, left: 5),
         child: Text(label,
             style: TextStyle(
-                fontSize: 20, color: Theme.of(context).textSelectionColor)));
+                fontSize: 20,
+                color: Theme.of(context).textSelectionTheme.selectionColor)));
   }
 }
 

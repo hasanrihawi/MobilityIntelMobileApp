@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
+
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/mentionsRequest.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
@@ -99,10 +99,11 @@ class PostState extends State<Post> {
               centerTitle: true,
               title: Text(
                 "New Post",
-                style: TextStyle(color: Theme.of(context).textSelectionColor),
+                style: TextStyle(
+                    color: Theme.of(context).textSelectionTheme.selectionColor),
               ),
-              iconTheme:
-                  IconThemeData(color: Theme.of(context).textSelectionColor),
+              iconTheme: IconThemeData(
+                  color: Theme.of(context).textSelectionTheme.selectionColor),
               elevation: 0.0,
               backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             ),
@@ -142,8 +143,9 @@ class PostState extends State<Post> {
                                         CircularProgressIndicator(),
                                     errorWidget: (context, url, error) =>
                                         CircleAvatar(
-                                      foregroundColor:
-                                          Theme.of(context).textSelectionColor,
+                                      foregroundColor: Theme.of(context)
+                                          .textSelectionTheme
+                                          .selectionColor,
                                       backgroundColor: Theme.of(context)
                                           .accentColor
                                           .withOpacity(0.4),
@@ -214,7 +216,9 @@ class PostState extends State<Post> {
                             child: IconButton(
                               icon: Icon(
                                 CupertinoIcons.play_circle,
-                                color: Theme.of(context).textSelectionColor,
+                                color: Theme.of(context)
+                                    .textSelectionTheme
+                                    .selectionColor,
                                 size: 60,
                               ),
                               tooltip: 'Play',

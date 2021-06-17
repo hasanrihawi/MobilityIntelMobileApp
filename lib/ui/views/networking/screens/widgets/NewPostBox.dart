@@ -50,8 +50,9 @@ class NewPostBox extends StatelessWidget {
                                   CircularProgressIndicator(),
                               errorWidget: (context, url, error) =>
                                   CircleAvatar(
-                                foregroundColor:
-                                    Theme.of(context).textSelectionColor,
+                                foregroundColor: Theme.of(context)
+                                    .textSelectionTheme
+                                    .selectionColor,
                                 backgroundColor: Theme.of(context)
                                     .accentColor
                                     .withOpacity(0.4),

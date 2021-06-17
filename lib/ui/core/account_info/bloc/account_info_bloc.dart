@@ -1,18 +1,20 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:logging/logging.dart';
 
 part 'account_info_event.dart';
 part 'account_info_state.dart';
 
 class AccountInfoBloc extends Bloc<AccountInfoEvent, AccountInfoState> {
   Profile model = new Profile();
-
+  final logger = Logger("AccountInfoBloc");
   AccountInfoBloc() : super(AccountInfoInitial(new Profile())) {
     LoadAccountInfoEvent event = LoadAccountInfoEvent();
     this.add(event);
@@ -30,8 +32,8 @@ class AccountInfoBloc extends Bloc<AccountInfoEvent, AccountInfoState> {
         await new RestApiService().updateProfile(event.payload);
         yield AccountInfoSuccess(model);
       } on Exception catch (ex) {
-        yield AccountInfoError(
-            "An error has been occurred, please try again", model);
+        yield AccountInfoError(ErrorConstants.defaultError, model);
+        logger.severe(ex);
       }
     }
 
@@ -46,8 +48,8 @@ class AccountInfoBloc extends Bloc<AccountInfoEvent, AccountInfoState> {
         model.imageUrl = newModel.imageUrl;
         yield AccountInfoSuccessUpload(model.imageUrl, newModel);
       } catch (ex) {
-        yield AccountInfoError(
-            "An error has been occurred, please try again", model);
+        yield AccountInfoError(ErrorConstants.defaultError, model);
+        logger.severe(ex);
       }
     }
 
@@ -61,8 +63,8 @@ class AccountInfoBloc extends Bloc<AccountInfoEvent, AccountInfoState> {
 
         yield AccountInfoLoaded(model);
       } on Exception catch (ex) {
-        yield AccountInfoError(
-            "An error has been occurred, please try again", model);
+        yield AccountInfoError(ErrorConstants.defaultError, model);
+        logger.severe(ex);
       }
     }
   }

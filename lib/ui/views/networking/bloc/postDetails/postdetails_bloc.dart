@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/comment.dart';
 import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:logging/logging.dart';
 
 part 'postdetails_event.dart';
 part 'postdetails_state.dart';
@@ -15,7 +17,7 @@ class PostDetailsBloc extends Bloc<PostdetailsEvent, PostDetailsState> {
     LoadPostdetailsEvent event = LoadPostdetailsEvent();
     this.add(event);
   }
-
+  final logger = Logger("PostDetailsBloc");
   @override
   Stream<PostDetailsState> mapEventToState(
     PostdetailsEvent event,
@@ -37,7 +39,8 @@ class PostDetailsBloc extends Bloc<PostdetailsEvent, PostDetailsState> {
             user: User.fromProfile(currentProfile));
         yield CommentAdded(commentForReturn);
       } on Exception catch (ex) {
-        yield Error("An error has been occurred, please try again later!");
+        yield Error(ErrorConstants.defaultError);
+        logger.severe(ex);
       }
     }
   }

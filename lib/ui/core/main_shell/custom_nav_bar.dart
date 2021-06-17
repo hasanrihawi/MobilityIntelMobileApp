@@ -19,7 +19,7 @@ class _BottomNavigationDotBarState extends State<BottomNavigationDotBar> {
   GlobalKey _keyBottomBar = GlobalKey();
   double _numPositionBase, _numDifferenceBase, _positionLeftIndicatorDot;
   int _indexPageSelected = 0;
-  Color _color, _activeColor;
+  Color _activeColor;
 
   @override
   void initState() {
@@ -28,7 +28,7 @@ class _BottomNavigationDotBarState extends State<BottomNavigationDotBar> {
   }
 
   _afterLayout(_) {
-    _color = widget.color ?? Theme.of(context).hintColor;
+    //_color = widget.color ?? Theme.of(context).hintColor;
     _activeColor = widget.activeColor ?? Theme.of(context).accentColor;
     final sizeBottomBar =
         (_keyBottomBar.currentContext.findRenderObject() as RenderBox).size;
@@ -84,7 +84,7 @@ class _BottomNavigationDotBarState extends State<BottomNavigationDotBar> {
 
   List<_NavigationIconButton> _createNavigationIconButtonList(
       Map<int, BottomNavigationDotBarItem> mapItem) {
-    List<_NavigationIconButton> children = List<_NavigationIconButton>();
+    List<_NavigationIconButton> children = <_NavigationIconButton>[];
     mapItem.forEach((index, item) => children.add(_NavigationIconButton(
             item.icon,
             (index == _indexPageSelected) ? _activeColor : item.colorIcon,

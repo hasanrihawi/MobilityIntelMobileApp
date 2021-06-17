@@ -2,7 +2,6 @@ import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/comment.dart';
 import 'package:MobilityIntelMobileApp/models/topic.dart';
 import 'package:MobilityIntelMobileApp/models/user.dart';
-import 'package:flutter_mentions/flutter_mentions.dart';
 
 class PostForReturn {
   final String referenceId;

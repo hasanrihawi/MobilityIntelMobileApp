@@ -2,6 +2,7 @@
 // for that we need to write the rest API call at a single place and need to return the data
 
 import 'dart:io';
+
 import 'package:MobilityIntelMobileApp/constants/api_path.dart';
 import 'package:MobilityIntelMobileApp/models/WatchListForReturn.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
@@ -11,9 +12,8 @@ import 'package:MobilityIntelMobileApp/models/editionForReturn.dart';
 import 'package:MobilityIntelMobileApp/models/userBrief.dart';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/models/userTopics.dart';
-import 'package:MobilityIntelMobileApp/utils/services/dio_retry/retry_interceptor.dart';
 import 'package:dio/dio.dart';
-import 'dio_retry/options.dart';
+
 import 'interceptors_wrapper.dart';
 
 class RestApiService {

@@ -3,14 +3,11 @@ import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/hash_tag_bloc/ha
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/hashTagSummaryCard.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postCard.dart';
-import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:lazy_load_scrollview/lazy_load_scrollview.dart';
 import 'package:shimmer/shimmer.dart';
-
-import 'widgets/hashTagSummaryLoading.dart';
 
 class HashTag extends StatefulWidget {
   final String tagName;

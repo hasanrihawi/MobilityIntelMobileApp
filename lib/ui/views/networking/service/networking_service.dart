@@ -1,13 +1,9 @@
 // We do call the rest API to get, store data on a remote api
 // for that we need to write the rest API call at a single place and need to return the data
-import 'dart:developer';
 import 'dart:io';
 import 'package:MobilityIntelMobileApp/constants/api_path.dart';
-import 'package:MobilityIntelMobileApp/models/_index.dart';
-import 'package:MobilityIntelMobileApp/models/brandsDaily.dart';
 import 'package:MobilityIntelMobileApp/models/postReportRequest.dart';
 import 'package:MobilityIntelMobileApp/models/userBrief.dart';
-import 'package:MobilityIntelMobileApp/models/userTopics.dart';
 import 'package:MobilityIntelMobileApp/utils/services/interceptors_wrapper.dart';
 import 'package:dio/dio.dart';
 

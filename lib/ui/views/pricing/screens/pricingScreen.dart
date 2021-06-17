@@ -218,7 +218,8 @@ class PricingScreenState extends State<PricingScreen> {
                     "Filter By Brand/Category:",
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                        color: Theme.of(context).textSelectionColor,
+                        color:
+                            Theme.of(context).textSelectionTheme.selectionColor,
                         fontWeight: FontWeight.w500,
                         fontSize: 11),
                   ),
@@ -289,7 +290,7 @@ class PricingScreenState extends State<PricingScreen> {
         label: Text(
           obj.name,
           style: TextStyle(
-            color: Theme.of(context).textSelectionColor,
+            color: Theme.of(context).textSelectionTheme.selectionColor,
             fontSize: 12,
           ),
         ),
@@ -324,7 +325,7 @@ class PricingScreenState extends State<PricingScreen> {
         label: Text(
           attribute.currentName,
           style: TextStyle(
-            color: Theme.of(context).textSelectionColor,
+            color: Theme.of(context).textSelectionTheme.selectionColor,
             fontSize: 12,
           ),
         ),
@@ -407,7 +408,7 @@ class PricingScreenState extends State<PricingScreen> {
         child: Text(
           'Pricing',
           style: TextStyle(
-              color: Theme.of(context).textSelectionColor,
+              color: Theme.of(context).textSelectionTheme.selectionColor,
               fontSize: 30,
               fontWeight: FontWeight.w100),
         ),

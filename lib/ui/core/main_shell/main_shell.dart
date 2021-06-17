@@ -1,13 +1,7 @@
-import 'package:MobilityIntelMobileApp/ui/core/chat/chat.dart';
 import 'package:MobilityIntelMobileApp/ui/core/drawer/drawer_layout.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Model/ChatModel.dart';
-import 'package:MobilityIntelMobileApp/ui/views/chat/Pages/ChatPage.dart';
-import 'package:MobilityIntelMobileApp/ui/views/chat/Screens/Homescreen.dart';
-import 'package:MobilityIntelMobileApp/ui/views/chat/Screens/LoginScreen.dart';
-import 'package:MobilityIntelMobileApp/ui/views/chat/main_chats.dart';
 import 'package:MobilityIntelMobileApp/ui/views/dashboard/screens/dashBoard.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/networking.dart';
-import 'package:MobilityIntelMobileApp/ui/views/networking/screens/post.dart';
 import 'package:MobilityIntelMobileApp/ui/views/pricing/screens/pricingScreen.dart';
 import 'package:MobilityIntelMobileApp/ui/views/under_construction.dart';
 import 'package:MobilityIntelMobileApp/utils/icons/app_custom_icons.dart';
@@ -72,7 +66,7 @@ class BottomNavBarState extends State<MainShell> {
     // ),
   ];
   int currentIndex = 0;
-  bool _color = true;
+  //bool _color = true;
   final GlobalKey<ScaffoldState> _scaffoldKey = new GlobalKey<ScaffoldState>();
 
   Widget callPage(int current) {
@@ -92,13 +86,13 @@ class BottomNavBarState extends State<MainShell> {
 
         break;
       case 3:
-         return FullScreenImage();
+        return FullScreenImage();
 
         // return MainChats();
-       // //return Homescreen(
-       //   chatmodels: chatmodels,
-      //    sourchat: sourceChat,
-      //  );
+        // //return Homescreen(
+        //   chatmodels: chatmodels,
+        //    sourchat: sourceChat,
+        //  );
 
         //return new news();
         break;
