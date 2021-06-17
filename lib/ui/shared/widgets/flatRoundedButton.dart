@@ -9,16 +9,22 @@ ButtonTheme flatRoundedButton(
     double fontSize,
     VoidCallback onCustomButtonPressed,
     {bool isLoading = false}) {
+  final ButtonStyle buttonStyle = ElevatedButton.styleFrom(
+      onPrimary: backGroundcolor,
+      primary: backGroundcolor,
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(9.0),
+          side: BorderSide(color: backGroundcolor)));
+
   return ButtonTheme(
       minWidth: width,
       height: height,
-      child: RaisedButton(
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(9.0),
-            side: BorderSide(color: backGroundcolor)),
+      child: ElevatedButton(
+        style: buttonStyle,
+
         onPressed: onCustomButtonPressed,
-        color: backGroundcolor,
-        textColor: Colors.white,
+        // color: backGroundcolor,
+        // textColor: Colors.white,
         child: Container(
           width: width,
           height: height,
