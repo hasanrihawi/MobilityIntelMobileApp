@@ -2,7 +2,6 @@ import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:particles_flutter/particles_flutter.dart';
 
 class Login extends StatefulWidget {
   Login();
@@ -44,45 +43,45 @@ class LoginState extends State<Login> with TickerProviderStateMixin {
   //String _email, _pass;
   //bool _visible = true;
   //final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  _getVideoBackground() {
-    double screenHeight = MediaQuery.of(context).size.height;
-    double screenWidth = MediaQuery.of(context).size.width;
-    return Container(
-      decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage(AssetPath.getStarted),
-          fit: BoxFit.cover,
-        ),
-      ),
-      child: Center(
-        child: Container(
-          child: Center(
-            child: CircularParticle(
-                awayRadius: 80,
-                numberOfParticles: 140,
-                speedOfParticles: 0.3,
-                height: screenHeight,
-                width: screenWidth,
-                onTapAnimation: true,
-                particleColor: Colors.white10,
-                awayAnimationDuration: Duration(milliseconds: 10),
-                maxParticleSize: 4,
-                isRandSize: false,
-                isRandomColor: true,
-                randColorList: [
-                  Colors.white10,
-                ],
-                awayAnimationCurve: Curves.easeInOutBack,
-                enableHover: false,
-                hoverColor: Colors.white,
-                hoverRadius: 90,
-                connectDots: true //not recommended
-                ),
-          ),
-        ),
-      ),
-    );
-  }
+  // _getVideoBackground() {
+  //   double screenHeight = MediaQuery.of(context).size.height;
+  //   double screenWidth = MediaQuery.of(context).size.width;
+  //   return Container(
+  //     decoration: BoxDecoration(
+  //       image: DecorationImage(
+  //         image: AssetImage(AssetPath.getStarted),
+  //         fit: BoxFit.cover,
+  //       ),
+  //     ),
+  //     child: Center(
+  //       child: Container(
+  //         child: Center(
+  //           child: CircularParticle(
+  //               awayRadius: 80,
+  //               numberOfParticles: 140,
+  //               speedOfParticles: 0.3,
+  //               height: screenHeight,
+  //               width: screenWidth,
+  //               onTapAnimation: true,
+  //               particleColor: Colors.white10,
+  //               awayAnimationDuration: Duration(milliseconds: 10),
+  //               maxParticleSize: 4,
+  //               isRandSize: false,
+  //               isRandomColor: true,
+  //               randColorList: [
+  //                 Colors.white10,
+  //               ],
+  //               awayAnimationCurve: Curves.easeInOutBack,
+  //               enableHover: false,
+  //               hoverColor: Colors.white,
+  //               hoverRadius: 90,
+  //               connectDots: true //not recommended
+  //               ),
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   _getContent() {
     double startLogoHeight = MediaQuery.of(context).size.height / 4;

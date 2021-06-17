@@ -24,15 +24,15 @@ class _EditionCardState extends State<EditionCard> {
   bool isDeleted = false;
   bool isDeleting = false;
   EditioncardBloc bloc;
-  Animation<double> _rotationAnimation;
+  //Animation<double> _rotationAnimation;
 
   SlidableController slidableController;
   void handleSlideAnimationChanged(Animation<double> slideAnimation) {
-    var slid = Slidable.of(context);
+    //var slid = Slidable.of(context);
 
-    setState(() {
-      _rotationAnimation = slideAnimation;
-    });
+    // setState(() {
+    //   _rotationAnimation = slideAnimation;
+    // });
   }
 
   handleSlideIsOpenChanged(bool isOpen) {}
@@ -93,7 +93,6 @@ class _EditionCardState extends State<EditionCard> {
               color: Theme.of(context).backgroundColor.withOpacity(0.3),
               icon: Icons.info,
               onTap: () {
-                var slid = Slidable.of(context);
                 Application.router.navigateTo(
                     context,
                     Routes.productDetails

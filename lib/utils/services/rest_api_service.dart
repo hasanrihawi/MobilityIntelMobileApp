@@ -67,7 +67,10 @@ class RestApiService {
       else
         throw new Exception();
     } on DioError catch (e) {
-      if (e.response.statusCode == HttpStatus.notFound) return null;
+      if (e.response.statusCode == HttpStatus.notFound)
+        return null;
+      else
+        throw e;
     } on Exception catch (e) {
       throw e;
     }

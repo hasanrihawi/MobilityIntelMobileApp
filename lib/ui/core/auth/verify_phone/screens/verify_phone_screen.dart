@@ -15,7 +15,7 @@ class VerifyPhoneScreen extends StatefulWidget {
 }
 
 class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
-  final TextEditingController _CodeController = TextEditingController();
+  final TextEditingController _codeController = TextEditingController();
 
   bool isLoading = false;
   String _code;
@@ -172,7 +172,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                                       fontSize: 30,
                                     ),
                                     textAlign: TextAlign.center,
-                                    controller: _CodeController,
+                                    controller: _codeController,
                                     keyboardType: TextInputType.number,
                                     inputFormatters: <TextInputFormatter>[
                                       TextInputMask(mask: '999999')
@@ -204,8 +204,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                           mainAxisAlignment: MainAxisAlignment.end,
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            FlatButton(
-                                textColor: Colors.white70,
+                            TextButton(
                                 onPressed: () {
                                   final checkCodeEvent = new ReSendCodeEvent();
 
@@ -216,6 +215,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                                 },
                                 child: Text(
                                   "Resend",
+                                  style: TextStyle(color: Colors.white70),
                                 )),
                           ],
                         ),
@@ -259,7 +259,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                                         verifyPhoneBloc.add(checkCodeEvent);
                                       }
                                     }),
-                                    FlatButton(
+                                    TextButton(
                                         onPressed: () {
                                           Application.router.pop(context);
                                         },

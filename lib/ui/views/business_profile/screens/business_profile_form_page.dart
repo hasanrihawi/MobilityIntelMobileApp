@@ -1,6 +1,5 @@
 import 'package:MobilityIntelMobileApp/models/business.dart';
 import 'package:MobilityIntelMobileApp/ui/views/business_profile/screens/business_profile_line.dart';
-import 'package:MobilityIntelMobileApp/ui/views/business_profile/screens/waveBody.dart';
 import 'package:flutter/material.dart';
 
 class BusinessProfileFormPage extends StatelessWidget {
@@ -82,33 +81,33 @@ class BusinessProfileFormPage extends StatelessWidget {
     );
   }
 
-  _header(BuildContext context) {
-    Size size = Size(MediaQuery.of(context).size.width, 200.0);
-    return Column(
-      children: <Widget>[
-        Stack(
-          children: <Widget>[
-            ///
-            /// Create wave header
-            ///
-            WaveBody(
-                title: model.name,
-                size: size,
-                xOffset: 0,
-                yOffset: 0,
-                color: Colors.red),
-            Opacity(
-              opacity: 0.9,
-              child: WaveBody(
-                title: model.name,
-                size: size,
-                xOffset: 60,
-                yOffset: 10,
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
+  // _header(BuildContext context) {
+  //   Size size = Size(MediaQuery.of(context).size.width, 200.0);
+  //   return Column(
+  //     children: <Widget>[
+  //       Stack(
+  //         children: <Widget>[
+  //           ///
+  //           /// Create wave header
+  //           ///
+  //           WaveBody(
+  //               title: model.name,
+  //               size: size,
+  //               xOffset: 0,
+  //               yOffset: 0,
+  //               color: Colors.red),
+  //           Opacity(
+  //             opacity: 0.9,
+  //             child: WaveBody(
+  //               title: model.name,
+  //               size: size,
+  //               xOffset: 60,
+  //               yOffset: 10,
+  //             ),
+  //           ),
+  //         ],
+  //       ),
+  //     ],
+  //   );
+  // }
 }

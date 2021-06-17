@@ -412,144 +412,152 @@ class _CompleteRegistrationScreenState extends State<CompleteRegistrationScreen>
                             duration: Duration(milliseconds: 800),
                             opacity: _introShow ? 1.0 : 0,
                             child: FormField(
-                              builder: (state) {
-                                return CheckboxListTile(
-                                  controlAffinity:
-                                      ListTileControlAffinity.leading,
-                                  value: _agree,
-                                  title: Column(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Padding(
-                                        padding: const EdgeInsets.only(top: 10),
-                                        child: Text.rich(TextSpan(
-                                          children: [
-                                            TextSpan(
-                                                text: " I agree to the",
-                                                style: TextStyle(
-                                                  color: Colors.white,
-                                                  fontFamily: "RedHatText",
-                                                  fontSize: 20,
-                                                  fontWeight: FontWeight.normal,
-                                                )),
-                                            TextSpan(
-                                                text: " Privacy Policy ",
-                                                style: TextStyle(
-                                                  fontFamily: "RedHatText",
-                                                  fontSize: 20,
-                                                  fontWeight: FontWeight.normal,
-                                                ),
-                                                recognizer:
-                                                    new TapGestureRecognizer()
-                                                      ..onTap = () async {
-                                                        if (await canLaunch(
-                                                            "https://mobilityintel.com/#/privacy")) {
-                                                          await launch(
-                                                            "https://mobilityintel.com/#/privacy",
-                                                            forceSafariVC:
-                                                                false,
-                                                          );
-                                                        }
-                                                      }),
-                                            TextSpan(
-                                                text: ",",
-                                                style: TextStyle(
-                                                  color: Colors.white,
-                                                  fontFamily: "RedHatText",
-                                                  fontSize: 20,
-                                                  fontWeight: FontWeight.normal,
-                                                )),
-                                            TextSpan(
-                                                text: " EULA terms ",
-                                                style: TextStyle(
-                                                  fontFamily: "RedHatText",
-                                                  fontSize: 20,
-                                                  fontWeight: FontWeight.normal,
-                                                ),
-                                                recognizer:
-                                                    new TapGestureRecognizer()
-                                                      ..onTap = () async {
-                                                        if (await canLaunch(
-                                                            "https://mobilityintel.com/#/EULA")) {
-                                                          await launch(
-                                                            "https://mobilityintel.com/#/EULA",
-                                                            forceSafariVC:
-                                                                false,
-                                                          );
-                                                        }
-                                                      }),
-                                            TextSpan(
-                                                text: " and ",
-                                                style: TextStyle(
-                                                  color: Colors.white,
-                                                  fontFamily: "RedHatText",
-                                                  fontSize: 20,
-                                                  fontWeight: FontWeight.normal,
-                                                )),
-                                            TextSpan(
-                                                text: " Terms of Service",
-                                                style: TextStyle(
-                                                  fontFamily: "RedHatText",
-                                                  fontSize: 20,
-                                                  fontWeight: FontWeight.normal,
-                                                ),
-                                                recognizer:
-                                                    new TapGestureRecognizer()
-                                                      ..onTap = () async {
-                                                        if (await canLaunch(
-                                                            "https://mobilityintel.com/#/term")) {
-                                                          await launch(
-                                                            "https://mobilityintel.com/#/term",
-                                                            forceSafariVC: true,
-                                                          );
-                                                        }
-                                                      }),
-                                          ],
-                                          text: " ",
-                                          style: TextStyle(
-                                              color: Colors.blue,
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.w100),
-                                        )),
-                                      ),
-                                      // Text(
-                                      //     " I agree to the Privacy Policy and Terms of Service",
+                                builder: (state) {
+                                  return CheckboxListTile(
+                                    controlAffinity:
+                                        ListTileControlAffinity.leading,
+                                    value: _agree,
+                                    title: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding:
+                                              const EdgeInsets.only(top: 10),
+                                          child: Text.rich(TextSpan(
+                                            children: [
+                                              TextSpan(
+                                                  text: " I agree to the",
+                                                  style: TextStyle(
+                                                    color: Colors.white,
+                                                    fontFamily: "RedHatText",
+                                                    fontSize: 20,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  )),
+                                              TextSpan(
+                                                  text: " Privacy Policy ",
+                                                  style: TextStyle(
+                                                    fontFamily: "RedHatText",
+                                                    fontSize: 20,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                  recognizer:
+                                                      new TapGestureRecognizer()
+                                                        ..onTap = () async {
+                                                          if (await canLaunch(
+                                                              "https://mobilityintel.com/#/privacy")) {
+                                                            await launch(
+                                                              "https://mobilityintel.com/#/privacy",
+                                                              forceSafariVC:
+                                                                  false,
+                                                            );
+                                                          }
+                                                        }),
+                                              TextSpan(
+                                                  text: ",",
+                                                  style: TextStyle(
+                                                    color: Colors.white,
+                                                    fontFamily: "RedHatText",
+                                                    fontSize: 20,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  )),
+                                              TextSpan(
+                                                  text: " EULA terms ",
+                                                  style: TextStyle(
+                                                    fontFamily: "RedHatText",
+                                                    fontSize: 20,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                  recognizer:
+                                                      new TapGestureRecognizer()
+                                                        ..onTap = () async {
+                                                          if (await canLaunch(
+                                                              "https://mobilityintel.com/#/EULA")) {
+                                                            await launch(
+                                                              "https://mobilityintel.com/#/EULA",
+                                                              forceSafariVC:
+                                                                  false,
+                                                            );
+                                                          }
+                                                        }),
+                                              TextSpan(
+                                                  text: " and ",
+                                                  style: TextStyle(
+                                                    color: Colors.white,
+                                                    fontFamily: "RedHatText",
+                                                    fontSize: 20,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  )),
+                                              TextSpan(
+                                                  text: " Terms of Service",
+                                                  style: TextStyle(
+                                                    fontFamily: "RedHatText",
+                                                    fontSize: 20,
+                                                    fontWeight:
+                                                        FontWeight.normal,
+                                                  ),
+                                                  recognizer:
+                                                      new TapGestureRecognizer()
+                                                        ..onTap = () async {
+                                                          if (await canLaunch(
+                                                              "https://mobilityintel.com/#/term")) {
+                                                            await launch(
+                                                              "https://mobilityintel.com/#/term",
+                                                              forceSafariVC:
+                                                                  true,
+                                                            );
+                                                          }
+                                                        }),
+                                            ],
+                                            text: " ",
+                                            style: TextStyle(
+                                                color: Colors.blue,
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w100),
+                                          )),
+                                        ),
+                                        // Text(
+                                        //     " I agree to the Privacy Policy and Terms of Service",
 
-                                      //     style: TextStyle(
-                                      //       fontFamily: "RedHatText",
-                                      //       fontSize: 20,
-                                      //       fontWeight: FontWeight.normal,
-                                      //     )),
-                                    ],
-                                  ),
-                                  checkColor: Theme.of(context)
-                                      .textSelectionTheme
-                                      .selectionColor,
-                                  subtitle: Text(
-                                    state.errorText ?? '',
-                                    style: TextStyle(
-                                      color: Theme.of(context).errorColor,
+                                        //     style: TextStyle(
+                                        //       fontFamily: "RedHatText",
+                                        //       fontSize: 20,
+                                        //       fontWeight: FontWeight.normal,
+                                        //     )),
+                                      ],
                                     ),
-                                  ),
-                                  activeColor: Theme.of(context).accentColor,
-                                  onChanged: (bool value) {
-                                    setState(() {
-                                      _agree = value;
-                                    });
-                                  },
-                                );
-                              },
-                              validator: (value) {
-                                if (!_agree) {
-                                  return 'You have to accept terms to continue';
-                                } else {
-                                  return null;
-                                }
-                              },
-                              autovalidate: true,
-                            ),
+                                    checkColor: Theme.of(context)
+                                        .textSelectionTheme
+                                        .selectionColor,
+                                    subtitle: Text(
+                                      state.errorText ?? '',
+                                      style: TextStyle(
+                                        color: Theme.of(context).errorColor,
+                                      ),
+                                    ),
+                                    activeColor: Theme.of(context).accentColor,
+                                    onChanged: (bool value) {
+                                      setState(() {
+                                        _agree = value;
+                                      });
+                                    },
+                                  );
+                                },
+                                validator: (value) {
+                                  if (!_agree) {
+                                    return 'You have to accept terms to continue';
+                                  } else {
+                                    return null;
+                                  }
+                                },
+                                autovalidateMode: AutovalidateMode.always),
                           ),
 
                           Padding(

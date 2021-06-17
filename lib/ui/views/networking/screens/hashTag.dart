@@ -52,6 +52,7 @@ class _HashTagState extends State<HashTag> {
     postCardBloc = PostCardBloc();
     skip = 0;
     take = 20;
+    super.initState();
   }
 
   @override

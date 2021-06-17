@@ -92,9 +92,13 @@ class _SplashScreenState extends State<SplashScreen> {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
           Text('error'),
-          FlatButton(
-            textColor: Theme.of(context).primaryColor,
-            child: Text('Retry'),
+          TextButton(
+            child: Text(
+              'Retry',
+              style: TextStyle(
+                color: Theme.of(context).primaryColor,
+              ),
+            ),
             onPressed: () {
               BlocProvider.of<AuthenticationBloc>(context)
                   .add(NewTokenRequested());

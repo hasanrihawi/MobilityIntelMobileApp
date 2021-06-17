@@ -60,7 +60,7 @@ class _IndividualPageState extends State<IndividualPage> {
   }
 
   void setMessage(String type, String message) {
-    MessageModel messageModel = MessageModel(type: type, message: message);
+    //MessageModel messageModel = MessageModel(type: type, message: message);
     print(messages);
 
     // setState(() {

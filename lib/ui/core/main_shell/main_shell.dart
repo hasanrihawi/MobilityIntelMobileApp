@@ -96,9 +96,9 @@ class BottomNavBarState extends State<MainShell> {
 
         //return new news();
         break;
-      case 4:
-        //return new setting();
-        break;
+      // case 4:
+      //   //return new setting();
+      //   break;
       default:
         return new DashBoard();
     }

@@ -31,7 +31,7 @@ class EditioncardBloc extends Bloc<EditioncardEvent, EditioncardState> {
       yield RevmoingToWatchList();
 
       try {
-        var result = await new RestApiService()
+        await new RestApiService()
             .removeFromWatchList(event.editionReferenceId);
 
         yield RemovedToWatchList();

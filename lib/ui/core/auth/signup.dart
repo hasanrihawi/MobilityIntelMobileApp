@@ -209,7 +209,7 @@ class SignUpState extends State<SignUp> {
     TextEditingController controller,
     TextInputType keyboardType,
     bool obscure,
-    String icon,
+    // String icon,
     TextAlign textAlign,
     Widget widgetIcon,
   }) {

@@ -15,8 +15,8 @@ class ChatPage extends StatefulWidget {
 
 class _ChatPageState extends State<ChatPage> {
   final ScrollController listScrollController = ScrollController();
-  int _limit = 20;
-  int _limitIncrement = 20;
+  //int _limit = 20;
+  //int _limitIncrement = 20;
   @override
   void initState() {
     super.initState();
@@ -27,9 +27,9 @@ class _ChatPageState extends State<ChatPage> {
     if (listScrollController.offset >=
             listScrollController.position.maxScrollExtent &&
         !listScrollController.position.outOfRange) {
-      setState(() {
-        _limit += _limitIncrement;
-      });
+      // setState(() {
+      //   _limit += _limitIncrement;
+      // });
     }
   }
 

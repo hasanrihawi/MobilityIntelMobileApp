@@ -282,7 +282,7 @@ class TabWidget extends StatelessWidget {
         style: TextStyle(
             fontSize: 15.0,
             fontWeight: FontWeight.w500,
-            color: Theme.of(context).textSelectionColor),
+            color: Theme.of(context).textSelectionTheme.selectionColor),
       ),
     );
   }

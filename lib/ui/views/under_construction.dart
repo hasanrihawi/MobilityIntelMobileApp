@@ -19,14 +19,14 @@ class FullScreenImage extends StatelessWidget {
           //width alignment.centerRight, bottomCenter, topRight, etc...
           alignment: Alignment.center,
         ),
-        _HomepageWords(context),
+        _homepageWords(context),
       ]),
     );
   }
 }
 
 //example words and image to float over background
-Widget _HomepageWords(BuildContext context) {
+Widget _homepageWords(BuildContext context) {
   return Column(
     mainAxisAlignment: MainAxisAlignment.start,
     crossAxisAlignment: CrossAxisAlignment.start,
