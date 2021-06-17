@@ -1,9 +1,16 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/core/register-services.dart';
+import 'package:MobilityIntelMobileApp/utils/services/analytics_service.dart';
+import 'package:MobilityIntelMobileApp/utils/services/logging_service.dart';
 import 'package:MobilityIntelMobileApp/utils/services/navigation_service.dart';
+import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_analytics/observer.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -18,23 +25,28 @@ import 'config/themes/theme_config.dart';
 import 'constants/app_constants.dart';
 import 'package:flutter_mentions/flutter_mentions.dart';
 
-void main() {
-  setupLocator();
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   HttpOverrides.global = new MyHttpOverrides();
-  runApp(
-    MultiBlocProvider(
-      providers: [
-        BlocProvider<ThemeBloc>(
-          create: (BuildContext context) => ThemeBloc(),
-        ),
-        BlocProvider<AuthenticationBloc>(
-          create: (BuildContext context) => AuthenticationBloc(),
-        )
-      ],
-      child: MyApp(),
-    ),
-  );
+  await Firebase.initializeApp();
+  setupLogging();
+
+  runZonedGuarded<Future<void>>(() async {
+    setupLocator();
+    runApp(
+      MultiBlocProvider(
+        providers: [
+          BlocProvider<ThemeBloc>(
+            create: (BuildContext context) => ThemeBloc(),
+          ),
+          BlocProvider<AuthenticationBloc>(
+            create: (BuildContext context) => AuthenticationBloc(),
+          )
+        ],
+        child: MyApp(),
+      ),
+    );
+  }, FirebaseCrashlytics.instance.recordError);
 }
 
 class MyHttpOverrides extends HttpOverrides {
@@ -49,6 +61,7 @@ class MyHttpOverrides extends HttpOverrides {
 class MyApp extends StatefulWidget {
   // This widget is the root of your application.
   //
+
   @override
   _MyAppState createState() => _MyAppState();
 }
@@ -64,6 +77,10 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
   }
+
+  // static FirebaseAnalytics analytics = FirebaseAnalytics();
+  // static FirebaseAnalyticsObserver observer =
+  //     FirebaseAnalyticsObserver(analytics: analytics);
 
   @override
   Widget build(BuildContext context) {
@@ -81,6 +98,10 @@ class _MyAppState extends State<MyApp> {
             future: getCurrentTheme(),
             builder: (context, snapshot) {
               return MaterialApp(
+                navigatorObservers: [
+                  FirebaseAnalyticsObserver(
+                      analytics: AnalyticsService().analytics),
+                ],
                 title: 'Mobility Intel',
                 theme: state.themeData,
                 navigatorKey: locator<NavigationService>().navigatorKey,
@@ -88,6 +109,7 @@ class _MyAppState extends State<MyApp> {
                 builder: EasyLoading.init(
                     builder: (_, child) => Portal(child: child)),
                 onGenerateRoute: Application.router.generator,
+
                 //home: SplashScreen(),
               );
             });

@@ -6,6 +6,7 @@ import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/ui/core/account_info/bloc/account_info_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/flatRoundedButton.dart';
 import 'package:MobilityIntelMobileApp/utils/Mixins/validation_mixins.dart';
+import 'package:MobilityIntelMobileApp/utils/services/analytics_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
