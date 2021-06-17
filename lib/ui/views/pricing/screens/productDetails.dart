@@ -1,3 +1,4 @@
+import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/models/editionForReturn.dart';
 import 'package:MobilityIntelMobileApp/ui/views/pricing/bloc/product_chart_bloc/product_chart_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/pricing/bloc/product_details_bloc/product_details_bloc.dart';
@@ -26,7 +27,8 @@ class ProductDetailsScreenState extends State<ProductDetailsScreen> {
   void initState() {
     bloc = ProductDetailsBloc(widget.referenceId);
     _productChartBloc = ProductChartBloc();
-    _productChartBloc.add(ChartDataLoadEvent(widget.referenceId));
+    _productChartBloc.add(
+        ChartDataLoadEvent(widget.referenceId, DailyTimeFrameEnum.oneMonth));
     super.initState();
   }
 

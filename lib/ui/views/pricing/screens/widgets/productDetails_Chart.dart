@@ -34,52 +34,107 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
       }
     }, builder: (context, state) {
       if (state is ProductChartLoaded)
-        return Column(
-          children: [
-            AspectRatio(
-              aspectRatio: 1.5,
-              child: Padding(
-                padding: const EdgeInsets.only(
-                    right: 16.0, left: 20, top: 20, bottom: 30),
-                child: LineChart(
-                  sampleData1(result),
-                  swapAnimationDuration: const Duration(milliseconds: 1000),
+        return AspectRatio(
+          aspectRatio: 1.1,
+          child: Column(
+            children: <Widget>[
+              SizedBox(
+                height: 5.0,
+              ),
+
+              ///
+              /// Custom tab bar
+              ///
+              Expanded(
+                child: DefaultTabController(
+                  length: 5,
+                  initialIndex: 1,
+                  child: new Scaffold(
+                    backgroundColor: Colors.transparent,
+                    appBar: PreferredSize(
+                      preferredSize:
+                          Size.fromHeight(50.0), // here the desired height
+                      child: new AppBar(
+                        backgroundColor: Colors.transparent,
+                        elevation: 0.0,
+                        centerTitle: true,
+                        automaticallyImplyLeading: false,
+                        title: Container(
+                          decoration: BoxDecoration(
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(25.0)),
+                              border: Border.all(color: Colors.transparent),
+                              color: Theme.of(context).backgroundColor),
+                          child: new TabBar(
+                            indicatorColor: Color(0xFF31A1C9),
+                            labelColor: Colors.white,
+                            onTap: (index) {
+                              log(index);
+                            },
+                            unselectedLabelColor: Colors.white54,
+                            indicator: ShapeDecoration.fromBoxDecoration(
+                                BoxDecoration(
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(25.0)),
+                                    color: Color(0xFF31A1C9))),
+                            tabs: [
+                              TabWidget(
+                                name: "1d",
+                              ),
+                              TabWidget(
+                                name: "5d",
+                              ),
+                              TabWidget(
+                                name: "1m",
+                              ),
+                              TabWidget(
+                                name: "6m",
+                              ),
+                              TabWidget(
+                                name: "Max",
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    ///
+                    /// Body tabBar
+                    ///
+                    body: Column(
+                      children: [
+                        Container(
+                          height: 300,
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                                right: 16.0, left: 20, top: 20, bottom: 30),
+                            child: LineChart(
+                              sampleData1(result),
+                              swapAnimationDuration:
+                                  const Duration(milliseconds: 1000),
+                            ),
+                          ),
+                        ),
+                        Container(
+                          height: 1,
+                          child: new TabBarView(
+                            children: [
+                              Container(),
+                              Container(),
+                              Container(),
+                              Container(),
+                              Container(),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
-            ),
-            // Container(
-            //     height: MediaQuery.of(context).size.height / 4,
-            //     child: Wrap(
-            //       spacing: 0,
-            //       runSpacing: 0,
-            //       children: <Widget>[
-            //         ChoiceChip(
-            //           label: Text("1D"),
-            //           selected: false,
-            //           selectedColor: Theme.of(context).accentColor,
-            //           onSelected: (bool selected) {
-            //             // setState(() {
-            //             //   _choiceIndex = selected ? index : 0;
-            //             // });
-            //           },
-            //           backgroundColor: Theme.of(context).backgroundColor,
-            //           labelStyle: TextStyle(color: Colors.white),
-            //         ),
-            //         ChoiceChip(
-            //           label: Text("1D"),
-            //           selected: false,
-            //           selectedColor: Theme.of(context).accentColor,
-            //           onSelected: (bool selected) {
-            //             // setState(() {
-            //             //   _choiceIndex = selected ? index : 0;
-            //             // });
-            //           },
-            //           backgroundColor: Theme.of(context).backgroundColor,
-            //           labelStyle: TextStyle(color: Colors.white),
-            //         )
-            //       ],
-            //     ))
-          ],
+            ],
+          ),
         );
       else if (state is ProductChartError)
         return Column(
@@ -212,5 +267,23 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
     return [
       lineChartBarData1,
     ];
+  }
+}
+
+class TabWidget extends StatelessWidget {
+  final String name;
+  const TabWidget({Key key, this.name}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return new Tab(
+      child: Text(
+        name,
+        style: TextStyle(
+            fontSize: 15.0,
+            fontWeight: FontWeight.w500,
+            color: Theme.of(context).textSelectionColor),
+      ),
+    );
   }
 }
