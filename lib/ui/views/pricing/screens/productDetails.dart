@@ -27,8 +27,8 @@ class ProductDetailsScreenState extends State<ProductDetailsScreen> {
   void initState() {
     bloc = ProductDetailsBloc(widget.referenceId);
     _productChartBloc = ProductChartBloc();
-    _productChartBloc.add(
-        ChartDataLoadEvent(widget.referenceId, DailyTimeFrameEnum.oneMonth));
+    _productChartBloc
+        .add(ChartDataLoadEvent(widget.referenceId, TimeFrameEnum.fiveDays));
     super.initState();
   }
 

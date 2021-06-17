@@ -11,6 +11,8 @@ class ProductChartInitial extends ProductChartState {}
 
 class ProductChartLoading extends ProductChartState {}
 
+class ProductChartLoadingMore extends ProductChartState {}
+
 class ProductChartLoaded extends ProductChartState {
   final List<EditionDailyForReturn> results;
   ProductChartLoaded({this.results});

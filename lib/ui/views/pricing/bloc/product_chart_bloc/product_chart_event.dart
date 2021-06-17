@@ -9,6 +9,12 @@ abstract class ProductChartEvent extends Equatable {
 
 class ChartDataLoadEvent extends ProductChartEvent {
   final String referenceId;
-  final DailyTimeFrameEnum dailyTimeFrameEnum;
+  final TimeFrameEnum dailyTimeFrameEnum;
   ChartDataLoadEvent(this.referenceId, this.dailyTimeFrameEnum);
+}
+
+class ChartDataLoadMoreEvent extends ProductChartEvent {
+  final String referenceId;
+  final TimeFrameEnum dailyTimeFrameEnum;
+  ChartDataLoadMoreEvent(this.referenceId, this.dailyTimeFrameEnum);
 }

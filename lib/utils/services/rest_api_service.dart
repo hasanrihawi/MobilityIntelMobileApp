@@ -382,8 +382,13 @@ class RestApiService {
   }
 
   Future<List<EditionDailyForReturn>> getEditionsChart(
-      String referenceId, DailyTimeFrameEnum dailyTimeFrameEnum) async {
-    final response = await _dio.get(ApiPath.editions_Daily,
+      String referenceId, TimeFrameEnum dailyTimeFrameEnum) async {
+    String editionsChartEndpointUrl =
+        (dailyTimeFrameEnum == TimeFrameEnum.day ||
+                dailyTimeFrameEnum == TimeFrameEnum.fiveDays)
+            ? ApiPath.editions_Hourly
+            : ApiPath.editions_Daily;
+    final response = await _dio.get(editionsChartEndpointUrl,
         options: Options(
           method: 'GET',
           responseType: ResponseType.plain,

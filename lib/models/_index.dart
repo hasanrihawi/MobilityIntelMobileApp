@@ -18,6 +18,6 @@ export 'currentUserReaction.dart';
 export 'postMentionForReturn.dart';
 export 'commentForAdd.dart';
 export 'hashTagSummary.dart';
-export 'dailyTimeFrameEnum.dart';
+export 'timeFrameEnum.dart';
 export 'editionDailyForReturn.dart';
 export 'userDeviceInfoForAdd.dart';

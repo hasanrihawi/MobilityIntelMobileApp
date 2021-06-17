@@ -28,6 +28,18 @@ class ProductChartBloc extends Bloc<ProductChartEvent, ProductChartState> {
       } catch (e) {
         yield ProductChartError(ErrorConstants.defaultError);
       }
+    } else if (event is ChartDataLoadMoreEvent) {
+      try {
+        yield ProductChartLoadingMore();
+
+        var result = await RestApiService()
+            .getEditionsChart(event.referenceId, event.dailyTimeFrameEnum);
+        if (result == null || result.length == 0)
+          yield ProductChartError(ErrorConstants.defaultError);
+        yield ProductChartLoaded(results: result);
+      } catch (e) {
+        yield ProductChartError(ErrorConstants.defaultError);
+      }
     }
   }
 }

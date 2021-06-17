@@ -33,7 +33,7 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
             duration: Duration(seconds: 5));
       }
     }, builder: (context, state) {
-      if (state is ProductChartLoaded)
+      if (state is ProductChartLoaded || state is ProductChartLoadingMore)
         return AspectRatio(
           aspectRatio: 1.1,
           child: Column(
@@ -69,7 +69,11 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
                             indicatorColor: Color(0xFF31A1C9),
                             labelColor: Colors.white,
                             onTap: (index) {
-                              log(index);
+                              final _productChartBloc =
+                                  BlocProvider.of<ProductChartBloc>(context);
+                              _productChartBloc.add(ChartDataLoadMoreEvent(
+                                  widget.referenceId,
+                                  TimeFrameEnum.values[index]));
                             },
                             unselectedLabelColor: Colors.white54,
                             indicator: ShapeDecoration.fromBoxDecoration(
@@ -112,7 +116,7 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
                             child: LineChart(
                               sampleData1(result),
                               swapAnimationDuration:
-                                  const Duration(milliseconds: 1000),
+                                  const Duration(milliseconds: 400),
                             ),
                           ),
                         ),
