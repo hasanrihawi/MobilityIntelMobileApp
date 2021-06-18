@@ -21,6 +21,8 @@ class ProductDetailsChart extends StatefulWidget {
 class _ProductDetailsChartState extends State<ProductDetailsChart> {
   EditionDailyForReturn result;
 
+  int _currentIndex;
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<ProductChartBloc, ProductChartState>(
@@ -34,111 +36,126 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
       }
     }, builder: (context, state) {
       if (state is ProductChartLoaded || state is ProductChartLoadingMore)
-        return AspectRatio(
-          aspectRatio: 1.1,
-          child: Column(
-            children: <Widget>[
-              SizedBox(
-                height: 5.0,
-              ),
+        return Stack(
+          children: [
+            AspectRatio(
+              aspectRatio: 1,
+              child: Column(
+                children: <Widget>[
+                  SizedBox(
+                    height: 5.0,
+                  ),
 
-              ///
-              /// Custom tab bar
-              ///
-              Expanded(
-                child: DefaultTabController(
-                  length: 5,
-                  initialIndex: 1,
-                  child: new Scaffold(
-                    backgroundColor: Colors.transparent,
-                    appBar: PreferredSize(
-                      preferredSize:
-                          Size.fromHeight(50.0), // here the desired height
-                      child: new AppBar(
+                  ///
+                  /// Custom tab bar
+                  ///
+                  Expanded(
+                    child: DefaultTabController(
+                      length: 5,
+                      initialIndex: 1,
+                      child: new Scaffold(
                         backgroundColor: Colors.transparent,
-                        elevation: 0.0,
-                        centerTitle: true,
-                        automaticallyImplyLeading: false,
-                        title: Container(
-                          decoration: BoxDecoration(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(25.0)),
-                              border: Border.all(color: Colors.transparent),
-                              color: Theme.of(context).backgroundColor),
-                          child: new TabBar(
-                            indicatorColor: Color(0xFF31A1C9),
-                            labelColor: Colors.white,
-                            onTap: (index) {
-                              final _productChartBloc =
-                                  BlocProvider.of<ProductChartBloc>(context);
-                              _productChartBloc.add(ChartDataLoadMoreEvent(
-                                  widget.referenceId,
-                                  TimeFrameEnum.values[index]));
-                            },
-                            unselectedLabelColor: Colors.white54,
-                            indicator: ShapeDecoration.fromBoxDecoration(
-                                BoxDecoration(
-                                    borderRadius:
-                                        BorderRadius.all(Radius.circular(25.0)),
-                                    color: Color(0xFF31A1C9))),
-                            tabs: [
-                              TabWidget(
-                                name: "1d",
+                        appBar: PreferredSize(
+                          preferredSize:
+                              Size.fromHeight(50.0), // here the desired height
+                          child: new AppBar(
+                            backgroundColor: Colors.transparent,
+                            elevation: 0.0,
+                            centerTitle: true,
+                            automaticallyImplyLeading: false,
+                            title: Container(
+                              decoration: BoxDecoration(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(25.0)),
+                                  border: Border.all(color: Colors.transparent),
+                                  color: Theme.of(context).backgroundColor),
+                              child: new TabBar(
+                                indicatorColor: Color(0xFF31A1C9),
+                                labelColor: Colors.white,
+                                onTap: (index) {
+                                  _currentIndex = index;
+                                  final _productChartBloc =
+                                      BlocProvider.of<ProductChartBloc>(
+                                          context);
+                                  _productChartBloc.add(ChartDataLoadMoreEvent(
+                                      widget.referenceId,
+                                      TimeFrameEnum.values[index]));
+                                },
+                                unselectedLabelColor: Colors.white54,
+                                indicator: ShapeDecoration.fromBoxDecoration(
+                                    BoxDecoration(
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(25.0)),
+                                        color: Color(0xFF31A1C9))),
+                                tabs: [
+                                  TabWidget(
+                                    name: "1d",
+                                  ),
+                                  TabWidget(
+                                    name: "5d",
+                                  ),
+                                  TabWidget(
+                                    name: "1m",
+                                  ),
+                                  TabWidget(
+                                    name: "6m",
+                                  ),
+                                  TabWidget(
+                                    name: "Max",
+                                  ),
+                                ],
                               ),
-                              TabWidget(
-                                name: "5d",
-                              ),
-                              TabWidget(
-                                name: "1m",
-                              ),
-                              TabWidget(
-                                name: "6m",
-                              ),
-                              TabWidget(
-                                name: "Max",
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    ///
-                    /// Body tabBar
-                    ///
-                    body: Column(
-                      children: [
-                        Container(
-                          height: 300,
-                          child: Padding(
-                            padding: const EdgeInsets.only(
-                                right: 16.0, left: 20, top: 20, bottom: 30),
-                            child: LineChart(
-                              sampleData1(result),
-                              swapAnimationDuration:
-                                  const Duration(milliseconds: 400),
                             ),
                           ),
                         ),
-                        Container(
-                          height: 1,
-                          child: new TabBarView(
-                            children: [
-                              Container(),
-                              Container(),
-                              Container(),
-                              Container(),
-                              Container(),
-                            ],
-                          ),
+
+                        ///
+                        /// Body tabBar
+                        ///
+                        body: Column(
+                          children: [
+                            SizedBox(
+                              height: 25.0,
+                            ),
+                            Container(
+                              height: 300,
+                              child: Padding(
+                                padding: const EdgeInsets.only(
+                                    right: 16.0, left: 20, top: 20, bottom: 30),
+                                child: LineChart(
+                                  sampleData1(result),
+                                  swapAnimationDuration:
+                                      const Duration(milliseconds: 400),
+                                ),
+                              ),
+                            ),
+                            Container(
+                              height: 1,
+                              child: new TabBarView(
+                                children: [
+                                  Container(),
+                                  Container(),
+                                  Container(),
+                                  Container(),
+                                  Container(),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
                   ),
-                ),
+                ],
               ),
-            ],
-          ),
+            ),
+            if (state is ProductChartLoadingMore)
+              AspectRatio(
+                  aspectRatio: 1,
+                  child: Container(
+                      color: Theme.of(context).backgroundColor.withOpacity(0.4),
+                      child: Center(child: CircularProgressIndicator())))
+          ],
         );
       else if (state is ProductChartError)
         return Column(
@@ -173,6 +190,13 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
       lineTouchData: LineTouchData(
         touchTooltipData: LineTouchTooltipData(
           tooltipBgColor: Colors.blueGrey.withOpacity(0.8),
+          getTooltipItems: (value) {
+            return value
+                .map((e) => LineTooltipItem(
+                    "${getTime(result, e.x)} \n ${e.y.toStringAsFixed(2)} \$",
+                    TextStyle()))
+                .toList();
+          },
         ),
         touchCallback: (LineTouchResponse touchResponse) {},
         handleBuiltInTouches: true,
@@ -180,24 +204,28 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
       gridData: FlGridData(
         show: true,
         checkToShowHorizontalLine: (double value) {
-          return value.toInt() % 5 == 0;
+          // grid splitter lines count
+          return value.toInt() % 2 == 0;
         },
       ),
       titlesData: FlTitlesData(
         bottomTitles: SideTitles(
           showTitles: true,
-          reservedSize: 22,
+          reservedSize: 10,
           getTextStyles: (value) => TextStyle(
             color: Theme.of(context).textSelectionColor,
             fontWeight: FontWeight.w100,
             fontSize: 11,
           ),
-          margin: 10,
+          margin: 25,
           rotateAngle: 45,
           getTitles: (value) {
-            if (value.toInt() % 5 == 0) if (value.toInt() <
-                result.values.length) {
-              DateFormat formatter = DateFormat('yyyy-MM-dd');
+            // bottom datetime titles
+            if (value.toInt() % (1 + (_currentIndex * 2)) ==
+                0) if (value.toInt() < result.values.length) {
+              DateFormat formatter = _currentIndex == 0
+                  ? DateFormat('yyyy-MM-dd hh:mm')
+                  : DateFormat('yyyy-MM-dd');
               var date = DateTime.fromMillisecondsSinceEpoch(
                   result.values[value.toInt()].timeFrame * 1000);
               String formattedDate = formatter.format(date);
@@ -214,7 +242,8 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
             fontSize: 14,
           ),
           getTitles: (value) {
-            if (value.toInt() % 5 == 0) return value.toString();
+            // left prices titles
+            if (value.toInt() % 2 == 0) return value.toString();
             return '';
           },
           margin: 8,
@@ -271,6 +300,17 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
     return [
       lineChartBarData1,
     ];
+  }
+
+  String getTime(EditionDailyForReturn result, double x) {
+    if (x.toInt() < result.values.length) {
+      DateFormat formatter = DateFormat('yyyy-MM-dd hh:mm');
+      var date = DateTime.fromMillisecondsSinceEpoch(
+          result.values[x.toInt()].timeFrame * 1000);
+      String formattedDate = formatter.format(date);
+      return formattedDate;
+    }
+    return "";
   }
 }
 
