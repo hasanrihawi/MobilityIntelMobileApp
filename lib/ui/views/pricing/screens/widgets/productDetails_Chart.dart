@@ -21,7 +21,7 @@ class ProductDetailsChart extends StatefulWidget {
 class _ProductDetailsChartState extends State<ProductDetailsChart> {
   EditionDailyForReturn result;
 
-  int _currentIndex;
+  int _currentIndex = 1;
 
   @override
   Widget build(BuildContext context) {
@@ -205,7 +205,7 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
         show: true,
         checkToShowHorizontalLine: (double value) {
           // grid splitter lines count
-          return value.toInt() % 2 == 0;
+          return value.toInt() % (5 + (_currentIndex * 2)) == 0;
         },
       ),
       titlesData: FlTitlesData(
@@ -243,7 +243,8 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
           ),
           getTitles: (value) {
             // left prices titles
-            if (value.toInt() % 2 == 0) return value.toString();
+            if (value.toInt() % (5 + (_currentIndex * 2)) == 0)
+              return value.toString();
             return '';
           },
           margin: 8,
@@ -304,7 +305,9 @@ class _ProductDetailsChartState extends State<ProductDetailsChart> {
 
   String getTime(EditionDailyForReturn result, double x) {
     if (x.toInt() < result.values.length) {
-      DateFormat formatter = DateFormat('yyyy-MM-dd hh:mm');
+      DateFormat formatter = (_currentIndex == 0 || _currentIndex == 1)
+          ? DateFormat('yyyy-MM-dd hh:mm')
+          : DateFormat('yyyy-MM-dd');
       var date = DateTime.fromMillisecondsSinceEpoch(
           result.values[x.toInt()].timeFrame * 1000);
       String formattedDate = formatter.format(date);
