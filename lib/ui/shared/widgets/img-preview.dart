@@ -20,12 +20,14 @@ class _ImgPreviewState extends State<ImgPreview> {
       appBar: AppBar(
         title: Text(
           "Attachment",
-          style: TextStyle(color: Theme.of(context).textSelectionColor),
+          style: TextStyle(
+              color: Theme.of(context).textSelectionTheme.selectionColor),
         ),
         leading: BackButton(),
         brightness: Brightness.dark,
         centerTitle: true,
-        iconTheme: IconThemeData(color: Theme.of(context).textSelectionColor),
+        iconTheme: IconThemeData(
+            color: Theme.of(context).textSelectionTheme.selectionColor),
         elevation: 0.0,
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       ),

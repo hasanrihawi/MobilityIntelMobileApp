@@ -13,7 +13,6 @@ class WatchListScreen extends StatefulWidget {
 class _WatchListScreenState extends State<WatchListScreen> {
   WatchListBloc bloc;
 
-  bool _isLazyLoading = false;
   List<EditionForReturn> editions = <EditionForReturn>[];
   bool loadCard = true;
 
@@ -109,7 +108,7 @@ class _WatchListScreenState extends State<WatchListScreen> {
         child: Text(
           'Watch List',
           style: TextStyle(
-              color: Theme.of(context).textSelectionColor,
+              color: Theme.of(context).textSelectionTheme.selectionColor,
               fontSize: 30,
               fontWeight: FontWeight.w100),
         ),
@@ -117,7 +116,7 @@ class _WatchListScreenState extends State<WatchListScreen> {
       leading: IconButton(
         icon: Icon(
           Icons.arrow_back,
-          color: Theme.of(context).textSelectionColor,
+          color: Theme.of(context).textSelectionTheme.selectionColor,
         ),
         onPressed: () => Navigator.of(context).pop(),
       ),

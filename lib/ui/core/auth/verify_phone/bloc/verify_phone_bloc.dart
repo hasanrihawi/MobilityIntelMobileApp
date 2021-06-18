@@ -1,11 +1,13 @@
+import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/verify_phone/bloc/verify_phone_event.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/verify_phone/bloc/verify_phone_state.dart';
 import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:logging/logging.dart';
 
 class VerifyPhoneBloc extends Bloc<VerifyPhoneEvent, VerifyPhoneState> {
   VerifyPhoneBloc() : super(VerifyPhoneInitial());
-
+  final logger = Logger("VerifyPhoneBloc");
   @override
   Stream<VerifyPhoneState> mapEventToState(VerifyPhoneEvent event) async* {
     ///VerifyCode
@@ -20,8 +22,8 @@ class VerifyPhoneBloc extends Bloc<VerifyPhoneEvent, VerifyPhoneState> {
         else
           yield VerifyPhoneFailed();
       } on Exception catch (ex) {
-        yield VerifyPhoneError("An error has been occurred, please try again");
-        return;
+        yield VerifyPhoneError(ErrorConstants.defaultError);
+        logger.severe(ex);
       }
     }
 
@@ -33,8 +35,8 @@ class VerifyPhoneBloc extends Bloc<VerifyPhoneEvent, VerifyPhoneState> {
         await new RestApiService().resendCode();
         yield VerifyPhoneCodeResent();
       } on Exception catch (ex) {
-        yield VerifyPhoneError("An error has been occurred, please try again");
-        return;
+        yield VerifyPhoneError(ErrorConstants.defaultError);
+        logger.severe(ex);
       }
     }
   }

@@ -7,12 +7,14 @@ import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:logging/logging.dart';
 
 part 'networking_event.dart';
 part 'networking_state.dart';
 
 class NetworkingBloc extends Bloc<NetworkingEvent, NetworkingState> {
   NetworkingBloc() : super(NetworkingInitial());
+  final logger = Logger("NetworkingBloc");
   @override
   Stream<NetworkingState> mapEventToState(
     NetworkingEvent event,
@@ -32,6 +34,7 @@ class NetworkingBloc extends Bloc<NetworkingEvent, NetworkingState> {
             brandsDailyList, globalPosts, userSocialSummury);
       } on Exception catch (ex) {
         yield Error(ErrorConstants.defaultError);
+        logger.severe(ex);
         return;
       }
     } else if (event is LoadMoreDataEvent) {
@@ -46,6 +49,7 @@ class NetworkingBloc extends Bloc<NetworkingEvent, NetworkingState> {
         yield LoadMoreDataFinished(globalPosts);
       } on Exception catch (ex) {
         yield Error(ErrorConstants.defaultError);
+        logger.severe(ex);
         return;
       }
     }

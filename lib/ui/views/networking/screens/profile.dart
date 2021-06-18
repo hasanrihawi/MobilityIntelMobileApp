@@ -174,20 +174,21 @@ class _ProfileState extends State<NetworkProfile> {
                     child: Text("Follow",
                         style: TextStyle(
                             fontSize: 14,
-                            color: Theme.of(context).textSelectionHandleColor)),
+                            color: Theme.of(context)
+                                .textSelectionTheme
+                                .selectionHandleColor)),
                     style: ButtonStyle(
                         foregroundColor:
                             MaterialStateProperty.all<Color>(Colors.white),
                         backgroundColor:
                             MaterialStateProperty.all<Color>(Color(0xFFFAF9FC)),
-                        shape:
-                            MaterialStateProperty.all<RoundedRectangleBorder>(
-                                RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(25),
-                                    side: BorderSide(
-                                        color: Theme.of(context)
-                                            .accentColor
-                                            .withOpacity(0.5))))),
+                        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                            RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(25),
+                                side: BorderSide(
+                                    color: Theme.of(context)
+                                        .accentColor
+                                        .withOpacity(0.5))))),
                     onPressed: () {
                       setState(() {
                         followedByMe = true;
@@ -199,11 +200,11 @@ class _ProfileState extends State<NetworkProfile> {
                     child: Text("Unfollow",
                         style: TextStyle(
                             fontSize: 14,
-                            color: Theme.of(context).textSelectionHandleColor)),
-                    style: ButtonStyle(
-                        foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
-                        backgroundColor: MaterialStateProperty.all<Color>(Color(0xFFFAF9FC)),
-                        shape: MaterialStateProperty.all<RoundedRectangleBorder>(RoundedRectangleBorder(borderRadius: BorderRadius.circular(25), side: BorderSide(color: Theme.of(context).accentColor.withOpacity(0.5))))),
+                            color: Theme.of(context)
+                                .textSelectionTheme
+                                .selectionHandleColor)),
+                    style:
+                        ButtonStyle(foregroundColor: MaterialStateProperty.all<Color>(Colors.white), backgroundColor: MaterialStateProperty.all<Color>(Color(0xFFFAF9FC)), shape: MaterialStateProperty.all<RoundedRectangleBorder>(RoundedRectangleBorder(borderRadius: BorderRadius.circular(25), side: BorderSide(color: Theme.of(context).accentColor.withOpacity(0.5))))),
                     onPressed: () {
                       setState(() {
                         followedByMe = false;
@@ -480,7 +481,7 @@ Widget profile(BuildContext context, UserSocialSummary userInfo,
               Icon(
                 Icons.arrow_back,
                 size: 24,
-                color: Theme.of(context).textSelectionColor,
+                color: Theme.of(context).textSelectionTheme.selectionColor,
               ),
             ],
           ),
@@ -510,7 +511,8 @@ Widget profile(BuildContext context, UserSocialSummary userInfo,
                   ),
                   placeholder: (context, url) => CircularProgressIndicator(),
                   errorWidget: (context, url, error) => CircleAvatar(
-                    foregroundColor: Theme.of(context).textSelectionColor,
+                    foregroundColor:
+                        Theme.of(context).textSelectionTheme.selectionColor,
                     backgroundColor:
                         Theme.of(context).accentColor.withOpacity(0.4),
                     child: Text(
@@ -536,7 +538,9 @@ Widget profile(BuildContext context, UserSocialSummary userInfo,
                     style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 17.0,
-                        color: Theme.of(context).textSelectionColor),
+                        color: Theme.of(context)
+                            .textSelectionTheme
+                            .selectionColor),
                   ),
                   GestureDetector(
                     child: ConstrainedBox(
@@ -715,7 +719,8 @@ class BlockedUserBottomSheet extends StatelessWidget {
             ),
             placeholder: (context, url) => CircularProgressIndicator(),
             errorWidget: (context, url, error) => CircleAvatar(
-              foregroundColor: Theme.of(context).textSelectionColor,
+              foregroundColor:
+                  Theme.of(context).textSelectionTheme.selectionColor,
               backgroundColor: Theme.of(context).accentColor.withOpacity(0.4),
               child: Text(
                 user.fullName[0],

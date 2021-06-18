@@ -95,7 +95,8 @@ class _PostCardState extends State<PostCard> {
                       placeholder: (context, url) =>
                           CircularProgressIndicator(),
                       errorWidget: (context, url, error) => CircleAvatar(
-                        foregroundColor: Theme.of(context).textSelectionColor,
+                        foregroundColor:
+                            Theme.of(context).textSelectionTheme.selectionColor,
                         backgroundColor:
                             Theme.of(context).accentColor.withOpacity(0.4),
                         child: Text(
@@ -222,7 +223,9 @@ class _PostCardState extends State<PostCard> {
                               : widget.item.attachments[0].thumbUrl),
                           Icon(
                             CupertinoIcons.play_circle,
-                            color: Theme.of(context).textSelectionColor,
+                            color: Theme.of(context)
+                                .textSelectionTheme
+                                .selectionColor,
                             size: 60,
                           ),
                         ],
@@ -249,13 +252,17 @@ class _PostCardState extends State<PostCard> {
                           },
                           icon: Icon(
                             Icons.comment_rounded,
-                            color: Theme.of(context).textSelectionColor,
+                            color: Theme.of(context)
+                                .textSelectionTheme
+                                .selectionColor,
                           ),
                           iconSize: 20.0,
                         ),
                         Text(widget.item.comments.length.toString(),
                             style: TextStyle(
-                              color: Theme.of(context).textSelectionColor,
+                              color: Theme.of(context)
+                                  .textSelectionTheme
+                                  .selectionColor,
                             )),
                       ],
                     ),
@@ -270,13 +277,17 @@ class _PostCardState extends State<PostCard> {
                           },
                           icon: Icon(
                             _icon(),
-                            color: Theme.of(context).textSelectionColor,
+                            color: Theme.of(context)
+                                .textSelectionTheme
+                                .selectionColor,
                           ),
                           iconSize: 20.0,
                         ),
                         Text(widget.item.reactionLikeCount.toString(),
                             style: TextStyle(
-                              color: Theme.of(context).textSelectionColor,
+                              color: Theme.of(context)
+                                  .textSelectionTheme
+                                  .selectionColor,
                             )),
                       ],
                     ),

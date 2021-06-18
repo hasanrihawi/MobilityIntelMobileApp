@@ -1,9 +1,6 @@
-import 'package:MobilityIntelMobileApp/ui/core/chat/register.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Model/ChatModel.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Pages/ChatPage.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';
 // import 'package:pubnub/pubnub.dart';
 
 class Homescreen extends StatefulWidget {
@@ -19,8 +16,8 @@ class _HomescreenState extends State<Homescreen>
     with SingleTickerProviderStateMixin {
   TabController _controller;
   // Channel myChannel;
-  int _limit = 20;
-  int _limitIncrement = 20;
+  //int _limit = 20;
+  //int _limitIncrement = 20;
   @override
   void initState() {
     super.initState();
@@ -40,7 +37,7 @@ class _HomescreenState extends State<Homescreen>
         title: Text(
           "Business Connect",
           style: TextStyle(
-              color: Theme.of(context).textSelectionColor,
+              color: Theme.of(context).textSelectionTheme.selectionColor,
               fontSize: 30,
               fontWeight: FontWeight.w100),
         ),
@@ -52,10 +49,11 @@ class _HomescreenState extends State<Homescreen>
               // var rr = await ChatRegistration.pubnub
               //     .publish('test', {'message': 'My message!'});
             },
-            color: Theme.of(context).textSelectionColor,
+            color: Theme.of(context).textSelectionTheme.selectionColor,
           ),
           PopupMenuButton<String>(
-            icon: Icon(Icons.menu, color: Theme.of(context).textSelectionColor),
+            icon: Icon(Icons.menu,
+                color: Theme.of(context).textSelectionTheme.selectionColor),
             onSelected: (value) {
               print(value);
             },
@@ -88,7 +86,7 @@ class _HomescreenState extends State<Homescreen>
         bottom: TabBar(
           controller: _controller,
           indicatorColor: Colors.white,
-          labelColor: Theme.of(context).textSelectionColor,
+          labelColor: Theme.of(context).textSelectionTheme.selectionColor,
           tabs: [
             Align(
               alignment: Alignment.topLeft,

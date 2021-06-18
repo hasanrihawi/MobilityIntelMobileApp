@@ -1,4 +1,3 @@
-import 'package:MobilityIntelMobileApp/models/user.dart';
 
 class PostReportRequest {
   final String referenceId;

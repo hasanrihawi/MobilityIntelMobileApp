@@ -3,7 +3,6 @@ import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/postDetails/post
 import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_card_bloc/post_card_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/commentCard.dart';
 import 'package:MobilityIntelMobileApp/ui/views/networking/screens/widgets/postCard.dart';
-import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -92,10 +91,14 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
                     title: Text(
                       "Post",
                       style: TextStyle(
-                          color: Theme.of(context).textSelectionColor),
+                          color: Theme.of(context)
+                              .textSelectionTheme
+                              .selectionColor),
                     ),
                     iconTheme: IconThemeData(
-                        color: Theme.of(context).textSelectionColor),
+                        color: Theme.of(context)
+                            .textSelectionTheme
+                            .selectionColor),
                     elevation: 0.0,
                     backgroundColor: Theme.of(context).scaffoldBackgroundColor,
                   ),

@@ -54,7 +54,8 @@ class _CommentCardState extends State<CommentCard> {
                     ),
                     placeholder: (context, url) => CircularProgressIndicator(),
                     errorWidget: (context, url, error) => CircleAvatar(
-                      foregroundColor: Theme.of(context).textSelectionColor,
+                      foregroundColor:
+                          Theme.of(context).textSelectionTheme.selectionColor,
                       backgroundColor:
                           Theme.of(context).accentColor.withOpacity(0.4),
                       child: Text(widget.item.user.fullName[0]),

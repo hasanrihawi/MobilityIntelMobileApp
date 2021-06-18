@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:MobilityIntelMobileApp/constants/app_constants.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:logging/logging.dart';
 
 part 'post_event.dart';
 part 'post_state.dart';
@@ -11,7 +13,7 @@ part 'post_state.dart';
 class PostBloc extends Bloc<PostEvent, PostBlocState> {
   PostBloc() : super(PostInitial());
   AttachmentForAdd attachment;
-
+  final logger = Logger("PostBloc");
   @override
   Stream<PostBlocState> mapEventToState(
     PostEvent event,
@@ -44,8 +46,8 @@ class PostBloc extends Bloc<PostEvent, PostBlocState> {
         await new RestApiService().addPost(post);
         yield PostAdded();
       } on Exception catch (ex) {
-        yield PostAddingError(
-            "An error has been occurred, please try again later!");
+        yield PostAddingError(ErrorConstants.defaultError);
+        logger.severe(ex);
       }
     }
   }

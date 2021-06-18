@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 class UserBrief {
   final String referenceId;
   final String businessName;

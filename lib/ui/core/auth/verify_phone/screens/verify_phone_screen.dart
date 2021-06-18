@@ -1,10 +1,8 @@
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
-
 import 'package:MobilityIntelMobileApp/constants/assest_path.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/verify_phone/bloc/verify_phone_bloc_public.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/flatRoundedButton.dart';
-import 'package:MobilityIntelMobileApp/utils/ui/app_dialogs.dart';
 import 'package:easy_mask/easy_mask.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -17,14 +15,13 @@ class VerifyPhoneScreen extends StatefulWidget {
 }
 
 class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
-  @override
-  final TextEditingController _CodeController = TextEditingController();
+  final TextEditingController _codeController = TextEditingController();
 
   bool isLoading = false;
   String _code;
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-
+  @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => VerifyPhoneBloc(),
@@ -165,7 +162,8 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                                     validator: (input) {
                                       if (input.isEmpty) {
                                         return 'Please type code';
-                                      }
+                                      } else
+                                        return null;
                                     },
                                     onSaved: (input) => _code = input,
                                     style: new TextStyle(
@@ -174,7 +172,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                                       fontSize: 30,
                                     ),
                                     textAlign: TextAlign.center,
-                                    controller: _CodeController,
+                                    controller: _codeController,
                                     keyboardType: TextInputType.number,
                                     inputFormatters: <TextInputFormatter>[
                                       TextInputMask(mask: '999999')
@@ -206,8 +204,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                           mainAxisAlignment: MainAxisAlignment.end,
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            FlatButton(
-                                textColor: Colors.white70,
+                            TextButton(
                                 onPressed: () {
                                   final checkCodeEvent = new ReSendCodeEvent();
 
@@ -218,6 +215,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                                 },
                                 child: Text(
                                   "Resend",
+                                  style: TextStyle(color: Colors.white70),
                                 )),
                           ],
                         ),
@@ -261,7 +259,7 @@ class _VerifyPhoneScreenState extends State<VerifyPhoneScreen> {
                                         verifyPhoneBloc.add(checkCodeEvent);
                                       }
                                     }),
-                                    FlatButton(
+                                    TextButton(
                                         onPressed: () {
                                           Application.router.pop(context);
                                         },

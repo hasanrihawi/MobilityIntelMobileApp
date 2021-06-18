@@ -139,7 +139,7 @@ class NetworkingWidgetState extends State<Networking> {
         child: Text(
           'Networking',
           style: TextStyle(
-            color: Theme.of(context).textSelectionColor,
+            color: Theme.of(context).textSelectionTheme.selectionColor,
           ),
         ),
       ),
@@ -456,7 +456,9 @@ class RatioCard extends StatelessWidget {
                         item.brandName,
                         textAlign: TextAlign.start,
                         style: TextStyle(
-                            color: Theme.of(context).textSelectionColor,
+                            color: Theme.of(context)
+                                .textSelectionTheme
+                                .selectionColor,
                             fontWeight: FontWeight.w500,
                             fontSize: 20),
                       ),

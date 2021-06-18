@@ -12,9 +12,10 @@ class SignUp extends StatefulWidget {
 
 class SignUpState extends State<SignUp> {
   SignUpState();
-  @override
+
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+  @override
   Widget build(BuildContext context) {
     MediaQueryData mediaQuery = MediaQuery.of(context);
     return Scaffold(
@@ -208,7 +209,7 @@ class SignUpState extends State<SignUp> {
     TextEditingController controller,
     TextInputType keyboardType,
     bool obscure,
-    String icon,
+    // String icon,
     TextAlign textAlign,
     Widget widgetIcon,
   }) {

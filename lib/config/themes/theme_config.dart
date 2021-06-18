@@ -16,8 +16,11 @@ final appThemeData = {
       buttonColor: DarkColors.primaryColor,
       canvasColor: DarkColors.cardColor,
       cardColor: DarkColors.cardColor,
-      textSelectionColor: DarkColors.fontColor,
-      textSelectionHandleColor: DarkColors.fontColorTitle,
+      // textSelectionColor: DarkColors.fontColor,
+      // textSelectionHandleColor: DarkColors.fontColorTitle,
+      textSelectionTheme: TextSelectionThemeData(
+          selectionColor: DarkColors.fontColor,
+          selectionHandleColor: DarkColors.fontColorTitle),
       bottomAppBarColor: DarkColors.bottomBar,
       highlightColor: DarkColors.highlightColor,
       iconTheme: new IconThemeData(
@@ -35,8 +38,11 @@ final appThemeData = {
       buttonColor: LightColors.primaryColor,
       canvasColor: LightColors.cardColor,
       cardColor: LightColors.cardColor,
-      textSelectionColor: LightColors.fontColor,
-      textSelectionHandleColor: LightColors.fontColorTitle,
+      // textSelectionColor: LightColors.fontColor,
+      // textSelectionHandleColor: LightColors.fontColorTitle,
+      textSelectionTheme: TextSelectionThemeData(
+          selectionColor: LightColors.fontColor,
+          selectionHandleColor: LightColors.fontColorTitle),
       bottomAppBarColor: LightColors.bottomBar,
       highlightColor: LightColors.highlightColor,
       iconTheme: new IconThemeData(

@@ -7,13 +7,14 @@ import 'package:MobilityIntelMobileApp/utils/services/firebase_service.dart';
 import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:logging/logging.dart';
 
 part 'dashboard_event.dart';
 part 'dashboard_state.dart';
 
 class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
   DashboardBloc() : super(DashboardInitial());
-
+  final logger = Logger("DashboardBloc");
   @override
   Stream<DashboardState> mapEventToState(
     DashboardEvent event,
@@ -31,6 +32,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
             brandsDailyList, userTopicsList, headerImagesUrls);
       } on Exception catch (ex) {
         yield Error(ErrorConstants.defaultError);
+        logger.severe(ex);
         return;
       }
     }

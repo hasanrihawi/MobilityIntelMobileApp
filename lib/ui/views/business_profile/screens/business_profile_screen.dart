@@ -82,7 +82,7 @@ class _BusinessProfileScreenState extends State<BusinessProfileScreen> {
             ///
             /// Create wave header
             ///
-            waveBody(
+            WaveBody(
                 title: title,
                 subTitle: subTitle,
                 size: size,
@@ -91,7 +91,7 @@ class _BusinessProfileScreenState extends State<BusinessProfileScreen> {
                 color: Colors.red),
             Opacity(
               opacity: 0.9,
-              child: waveBody(
+              child: WaveBody(
                 title: title,
                 subTitle: subTitle,
                 size: size,

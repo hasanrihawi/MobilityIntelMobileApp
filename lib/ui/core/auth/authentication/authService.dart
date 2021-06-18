@@ -53,7 +53,7 @@ class AuthService {
             ] // ignore any existing session; force interactive login prompt
             ),
       );
-      final token = parseToken(result.accessToken);
+      //final token = parseToken(result.accessToken);
       // final profile = await getUserDetails(result.accessToken);
       setToken(result);
       setRefreshToken(result);
@@ -107,12 +107,12 @@ class AuthService {
 
   Future<String> getToken() async {
     final SharedPreferences prefs = await _prefs;
-    return await prefs.get(AuthConstants.accessToken);
+    return prefs.get(AuthConstants.accessToken);
   }
 
   Future<String> getBusinessName() async {
     final SharedPreferences prefs = await _prefs;
-    return await prefs.get(AuthConstants.businessName);
+    return prefs.get(AuthConstants.businessName);
   }
 
   Future<void> saveImportantInfo(TokenResponse token) async {
@@ -139,7 +139,7 @@ class AuthService {
         refreshToken: storedRefreshToken,
       ));
 
-      final token = parseToken(response.accessToken);
+      //final token = parseToken(response.accessToken);
 
       await setToken(response);
     } catch (e, s) {

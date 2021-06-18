@@ -2,8 +2,7 @@ import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/models/editionForReturn.dart';
-import 'package:MobilityIntelMobileApp/ui/views/networking/bloc/post_bloc/post_bloc.dart';
-import 'package:carousel_slider/carousel_slider.dart';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -25,15 +24,15 @@ class _EditionCardState extends State<EditionCard> {
   bool isDeleted = false;
   bool isDeleting = false;
   EditioncardBloc bloc;
-  Animation<double> _rotationAnimation;
+  //Animation<double> _rotationAnimation;
 
   SlidableController slidableController;
   void handleSlideAnimationChanged(Animation<double> slideAnimation) {
-    var slid = Slidable.of(context);
+    //var slid = Slidable.of(context);
 
-    setState(() {
-      _rotationAnimation = slideAnimation;
-    });
+    // setState(() {
+    //   _rotationAnimation = slideAnimation;
+    // });
   }
 
   handleSlideIsOpenChanged(bool isOpen) {}
@@ -94,7 +93,6 @@ class _EditionCardState extends State<EditionCard> {
               color: Theme.of(context).backgroundColor.withOpacity(0.3),
               icon: Icons.info,
               onTap: () {
-                var slid = Slidable.of(context);
                 Application.router.navigateTo(
                     context,
                     Routes.productDetails
@@ -185,7 +183,7 @@ class _NewCardState extends State<NewCard> {
           child: Text(
             widget.item.productName,
             style: TextStyle(
-                color: Theme.of(context).textSelectionColor,
+                color: Theme.of(context).textSelectionTheme.selectionColor,
                 fontWeight: FontWeight.w600,
                 fontSize: 20),
           ),
@@ -240,14 +238,14 @@ class _NewCardState extends State<NewCard> {
         TextSpan(
           text: '$label1: ',
           style: TextStyle(
-            color: Theme.of(context).textSelectionColor,
+            color: Theme.of(context).textSelectionTheme.selectionColor,
             fontSize: 10,
           ),
         ),
         TextSpan(
           text: '$label2',
           style: TextStyle(
-            color: Theme.of(context).textSelectionColor,
+            color: Theme.of(context).textSelectionTheme.selectionColor,
             fontWeight: FontWeight.bold,
             fontSize: 12,
           ),

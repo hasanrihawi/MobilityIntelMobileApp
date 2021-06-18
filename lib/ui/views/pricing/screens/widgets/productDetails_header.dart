@@ -24,7 +24,9 @@ class ProductDetailsHeader extends StatelessWidget {
                 AppBar(
                   leading: IconButton(
                     icon: Icon(Icons.arrow_back,
-                        color: Theme.of(context).textSelectionColor),
+                        color: Theme.of(context)
+                            .textSelectionTheme
+                            .selectionColor),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                   elevation: 0,
@@ -48,7 +50,8 @@ class ProductDetailsHeader extends StatelessWidget {
 
     return Text(text,
         style: TextStyle(
-            fontSize: 15, color: Theme.of(context).textSelectionColor));
+            fontSize: 15,
+            color: Theme.of(context).textSelectionTheme.selectionColor));
   }
 
   Widget _price(BuildContext context) {
@@ -64,12 +67,12 @@ class ProductDetailsHeader extends StatelessWidget {
         style: TextStyle(
             fontWeight: FontWeight.w700,
             fontSize: 30,
-            color: Theme.of(context).textSelectionColor));
+            color: Theme.of(context).textSelectionTheme.selectionColor));
   }
 
   Widget _ratio(BuildContext context) {
     var text = " ";
-    var color = Theme.of(context).textSelectionColor;
+    var color = Theme.of(context).textSelectionTheme.selectionColor;
     if (model != null) {
       if (model.ratio > 0) {
         color = SharedColors.greenColor;
@@ -94,7 +97,8 @@ class ProductDetailsHeader extends StatelessWidget {
         children: [
           Text(catBrand,
               style: TextStyle(
-                  fontSize: 12, color: Theme.of(context).textSelectionColor))
+                  fontSize: 12,
+                  color: Theme.of(context).textSelectionTheme.selectionColor))
         ],
       ),
     );
@@ -109,14 +113,14 @@ class ProductDetailsHeader extends StatelessWidget {
         TextSpan(
           text: '$label1: ',
           style: TextStyle(
-            color: Theme.of(context).textSelectionColor,
+            color: Theme.of(context).textSelectionTheme.selectionColor,
             fontSize: 10,
           ),
         ),
         TextSpan(
           text: '$label2',
           style: TextStyle(
-            color: Theme.of(context).textSelectionColor,
+            color: Theme.of(context).textSelectionTheme.selectionColor,
             fontWeight: FontWeight.bold,
             fontSize: 12,
           ),
@@ -150,6 +154,7 @@ class ProductDetailsHeader extends StatelessWidget {
     else
       return Text("Loading",
           style: TextStyle(
-              fontSize: 12, color: Theme.of(context).textSelectionColor));
+              fontSize: 12,
+              color: Theme.of(context).textSelectionTheme.selectionColor));
   }
 }

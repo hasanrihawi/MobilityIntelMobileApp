@@ -1,20 +1,15 @@
 import 'dart:io';
 
-import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/ui/core/account_info/bloc/account_info_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/flatRoundedButton.dart';
 import 'package:MobilityIntelMobileApp/utils/Mixins/validation_mixins.dart';
-import 'package:MobilityIntelMobileApp/utils/services/analytics_service.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:flutter_sparkline/flutter_sparkline.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:rxdart/rxdart.dart';
 import 'package:shimmer/shimmer.dart';
 
 class AccountInfoScreen extends StatefulWidget {
@@ -84,9 +79,11 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
         centerTitle: true,
         title: Text(
           "Account Info",
-          style: TextStyle(color: Theme.of(context).textSelectionColor),
+          style: TextStyle(
+              color: Theme.of(context).textSelectionTheme.selectionColor),
         ),
-        iconTheme: IconThemeData(color: Theme.of(context).textSelectionColor),
+        iconTheme: IconThemeData(
+            color: Theme.of(context).textSelectionTheme.selectionColor),
         elevation: 0.0,
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       ),

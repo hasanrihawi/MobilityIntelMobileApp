@@ -18,7 +18,6 @@ class HashTagSummaryCard extends StatelessWidget {
   }
 
   Widget _buildCard(BuildContext context) {
-    var width = MediaQuery.of(context).size.width;
     return Container(
         padding: EdgeInsets.fromLTRB(5, 5, 5, 0),
         child: Card(
@@ -28,7 +27,7 @@ class HashTagSummaryCard extends StatelessWidget {
             AppBar(
               leading: IconButton(
                 icon: Icon(Icons.arrow_back,
-                    color: Theme.of(context).textSelectionColor),
+                    color: Theme.of(context).textSelectionTheme.selectionColor),
                 onPressed: () => Navigator.of(context).pop(),
               ),
               elevation: 0,
@@ -89,7 +88,8 @@ class HashTagSummaryCard extends StatelessWidget {
 
     widgets.add(Text("${model.name}",
         style: TextStyle(
-            fontSize: 22, color: Theme.of(context).textSelectionColor)));
+            fontSize: 22,
+            color: Theme.of(context).textSelectionTheme.selectionColor)));
     if (isLoading) {
       widgets.add(
           SizedBox(width: 25, height: 25, child: CircularProgressIndicator()));
@@ -164,7 +164,7 @@ class HashTagSummaryCard extends StatelessWidget {
             "Followers",
             textAlign: TextAlign.center,
             style: TextStyle(
-                color: Theme.of(context).textSelectionColor,
+                color: Theme.of(context).textSelectionTheme.selectionColor,
                 fontWeight: FontWeight.w300,
                 fontSize: 9),
           ),

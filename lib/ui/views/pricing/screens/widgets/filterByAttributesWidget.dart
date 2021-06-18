@@ -88,8 +88,13 @@ class FilterByAttributesState extends State<FilterByAttributesWidget> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              flatRoundedButton("Clear & Apply", Theme.of(context).canvasColor,
-                  Theme.of(context).textSelectionColor, 150, 57, 16, () {
+              flatRoundedButton(
+                  "Clear & Apply",
+                  Theme.of(context).canvasColor,
+                  Theme.of(context).textSelectionTheme.selectionColor,
+                  150,
+                  57,
+                  16, () {
                 _clearBtn(context);
               }, isLoading: loading),
               flatRoundedButton("Filter", Theme.of(context).canvasColor,
