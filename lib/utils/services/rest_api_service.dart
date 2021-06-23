@@ -147,8 +147,7 @@ class RestApiService {
   }
 
   Future sendContactForm(ContactForm model) async {
-    log(model.toJson().toString());
-    // return await _dio.post(ApiPath.post_contact, data: model.toJson());
+    return await _dio.post(ApiPath.post_contact, data: model.toJson());
   }
 
   Future<Profile> updateProfileImage(File file) async {

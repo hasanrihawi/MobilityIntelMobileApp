@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
+import 'package:MobilityIntelMobileApp/constants/app_colors.dart';
 import 'package:MobilityIntelMobileApp/models/_index.dart';
 import 'package:MobilityIntelMobileApp/ui/core/contact_us/bloc/contact_us_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/shared/widgets/flatRoundedButton.dart';
@@ -14,10 +15,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_sparkline/flutter_sparkline.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:MobilityIntelMobileApp/models/contactForm.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ContactUsScreen extends StatefulWidget {
   @override
@@ -26,7 +27,6 @@ class ContactUsScreen extends StatefulWidget {
 
 class _ContactUsScreenState extends State<ContactUsScreen> {
   ContactForm model = ContactForm();
-  final picker = ImagePicker();
   bool isSaving = false, isUploading = false;
   final _formKey = GlobalKey<FormState>();
   List<ContactReason> contactReason = [
@@ -152,43 +152,85 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                 Directionality(
                   textDirection: TextDirection.rtl,
                   child: ElevatedButton.icon(
+                    onPressed:  () {
+                      const url = 'sales@MobilityIntel.com';
+                      _launchURL(url);
+                    },
                     icon: Icon(
                       Icons.arrow_back_ios_rounded,
                       color: Colors.green,
                       size: 24.0,
                     ),
                     label: Text('Sales Department'),
+                    style: ElevatedButton.styleFrom(
+                        primary: Color.fromRGBO(43, 61, 85, 1),
+                        onPrimary: Colors.white70,
+                        textStyle: TextStyle(
+                            color:Colors.blue ,
+                            fontWeight: FontWeight.bold)),
                   ),
                 ),
                 Directionality(
                   textDirection: TextDirection.rtl,
                   child: ElevatedButton.icon(
+                      onPressed:  () {
+                        const url = 'Marketing@MobilityIntel.com';
+                        _launchURL(url);
+                      },
                       icon: Icon(
                         Icons.arrow_back_ios_rounded,
                         color: Colors.green,
                         size: 24.0,
                       ),
-                      label: Text('Marketing & Public Relations')),
+                      label: Text('Marketing & Public Relations'),
+                      style: ElevatedButton.styleFrom(
+                      primary: Color.fromRGBO(43, 61, 85, 1),
+                      onPrimary: Colors.white70,
+                      textStyle: TextStyle(
+                          color:Colors.blue ,
+                          fontWeight: FontWeight.bold)),),
+
                 ),
                 Directionality(
                   textDirection: TextDirection.rtl,
                   child: ElevatedButton.icon(
+                      onPressed:  () {
+                        const url = 'HR@MobilityIntel.com';
+                        _launchURL(url);
+                      },
                       icon: Icon(
                         Icons.arrow_back_ios_rounded,
                         color: Colors.green,
                         size: 24.0,
                       ),
-                      label: Text('Career & HR Department')),
+                      label: Text('Career & HR Department'),
+                    style: ElevatedButton.styleFrom(
+                    primary:Color.fromRGBO(43, 61, 85, 1),
+                        onPrimary: Colors.white70,
+                        textStyle: TextStyle(
+                            color:Colors.blue ,
+                            fontWeight: FontWeight.bold)),
+                  ),
                 ),
                 Directionality(
                     textDirection: TextDirection.rtl,
                     child: ElevatedButton.icon(
+                      onPressed:  () {
+                        const url = 'Finance@Mobilityintel.com';
+                        _launchURL(url);
+                      },
                       icon: Icon(
                         Icons.arrow_back_ios_rounded,
                         color: Colors.green,
                         size: 24.0,
                       ),
                       label: Text('Investor Relations'),
+                      style: ElevatedButton.styleFrom(
+                    primary: Color.fromRGBO(43, 61, 85, 1),
+                        onPrimary: Colors.white70,
+                        textStyle: TextStyle(
+                            color:Colors.blue ,
+                            fontWeight: FontWeight.bold)),
                     )),
 
                 SizedBox(
@@ -446,6 +488,10 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
     );
   }
 
+
+  _launchURL(String url) async {
+      await launch('mailto:' + url);
+  }
   _saveBtn(BuildContext context) {
     if (!_formKey.currentState.validate()) return;
 
