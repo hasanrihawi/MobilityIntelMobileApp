@@ -32,13 +32,17 @@ class AppInterceptors extends InterceptorsWrapper {
   }
 
   @override
-  onError(DioError err, ErrorInterceptorHandler handler) {
+  onError(DioError err, ErrorInterceptorHandler handler) async {
     // var url = err.request.uri;
     print("************************************************");
     print(err);
 
     super.onError(err, handler);
-    if (err.response.statusCode == 401) {
+    if (err.response.statusCode == 403) {
+      AuthService authservice = new AuthService();
+      await authservice.initAction();
+      locator<NavigationService>().navigateTo(Routes.root);
+    } else if (err.response.statusCode == 401) {
       AuthService authservice = new AuthService();
       authservice.logout();
       locator<NavigationService>().navigateTo(Routes.root);

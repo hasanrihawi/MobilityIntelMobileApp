@@ -1,8 +1,16 @@
+import 'dart:io';
+
 import 'package:MobilityIntelMobileApp/ui/core/auth/authentication/bloc/authentication_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/core/chat/register.dart';
+import 'package:MobilityIntelMobileApp/ui/core/encryption/end2EndEncryption.dart';
 import 'package:MobilityIntelMobileApp/ui/core/register-services.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/bloc/chatUsers_bloc/chatUsers_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/service/chatService.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/service/firebaseChatListInstance.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/service/localChatList.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/service/localChatService.dart';
 import 'package:MobilityIntelMobileApp/utils/services/navigation_service.dart';
+import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:fluro/fluro.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +28,7 @@ import 'package:flutter_mentions/flutter_mentions.dart';
 
 void main() {
   setupLocator();
+  HttpOverrides.global = new MyHttpOverrides();
   runApp(
     MultiBlocProvider(
       providers: [
@@ -86,11 +95,36 @@ class _MyAppState extends State<MyApp> {
 
   Future<String> getCurrentTheme() async {
     await Firebase.initializeApp();
-    LocalChatService.messageList = [];
+    await clearCache();
+
+    UserService userService = new UserService();
+    var user = await userService.getUser(force: true);
+    LocalChatList localchatEvents = new LocalChatList();
+    localchatEvents.run(user.referenceId);
+
+    End2EndEncryption initLocalPrivateKey = new End2EndEncryption();
+    initLocalPrivateKey.init();
     Future<SharedPreferences> _prefs = SharedPreferences.getInstance();
     final SharedPreferences prefs = await _prefs;
     final currentTheme = prefs.getString(AppConstants.appUserSelectedTheme);
     if (currentTheme == null) return ThemeEnum.dark.toString();
     return currentTheme;
+  }
+
+  Future<void> clearCache() async {
+    ChatService chatSer = new ChatService();
+    await chatSer.resetConversationId();
+
+    LocalChatService chatService = new LocalChatService();
+    await chatService.clearMessages();
+  }
+}
+
+class MyHttpOverrides extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext context) {
+    return super.createHttpClient(context)
+      ..badCertificateCallback =
+          (X509Certificate cert, String host, int port) => true;
   }
 }

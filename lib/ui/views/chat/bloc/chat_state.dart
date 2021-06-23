@@ -13,5 +13,7 @@ class GettingConversationId extends ChatState {}
 
 class StartConversation extends ChatState {
   final String conversationId;
-  StartConversation(this.conversationId);
+  final String userId;
+
+  StartConversation(this.conversationId, this.userId);
 }

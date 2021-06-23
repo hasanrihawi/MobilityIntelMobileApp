@@ -124,6 +124,8 @@ class AuthService {
   }
 
   Future<void> initAction() async {
+    log('////////////////////////// init token');
+
     final storedRefreshToken = await getRefreshToken();
     if (storedRefreshToken == null) {
       log('No refresh token found');

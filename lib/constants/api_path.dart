@@ -3,6 +3,9 @@
 class ApiPath {
   static const String base_Url = "https://superapi.mobilityintel.com/api";
   static const String chatService_Url = "https://eic.mobilityintel.com";
+  static const String publicKeyService_Url =
+      "https://publickeys.mobilityintel.com";
+
   static const String brands = "/brands";
   static const String usersAsMention = "/userFollowing/following";
   static const String productsAsHashtag = "/tags";
@@ -32,8 +35,8 @@ class ApiPath {
   static const String editions_Daily = "/EditionsDaily";
   static const String watchList = "/WatchList";
   static const String userBlock = "/userBlock?referenceId={referenceId}";
-
+  static const String get_publicKey = "/publickey/{appId}/{userId}";
+  static const String post_publicKey = "/register";
   static const String conversationId = "/msg";
-
   static const String watchList_Action = "/WatchList/{referenceId}";
 }

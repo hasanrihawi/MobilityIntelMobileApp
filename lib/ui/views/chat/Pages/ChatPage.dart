@@ -1,7 +1,10 @@
+import 'package:MobilityIntelMobileApp/models/chatListItem.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/CustomUI/CustomCard.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Model/ChatModel.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Screens/SelectContact.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/bloc/chat_bloc.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/service/firebaseChatListInstance.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/service/localChatList.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,8 +30,9 @@ class _ChatPageState extends State<ChatPage> {
   void initState() {
     var event = GetConversationId();
     bloc = ChatBloc();
-
     bloc.add(event);
+    FirebaseChatListInstance chatListInstance = new FirebaseChatListInstance();
+    chatListInstance.run();
     super.initState();
     // listScrollController.addListener(scrollListener);
   }
@@ -58,10 +62,6 @@ class _ChatPageState extends State<ChatPage> {
               if (state is StartConversation) {
                 loading = false;
                 conversationId = state.conversationId;
-                stream = FirebaseFirestore.instance
-                    .collection(conversationId)
-                    .orderBy('time', descending: true)
-                    .snapshots();
               }
             },
             builder: (context, state) => _buildPage(context, state)));
@@ -83,7 +83,7 @@ class _ChatPageState extends State<ChatPage> {
   }
 
   _buildPage(BuildContext context, ChatState state) {
-    if (state is StartConversation)
+    if (state is StartConversation) {
       return Scaffold(
           floatingActionButton: FloatingActionButton(
             onPressed: () {
@@ -96,31 +96,28 @@ class _ChatPageState extends State<ChatPage> {
             ),
           ),
           body: StreamBuilder(
-              stream: stream,
+              stream: LocalChatList.stream,
+              initialData: LocalChatList.chatListItems[state.userId],
               builder: (context, snapshot) {
-                if (!snapshot.hasData) {
-                  return Center(
-                    child: CircularProgressIndicator(),
-                  );
-                } else {
-                  // var chatModels = <ChatModel>[];
-                  // for (var i = 0; i < snapshot.data.docs.length; i++) {
-                  //   var doc = snapshot.data.docs[i];
-                  //   var service = new RestApiService();
-                  //   service.getOtherUserSocialSummury(doc.id).then((value) {
-                  //     chatModels.add(new ChatModel(
-                  //         id: value.user.referenceId,
-                  //         name: value.user.fullName,
-                  //         icon: value.user.imageUrl,
-                  //         businessName: value.user.businessName));
-                  //   });
-                  // }
+                // var chatModels = <ChatModel>[];
+                // for (var i = 0; i < snapshot.data.docs.length; i++) {
+                //   var doc = snapshot.data.docs[i];
+                //   var service = new RestApiService();
+                //   service.getOtherUserSocialSummury(doc.id).then((value) {
+                //     chatModels.add(new ChatModel(
+                //         id: value.user.referenceId,
+                //         name: value.user.fullName,
+                //         icon: value.user.imageUrl,
+                //         businessName: value.user.businessName));
+                //   });
+                // }
+                if (LocalChatList.chatListItems[state.userId] != null)
                   return ListView.builder(
-                    itemCount: snapshot.data.docs.length,
+                    itemCount: LocalChatList.chatListItems[state.userId].length,
                     controller: listScrollController,
                     itemBuilder: (contex, index) {
-                      var doc = snapshot.data.docs[index];
-                      print("user to show " + doc.id);
+                      var doc =
+                          LocalChatList.chatListItems[state.userId][index];
                       return GestureDetector(
                         onTap: () {
                           // setState(() {
@@ -139,9 +136,12 @@ class _ChatPageState extends State<ChatPage> {
                       );
                     },
                   );
-                }
+                else
+                  return Center(
+                    child: CircularProgressIndicator(),
+                  );
               }));
-    else
+    } else
       return Center(
         child: CircularProgressIndicator(),
       );

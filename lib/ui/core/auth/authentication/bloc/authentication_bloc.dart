@@ -38,9 +38,15 @@ class AuthenticationBloc
         }
         print('Business name is ' + isRegesterationCompleated.toString());
         if (isRegesterationCompleated == null) {
-          print('AuthenticationAuthenticatedNeedInformation');
-          yield AuthenticationAuthenticatedNeedInformation();
-        } else if (userTopics.length == 0) {
+          await Future.delayed(const Duration(seconds: 5));
+          await authservice.initAction();
+          var isRegesterationCompleated = await authservice.getBusinessName();
+          if (isRegesterationCompleated == null) {
+            print('AuthenticationAuthenticatedNeedInformation');
+            yield AuthenticationAuthenticatedNeedInformation();
+          }
+        }
+        if (userTopics.length == 0) {
           yield AuthenticationAuthenticatedNeedTags();
         } else
           yield AuthenticationAuthenticated();

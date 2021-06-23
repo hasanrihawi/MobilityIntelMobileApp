@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:MobilityIntelMobileApp/models/userSocialSummary.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/service/chatService.dart';
 import 'package:MobilityIntelMobileApp/utils/services/rest_api_service.dart';
+import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
@@ -20,7 +21,9 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
       yield GettingConversationId();
       var chatService = new ChatService();
       var conversationId = await chatService.getConversationId();
-      yield StartConversation(conversationId);
+      UserService userService = new UserService();
+      var userId = await userService.getUser();
+      yield StartConversation(conversationId, userId.referenceId);
     }
   }
 }

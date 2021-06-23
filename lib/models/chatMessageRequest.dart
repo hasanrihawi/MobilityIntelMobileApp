@@ -1,8 +1,8 @@
 class ChatMessageRequest {
   String _conversationId;
   final String receiverid;
-  final String senderMessage;
-  final String receiverMessage;
+  String senderMessage;
+  String receiverMessage;
 
   ChatMessageRequest({
     this.receiverid,
@@ -14,9 +14,9 @@ class ChatMessageRequest {
   }
 
   Map<String, dynamic> toJson() => {
-        'conversationId': _conversationId,
-        'receiverid': receiverid,
-        'senderMessage': senderMessage,
-        'receiverMessage': receiverMessage,
+        'conversationId': _conversationId.toString(),
+        'receiverid': receiverid.toString(),
+        'senderMessage': senderMessage.toString(),
+        'receiverMessage': receiverMessage.toString(),
       };
 }

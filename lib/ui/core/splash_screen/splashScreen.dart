@@ -10,6 +10,7 @@ import 'package:MobilityIntelMobileApp/ui/core/auth/initial_tags/screens/initial
 import 'package:MobilityIntelMobileApp/ui/core/auth/login/login.dart';
 import 'package:MobilityIntelMobileApp/ui/core/auth/verify_phone/screens/verify_phone_screen.dart';
 import 'package:MobilityIntelMobileApp/ui/core/main_shell/main_shell.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/service/localChatService.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:MobilityIntelMobileApp/config/routes/routes.dart';
 import 'package:MobilityIntelMobileApp/config/routes/routes_config.dart';
+import 'package:MobilityIntelMobileApp/models/chatListItem.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Model/ChatModel.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Screens/IndividualPage.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/bloc/chatUsers_bloc/chatUsers_bloc.dart';
@@ -14,7 +15,7 @@ import 'package:shimmer/shimmer.dart';
 
 class CustomCard extends StatefulWidget {
   const CustomCard({Key key, this.chatModel}) : super(key: key);
-  final DocumentSnapshot chatModel;
+  final ChatListItem chatModel;
   @override
   _CustomCardState createState() => _CustomCardState();
 }
@@ -142,7 +143,7 @@ class _CustomCardState extends State<CustomCard> {
                     width: 3,
                   ),
                   Text(
-                    widget.chatModel.get("lastMessage"),
+                    widget.chatModel.lastMessage,
                     style: TextStyle(
                       fontSize: 13,
                     ),
@@ -168,11 +169,10 @@ class _CustomCardState extends State<CustomCard> {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final yesterday = DateTime(now.year, now.month, now.day - 1);
-    var date = widget.chatModel.get("time").toDate();
+    var date = widget.chatModel.timestamp;
     final aDate = DateTime(date.year, date.month, date.day);
     if (aDate == today) {
-      return Text(
-          DateFormat.Hm().format(widget.chatModel.get("time").toDate()));
+      return Text(DateFormat.Hm().format(widget.chatModel.timestamp));
     } else if (aDate == yesterday) {
       return Text("yesterday");
     } else {

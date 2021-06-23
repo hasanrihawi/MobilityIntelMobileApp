@@ -5,6 +5,7 @@ import 'dart:ffi';
 
 import 'package:MobilityIntelMobileApp/models/chatMessage.dart';
 import 'package:MobilityIntelMobileApp/models/chatMessageRequest.dart';
+import 'package:MobilityIntelMobileApp/models/chatMessageToSend.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/CustomUI/OwnMessgaeCrad.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/CustomUI/ReplyCard.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Model/ChatModel.dart';
@@ -13,6 +14,8 @@ import 'package:MobilityIntelMobileApp/ui/views/chat/bloc/chat_bloc.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/service/chatService.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/service/firebaseInstance.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/service/localChatService.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/service/sendMessageHandler.dart';
+import 'package:MobilityIntelMobileApp/utils/services/user_service.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
@@ -130,9 +133,12 @@ class _IndividualPageState extends State<IndividualPage> {
   }
 
   _buildPage(BuildContext context, ChatState state) {
-    var localChatService = new LocalChatService();
-
-    if (state is StartConversation)
+    if (state is StartConversation) {
+      var localChatService = new LocalChatService();
+      localChatService.run(state.userId);
+      var sendMessageHandler = new SendMessageHandler();
+      sendMessageHandler.run(state.userId);
+      localChatService.run(state.userId);
       return Stack(
         children: [
           Image.asset(
@@ -237,10 +243,13 @@ class _IndividualPageState extends State<IndividualPage> {
                   // } else
                   {
                     messages = [];
-                    messagesToShow = LocalChatService.messageList
-                        .where(
-                            (element) => element.fromId == widget.sourchat.id)
-                        .toList();
+                    if (LocalChatService.messageList[state.userId] != null) {
+                      messagesToShow = LocalChatService
+                          .messageList[state.userId]
+                          .where(
+                              (element) => element.fromId == widget.sourchat.id)
+                          .toList();
+                    }
                     // for (var i = 0; i < snapshot.data.docs.length; i++) {
                     //   var item = snapshot.data.docs[i] as DocumentSnapshot;
 
@@ -344,17 +353,17 @@ class _IndividualPageState extends State<IndividualPage> {
                                               color: Colors.white,
                                             ),
                                             onPressed: () async {
-                                              localChatService.sendMessage(
-                                                  new ChatMessage(
+                                              sendMessageHandler.sendMessage(
+                                                  new ChatMessageToSend(
                                                       id: _controller.text,
                                                       message: _controller.text,
                                                       selfMessage: true,
                                                       showTemporary: true,
-                                                      timestamp: DateTime.now(),
+                                                      addedDate: DateTime.now(),
                                                       fromId:
                                                           widget.sourchat.id));
-                                              await sendMessage(
-                                                  _controller.text);
+                                              // await sendMessage(
+                                              //     _controller.text);
                                               _controller.clear();
                                             }),
                                       ),
@@ -388,5 +397,6 @@ class _IndividualPageState extends State<IndividualPage> {
           ),
         ],
       );
+    }
   }
 }

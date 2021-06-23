@@ -1,5 +1,6 @@
 import 'package:MobilityIntelMobileApp/ui/views/chat/Model/ChatModel.dart';
 import 'package:MobilityIntelMobileApp/ui/views/chat/Pages/ChatPage.dart';
+import 'package:MobilityIntelMobileApp/ui/views/chat/service/firebaseChatListInstance.dart';
 import 'package:flutter/material.dart';
 // import 'package:pubnub/pubnub.dart';
 
