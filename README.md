@@ -1,20 +1,41 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# Mobility Intel Mobile App
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+The iOS and Android client for the Mobility Intel platform, written with **Flutter (Dart)**. It talks to the [Mobility Intel Engine](https://github.com/hasanrihawi/MobilityIntelEngine) REST API.
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+> Imported from Azure DevOps with its **full commit history** (326 commits). Default branch: `chatImplementation`. Branches: `main`, `contactUs`, `iosVersion`, `iosVersion28-05`.
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+## Features
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+- Social feed of posts with mentions, comments, reactions, photos and video playback
+- Brands, categories, products and editions with charts of daily price and trend data
+- Watch lists, notifications and profile management
+- In-app chat (Firebase Cloud Firestore) with media attachments
+- Authentication and push notifications (Firebase Auth / Messaging), report post / user flows
+
+## Tech stack
+
+- Flutter / Dart (SDK `>=2.7 <3.0`), BLoC (`flutter_bloc`), `get_it` for dependency injection, `fluro` routing
+- `dio` / `http` for API calls, `flutter_appauth` for OAuth
+- Firebase: core, auth, Firestore, storage, messaging
+- `fl_chart`, `flutter_sparkline`, `cached_network_image`, `video_player` / `chewie`, `image_picker`
+
+## Project layout
+
+```
+lib/
+  config/      routes and themes
+  constants/   API paths, colours, auth constants
+  models/      data models (posts, brands, categories, chat, ...)
+  ui/          screens and widgets
+  utils/       helpers
+android/  ios/  assets/  test/
+```
+
+## Run
+
+```bash
+flutter pub get
+flutter run
+```
+
+Firebase configuration files (`google-services.json`, `GoogleService-Info.plist`) and the API base URL in `lib/constants/api_path.dart` must be set for your own environment. Secrets that were committed originally have been redacted.
